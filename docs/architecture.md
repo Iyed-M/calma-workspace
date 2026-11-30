@@ -4,13 +4,21 @@ Both developers build against this file. Change it only in a PR that says so at 
 
 ## Data model
 
-<!-- Entities, fields, relations. Draft at Sprint 1 planning; extend each sprint. -->
+### Comptes et sessions (SCRUM-6)
+
+Better Auth persiste les comptes et sessions dans `user`, `account`, `session` et `verification`. La migration `0001_auth.sql` crée `user.role` avec `client` par défaut et `user.profil` avec les valeurs `etudiant`, `eleve`, `developpeur` et `entrepreneur`. Le profil est facultatif dans le socle commun, car les comptes du personnel n’en ont pas. Le futur formulaire client de SCRUM-5 devra exiger ce champ.
+
+Le rôle de la session est disponible dans `session.user.role`. Les valeurs sont `client`, `gerant`, `agent-suivi` et `agent-paiement`. Pour SCRUM-7, le rôle autorisé sur `/gestion/salles` est `gerant`. L’écran de base contient le bouton de déconnexion et sera complété par les fonctions de gestion des salles.
 
 ## API routes
 
 | Method | Route | Role allowed | Story | Request → Response |
 | :--- | :--- | :--- | :--- | :--- |
-| | | | | |
+| POST | `/api/auth/sign-in/email` | Public | SCRUM-6 | Email et mot de passe → cookie de session Better Auth |
+| POST | `/api/auth/sign-out` | Session authentifiée | SCRUM-6 | Révoque la session |
+| GET | `/api/espace/$role` | Rôle de l’espace | SCRUM-6 | Renvoie le nom et le rôle, ou 401 sans session et 403 si le rôle diffère |
+
+La page `/connexion` redirige vers `/espace-client`, `/gestion/salles`, `/planning` ou `/paiements` selon le rôle. Les pages protégées redirigent les visiteurs sans session vers `/connexion` et répondent 403 si le rôle authentifié diffère.
 
 ## Domain functions
 
