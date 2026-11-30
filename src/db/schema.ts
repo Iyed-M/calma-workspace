@@ -1,2 +1,8 @@
-// Drizzle schema. Tables are added by the stories that need them (see docs/architecture.md).
-export {};
+export {
+	account,
+	profilClient,
+	roleUtilisateur,
+	session,
+	user,
+	verification,
+} from "./schema-auth.ts";
