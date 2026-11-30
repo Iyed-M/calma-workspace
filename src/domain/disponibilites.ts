@@ -24,7 +24,8 @@ export function ajouterJours(date: string, jours: number) {
 }
 
 function enMinutes(heure: string) {
-	return Number(heure.slice(0, 2)) * 60 + Number(heure.slice(3, 5));
+	const [heures, minutes, secondes = "0"] = heure.split(":");
+	return Number(heures) * 60 + Number(minutes) + Number(secondes) / 60;
 }
 
 function enHeure(minutes: number) {

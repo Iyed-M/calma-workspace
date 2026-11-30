@@ -16,6 +16,10 @@ La table `salle` contient un identifiant UUID, un nom, un type, une capacité en
 
 La désactivation modifie seulement `salle.active` et conserve l’identifiant pour les futures références des réservations. `listerSallesActives()` fournit à SCRUM-8 les salles éligibles à la recherche, avant le filtrage par capacité et créneau.
 
+### Réservation (SCRUM-8)
+
+La migration `0003_reservations.sql` crée `reservation` avec un UUID, une salle référencée, une date locale et deux heures locales sans fuseau. L’index par date sert à charger les créneaux du jour et la contrainte SQL impose que la fin suive le début. Les lignes représentent les créneaux qui occupent effectivement une salle. SCRUM-9 ajoutera les informations du parcours de réservation et l’écriture depuis l’application.
+
 ## API routes
 
 | Method | Route | Role allowed | Story | Request → Response |
@@ -23,11 +27,14 @@ La désactivation modifie seulement `salle.active` et conserve l’identifiant p
 | POST | `/api/auth/sign-in/email` | Public | SCRUM-6 | Email et mot de passe → cookie de session Better Auth |
 | POST | `/api/auth/sign-out` | Session authentifiée | SCRUM-6 | Révoque la session |
 | GET | `/api/espace/$role` | Rôle de l’espace | SCRUM-6 | Renvoie le nom et le rôle, ou 401 sans session et 403 si le rôle diffère |
+| GET | `/espace-client` | Client | SCRUM-8 | Page de recherche des salles et de leurs disponibilités |
 | GET | `/gestion/salles` | Gérant | SCRUM-7 | Page de gestion des salles |
 
 La page `/connexion` redirige vers `/espace-client`, `/gestion/salles`, `/planning` ou `/paiements` selon le rôle. Les pages protégées redirigent les visiteurs sans session vers `/connexion` et répondent 403 si le rôle authentifié diffère.
 
 Les fonctions serveur `chargerGestionSalles`, `enregistrerGestionSalle` et `changerStatutGestionSalle` exigent une session avec le rôle `gerant`. Elles répondent 401 sans session et 403 pour un autre rôle.
+
+La fonction serveur `rechercherSalles` exige une session client. Elle valide la date, le début, la fin et le nombre de personnes avec le même schéma que le formulaire. Elle renvoie les erreurs par champ ou les salles disponibles. La date de référence est calculée dans le fuseau du centre, `Africa/Tunis`.
 
 ## Domain functions
 
@@ -35,4 +42,6 @@ Rule values and formulas are specified in `backlog.md` (Paramètres du centre, U
 
 | Function | Module | Story | Signature |
 | :--- | :--- | :--- | :--- |
-| | `src/domain/` | | |
+| `creerRechercheSallesSchema` | `src/domain/disponibilites.ts` | SCRUM-8 | `(aujourdhui: string) → ZodSchema<RechercheSalles>` |
+| `creneauxEnConflit` | `src/domain/disponibilites.ts` | SCRUM-8 | `(premier: Creneau, second: Creneau) → boolean` |
+| `filtrerSallesDisponibles` | `src/domain/disponibilites.ts` | SCRUM-8 | `(salles, reservations, recherche: RechercheSalles) → Salle[]` |
