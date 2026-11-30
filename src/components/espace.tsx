@@ -1,0 +1,48 @@
+import { useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
+import { Button } from "#/components/ui/button.tsx";
+import { authClient } from "#/lib/auth-client.ts";
+
+export function Espace({ titre }: { titre: string }) {
+	const navigate = useNavigate();
+	const [deconnexionEnCours, setDeconnexionEnCours] = useState(false);
+	const [erreur, setErreur] = useState(false);
+
+	async function deconnecter() {
+		setDeconnexionEnCours(true);
+		setErreur(false);
+		try {
+			const { error } = await authClient.signOut();
+			if (error) {
+				setErreur(true);
+				return;
+			}
+			await navigate({ to: "/connexion", replace: true });
+		} catch {
+			setErreur(true);
+		} finally {
+			setDeconnexionEnCours(false);
+		}
+	}
+
+	return (
+		<main className="mx-auto max-w-5xl space-y-5 p-6 sm:p-8">
+			<div className="flex flex-wrap items-center justify-between gap-4">
+				<h1 className="text-3xl font-bold">{titre}</h1>
+				<Button
+					type="button"
+					variant="outline"
+					disabled={deconnexionEnCours}
+					onClick={deconnecter}
+				>
+					Se déconnecter
+				</Button>
+			</div>
+			{erreur && (
+				<p role="alert" className="text-destructive">
+					La déconnexion a échoué. Réessayez.
+				</p>
+			)}
+		</main>
+	);
+}

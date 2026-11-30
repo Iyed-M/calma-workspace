@@ -10,11 +10,42 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ConnexionRouteImport } from './routes/connexion'
+import { Route as EspaceClientRouteImport } from './routes/espace-client'
+import { Route as PaiementsRouteImport } from './routes/paiements'
+import { Route as PlanningRouteImport } from './routes/planning'
+import { Route as GestionSallesRouteImport } from './routes/gestion.salles'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
+import { Route as ApiEspaceRoleRouteImport } from './routes/api/espace.$role'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConnexionRoute = ConnexionRouteImport.update({
+  id: '/connexion',
+  path: '/connexion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EspaceClientRoute = EspaceClientRouteImport.update({
+  id: '/espace-client',
+  path: '/espace-client',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PaiementsRoute = PaiementsRouteImport.update({
+  id: '/paiements',
+  path: '/paiements',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlanningRoute = PlanningRouteImport.update({
+  id: '/planning',
+  path: '/planning',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GestionSallesRoute = GestionSallesRouteImport.update({
+  id: '/gestion/salles',
+  path: '/gestion/salles',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
@@ -22,31 +53,85 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiEspaceRoleRoute = ApiEspaceRoleRouteImport.update({
+  id: '/api/espace/$role',
+  path: '/api/espace/$role',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/connexion': typeof ConnexionRoute
+  '/espace-client': typeof EspaceClientRoute
+  '/paiements': typeof PaiementsRoute
+  '/planning': typeof PlanningRoute
+  '/gestion/salles': typeof GestionSallesRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/espace/$role': typeof ApiEspaceRoleRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/connexion': typeof ConnexionRoute
+  '/espace-client': typeof EspaceClientRoute
+  '/paiements': typeof PaiementsRoute
+  '/planning': typeof PlanningRoute
+  '/gestion/salles': typeof GestionSallesRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/espace/$role': typeof ApiEspaceRoleRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/connexion': typeof ConnexionRoute
+  '/espace-client': typeof EspaceClientRoute
+  '/paiements': typeof PaiementsRoute
+  '/planning': typeof PlanningRoute
+  '/gestion/salles': typeof GestionSallesRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/espace/$role': typeof ApiEspaceRoleRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/auth/$'
+  fullPaths:
+    | '/'
+    | '/connexion'
+    | '/espace-client'
+    | '/paiements'
+    | '/planning'
+    | '/gestion/salles'
+    | '/api/auth/$'
+    | '/api/espace/$role'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/auth/$'
-  id: '__root__' | '/' | '/api/auth/$'
+  to:
+    | '/'
+    | '/connexion'
+    | '/espace-client'
+    | '/paiements'
+    | '/planning'
+    | '/gestion/salles'
+    | '/api/auth/$'
+    | '/api/espace/$role'
+  id:
+    | '__root__'
+    | '/'
+    | '/connexion'
+    | '/espace-client'
+    | '/paiements'
+    | '/planning'
+    | '/gestion/salles'
+    | '/api/auth/$'
+    | '/api/espace/$role'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ConnexionRoute: typeof ConnexionRoute
+  EspaceClientRoute: typeof EspaceClientRoute
+  PaiementsRoute: typeof PaiementsRoute
+  PlanningRoute: typeof PlanningRoute
+  GestionSallesRoute: typeof GestionSallesRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
+  ApiEspaceRoleRoute: typeof ApiEspaceRoleRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,6 +143,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/connexion': {
+      id: '/connexion'
+      path: '/connexion'
+      fullPath: '/connexion'
+      preLoaderRoute: typeof ConnexionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/espace-client': {
+      id: '/espace-client'
+      path: '/espace-client'
+      fullPath: '/espace-client'
+      preLoaderRoute: typeof EspaceClientRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/paiements': {
+      id: '/paiements'
+      path: '/paiements'
+      fullPath: '/paiements'
+      preLoaderRoute: typeof PaiementsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/planning': {
+      id: '/planning'
+      path: '/planning'
+      fullPath: '/planning'
+      preLoaderRoute: typeof PlanningRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gestion/salles': {
+      id: '/gestion/salles'
+      path: '/gestion/salles'
+      fullPath: '/gestion/salles'
+      preLoaderRoute: typeof GestionSallesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
@@ -65,12 +185,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/espace/$role': {
+      id: '/api/espace/$role'
+      path: '/api/espace/$role'
+      fullPath: '/api/espace/$role'
+      preLoaderRoute: typeof ApiEspaceRoleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ConnexionRoute: ConnexionRoute,
+  EspaceClientRoute: EspaceClientRoute,
+  PaiementsRoute: PaiementsRoute,
+  PlanningRoute: PlanningRoute,
+  GestionSallesRoute: GestionSallesRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
+  ApiEspaceRoleRoute: ApiEspaceRoleRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
