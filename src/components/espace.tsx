@@ -1,15 +1,22 @@
 import { useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { Button } from "#/components/ui/button.tsx";
 import { authClient } from "#/lib/auth-client.ts";
 
-export function Espace({ titre }: { titre: string }) {
+export function Espace({
+	titre,
+	children,
+}: {
+	titre: string;
+	children?: ReactNode;
+}) {
 	return (
 		<main className="mx-auto max-w-5xl space-y-5 p-6 sm:p-8">
 			<div className="flex flex-wrap items-center justify-between gap-4">
 				<h1 className="text-3xl font-bold">{titre}</h1>
 				<BoutonDeconnexion />
 			</div>
+			{children}
 		</main>
 	);
 }
