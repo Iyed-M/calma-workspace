@@ -10,9 +10,14 @@ function Home() {
 			<p className="mt-4 text-lg">
 				Réservation de salles de travail et d'étude.
 			</p>
-			<Button className="mt-6" asChild>
-				<Link to="/connexion">Se connecter</Link>
-			</Button>
+			<div className="mt-6 flex flex-wrap gap-3">
+				<Button asChild>
+					<Link to="/connexion">Se connecter</Link>
+				</Button>
+				<Button variant="outline" asChild>
+					<Link to="/inscription">Créer un compte</Link>
+				</Button>
+			</div>
 		</main>
 	);
 }

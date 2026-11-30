@@ -90,6 +90,15 @@ function Connexion() {
 					</Button>
 				</FieldGroup>
 			</form>
+			<p className="text-sm text-muted-foreground">
+				Nouveau client ?{" "}
+				<Link
+					to="/inscription"
+					className="font-medium text-foreground underline"
+				>
+					Créer un compte
+				</Link>
+			</p>
 		</main>
 	);
 }
