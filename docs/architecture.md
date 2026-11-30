@@ -10,6 +10,12 @@ Better Auth persiste les comptes et sessions dans `user`, `account`, `session` e
 
 Le rôle de la session est disponible dans `session.user.role`. Les valeurs sont `client`, `gerant`, `agent-suivi` et `agent-paiement`. Pour SCRUM-7, le rôle autorisé sur `/gestion/salles` est `gerant`. L’écran de base contient le bouton de déconnexion et sera complété par les fonctions de gestion des salles.
 
+### Salle (SCRUM-7)
+
+La table `salle` contient un identifiant UUID, un nom, un type, une capacité entière, une liste d’équipements et un statut `active` activé par défaut. Les types et équipements proviennent de `src/domain/salle.ts`. Un index impose l’unicité du nom sans distinction de casse. La validation retire les espaces en début et en fin de nom.
+
+La désactivation modifie seulement `salle.active` et conserve l’identifiant pour les futures références des réservations. `listerSallesActives()` fournit à SCRUM-8 les salles éligibles à la recherche, avant le filtrage par capacité et créneau.
+
 ## API routes
 
 | Method | Route | Role allowed | Story | Request → Response |
