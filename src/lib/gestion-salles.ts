@@ -12,7 +12,8 @@ import { verifierAccesEspace } from "./acces-espace.server.ts";
 const verifierGerant = createMiddleware({ type: "function" }).server(
 	async ({ next }) => {
 		const acces = await verifierAccesEspace(getRequestHeaders(), "gerant");
-		if (acces.statut !== 200) throw new Response(null, { status: acces.statut });
+		if (acces.statut !== 200)
+			throw new Response(null, { status: acces.statut });
 		return next();
 	},
 );

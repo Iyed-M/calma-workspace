@@ -19,20 +19,20 @@ Le formulaire réutilise le schéma Zod du domaine. PostgreSQL impose l’unicit
 | SCRUM-33 — Créer l’interface de gestion des salles | Amine | 3 |
 | SCRUM-34 — Valider les critères et préparer les preuves Playwright | Amine | 3 |
 
-L’écran `/gestion/salles` est relié aux trois opérations serveur. Elles vérifient la session Better Auth et attendent la valeur `gerant` sur `session.user.role`. L’intégration SCRUM-6 doit confirmer cette valeur et fournir un compte gérant pour les scénarios Playwright authentifiés. Après intégration, vérifier l’ordre des migrations et régénérer le journal Drizzle si nécessaire.
+L’écran `/gestion/salles` utilise la session Better Auth de SCRUM-6. Le middleware de la page redirige un visiteur sans session vers la connexion et renvoie 403 si son rôle diffère. Les trois opérations serveur vérifient également le rôle. La migration des salles `0002_salles.sql` s’applique après `0001_auth.sql`.
 
 ## Tests
 
-Neuf tests Jest couvrent les règles de saisie, deux vérifient l’affichage et la modification dans l’interface, et sept vérifient les rôles. Un essai sur PostgreSQL 17 a vérifié la migration, l’unicité en concurrence, la modification, la désactivation et la réactivation. Le scénario Playwright AC7 vérifie le refus de la page sans session.
+Neuf tests Jest couvrent les règles de saisie et deux vérifient l’affichage et la modification dans l’interface. Un essai sur PostgreSQL 17 a vérifié l’unicité en concurrence. La branche intégrée passe les 19 tests Jest et les 14 tests Playwright. Pour AC5, le test appelle la requête partagée `listerSallesActives()` que SCRUM-8 utilisera dans l’écran de recherche.
 
-### Critères Playwright à vérifier après intégration
+### Critères Playwright
 
-| Critère | Vérification |
-| :--- | :--- |
-| AC1 | Le gérant consulte une liste avec le nom, le type, la capacité, les équipements et le statut des salles. |
-| AC2 | Le gérant crée une salle avec plusieurs équipements, puis tente de créer un doublon. |
-| AC3 | Le gérant essaie les capacités de part et d’autre du seuil de chaque type de salle. |
-| AC4 | Le gérant modifie le nom, le type, la capacité et les équipements, puis recharge la liste. |
-| AC5 | Le gérant désactive puis réactive une salle. La sélection utilisée par la recherche client exclut puis retrouve la salle. |
-| AC6 | L’action de désactivation conserve la salle avec le même identifiant. |
-| AC7 | Un visiteur anonyme et un client authentifié se voient refuser la page et ses opérations serveur. |
+| Critère | Vérification | Preuve |
+| :--- | :--- | :--- |
+| AC1 | Liste avec le nom, le type, la capacité, les équipements et le statut. | [Capture](../../evidence/SCRUM-7/AC1.png) |
+| AC2 | Création avec plusieurs équipements, puis refus d’un doublon. | [Capture](../../evidence/SCRUM-7/AC2.png) |
+| AC3 | Refus d’une capacité hors limite pour chacun des trois types. | [Capture](../../evidence/SCRUM-7/AC3.png) |
+| AC4 | Modification du nom, du type, de la capacité et des équipements, puis rechargement. | [Capture](../../evidence/SCRUM-7/AC4.png) |
+| AC5 | Désactivation avec exclusion de la sélection des salles actives, puis réactivation. | [Capture](../../evidence/SCRUM-7/AC5.png) et assertions sur la requête |
+| AC6 | Conservation de la salle désactivée et de son identifiant. | [Capture](../../evidence/SCRUM-7/AC6.png) et vérification en base |
+| AC7 | Refus de la page et des mutations pour un visiteur anonyme ou un client. | [Capture](../../evidence/SCRUM-7/AC7.png) et statuts HTTP |

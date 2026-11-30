@@ -23,7 +23,9 @@ function PageGestionSalles() {
 			salles={salles}
 			deconnexion={<BoutonDeconnexion />}
 			enregistrer={async (saisie, id) => {
-				const resultat = await enregistrerGestionSalle({ data: { saisie, id } });
+				const resultat = await enregistrerGestionSalle({
+					data: { saisie, id },
+				});
 				if (resultat === "ok") await router.invalidate();
 				return resultat;
 			}}
