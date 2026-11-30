@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { Button } from "#/components/ui/button.tsx";
 import type { SalleSaisie } from "#/domain/salle.ts";
 import { FormulaireSalle } from "./formulaire-salle.tsx";
@@ -11,12 +11,14 @@ interface GestionSallesProps {
 		id?: string,
 	) => Promise<"nom-existant" | "ok">;
 	changerStatut: (id: string, active: boolean) => Promise<void>;
+	deconnexion?: ReactNode;
 }
 
 export function GestionSalles({
 	salles,
 	enregistrer,
 	changerStatut,
+	deconnexion,
 }: GestionSallesProps) {
 	const [edition, setEdition] = useState<SalleGeree | "nouvelle">();
 	const [statutEnCours, setStatutEnCours] = useState(false);
@@ -39,12 +41,15 @@ export function GestionSalles({
 		<main className="mx-auto max-w-6xl space-y-6 p-4 sm:p-8">
 			<div className="flex flex-wrap items-center justify-between gap-4">
 				<h1 className="text-3xl font-bold">Gestion des salles</h1>
-				<Button
-					disabled={!!edition || statutEnCours}
-					onClick={() => setEdition("nouvelle")}
-				>
-					Ajouter une salle
-				</Button>
+				<div className="flex flex-wrap items-center gap-2">
+					<Button
+						disabled={!!edition || statutEnCours}
+						onClick={() => setEdition("nouvelle")}
+					>
+						Ajouter une salle
+					</Button>
+					{deconnexion}
+				</div>
 			</div>
 			{edition && (
 				<section

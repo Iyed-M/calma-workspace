@@ -23,8 +23,11 @@ La désactivation modifie seulement `salle.active` et conserve l’identifiant p
 | POST | `/api/auth/sign-in/email` | Public | SCRUM-6 | Email et mot de passe → cookie de session Better Auth |
 | POST | `/api/auth/sign-out` | Session authentifiée | SCRUM-6 | Révoque la session |
 | GET | `/api/espace/$role` | Rôle de l’espace | SCRUM-6 | Renvoie le nom et le rôle, ou 401 sans session et 403 si le rôle diffère |
+| GET | `/gestion/salles` | Gérant | SCRUM-7 | Page de gestion des salles |
 
 La page `/connexion` redirige vers `/espace-client`, `/gestion/salles`, `/planning` ou `/paiements` selon le rôle. Les pages protégées redirigent les visiteurs sans session vers `/connexion` et répondent 403 si le rôle authentifié diffère.
+
+Les fonctions serveur `chargerGestionSalles`, `enregistrerGestionSalle` et `changerStatutGestionSalle` exigent une session avec le rôle `gerant`. Elles répondent 401 sans session et 403 pour un autre rôle.
 
 ## Domain functions
 

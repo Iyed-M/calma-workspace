@@ -19,11 +19,11 @@ Le formulaire réutilise le schéma Zod du domaine. PostgreSQL impose l’unicit
 | SCRUM-33 — Créer l’interface de gestion des salles | Amine | 3 |
 | SCRUM-34 — Valider les critères et préparer les preuves Playwright | Amine | 3 |
 
-Le branchement de l’écran aux opérations serveur et les tests de session attendent le contrat gérant de SCRUM-6. Après intégration, vérifier l’ordre des migrations et régénérer le journal Drizzle si nécessaire.
+L’écran `/gestion/salles` est relié aux trois opérations serveur. Elles vérifient la session Better Auth et attendent la valeur `gerant` sur `session.user.role`. L’intégration SCRUM-6 doit confirmer cette valeur et fournir un compte gérant pour les scénarios Playwright authentifiés. Après intégration, vérifier l’ordre des migrations et régénérer le journal Drizzle si nécessaire.
 
 ## Tests
 
-Neuf tests Jest couvrent les règles de saisie et deux vérifient l’affichage ainsi que la modification dans l’interface. Un essai sur PostgreSQL 17 a vérifié la migration, l’unicité en concurrence, la modification, la désactivation et la réactivation.
+Neuf tests Jest couvrent les règles de saisie, deux vérifient l’affichage et la modification dans l’interface, et sept vérifient les rôles. Un essai sur PostgreSQL 17 a vérifié la migration, l’unicité en concurrence, la modification, la désactivation et la réactivation. Le scénario Playwright AC7 vérifie le refus de la page sans session.
 
 ### Critères Playwright à vérifier après intégration
 

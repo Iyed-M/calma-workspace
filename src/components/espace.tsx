@@ -4,6 +4,17 @@ import { Button } from "#/components/ui/button.tsx";
 import { authClient } from "#/lib/auth-client.ts";
 
 export function Espace({ titre }: { titre: string }) {
+	return (
+		<main className="mx-auto max-w-5xl space-y-5 p-6 sm:p-8">
+			<div className="flex flex-wrap items-center justify-between gap-4">
+				<h1 className="text-3xl font-bold">{titre}</h1>
+				<BoutonDeconnexion />
+			</div>
+		</main>
+	);
+}
+
+export function BoutonDeconnexion() {
 	const navigate = useNavigate();
 	const [deconnexionEnCours, setDeconnexionEnCours] = useState(false);
 	const [erreur, setErreur] = useState(false);
@@ -26,23 +37,20 @@ export function Espace({ titre }: { titre: string }) {
 	}
 
 	return (
-		<main className="mx-auto max-w-5xl space-y-5 p-6 sm:p-8">
-			<div className="flex flex-wrap items-center justify-between gap-4">
-				<h1 className="text-3xl font-bold">{titre}</h1>
-				<Button
-					type="button"
-					variant="outline"
-					disabled={deconnexionEnCours}
-					onClick={deconnecter}
-				>
-					Se déconnecter
-				</Button>
-			</div>
+		<div>
+			<Button
+				type="button"
+				variant="outline"
+				disabled={deconnexionEnCours}
+				onClick={deconnecter}
+			>
+				Se déconnecter
+			</Button>
 			{erreur && (
 				<p role="alert" className="text-destructive">
 					La déconnexion a échoué. Réessayez.
 				</p>
 			)}
-		</main>
+		</div>
 	);
 }
