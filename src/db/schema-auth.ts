@@ -1,5 +1,6 @@
 import {
 	boolean,
+	date,
 	index,
 	pgEnum,
 	pgTable,
@@ -15,7 +16,11 @@ export const profilClient = pgEnum("profil_client", profils);
 export const user = pgTable("user", {
 	id: text().primaryKey(),
 	name: text().notNull(),
+	nom: text(),
+	prenom: text(),
 	email: text().notNull().unique(),
+	telephone: text(),
+	dateNaissance: date("date_naissance"),
 	emailVerified: boolean("email_verified").default(false).notNull(),
 	image: text(),
 	role: roleUtilisateur().default("client").notNull(),

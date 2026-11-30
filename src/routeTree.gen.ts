@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ConnexionRouteImport } from './routes/connexion'
 import { Route as EspaceClientRouteImport } from './routes/espace-client'
+import { Route as InscriptionRouteImport } from './routes/inscription'
 import { Route as PaiementsRouteImport } from './routes/paiements'
 import { Route as PlanningRouteImport } from './routes/planning'
 import { Route as GestionSallesRouteImport } from './routes/gestion.salles'
@@ -31,6 +32,11 @@ const ConnexionRoute = ConnexionRouteImport.update({
 const EspaceClientRoute = EspaceClientRouteImport.update({
   id: '/espace-client',
   path: '/espace-client',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InscriptionRoute = InscriptionRouteImport.update({
+  id: '/inscription',
+  path: '/inscription',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PaiementsRoute = PaiementsRouteImport.update({
@@ -63,6 +69,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/connexion': typeof ConnexionRoute
   '/espace-client': typeof EspaceClientRoute
+  '/inscription': typeof InscriptionRoute
   '/paiements': typeof PaiementsRoute
   '/planning': typeof PlanningRoute
   '/gestion/salles': typeof GestionSallesRoute
@@ -73,6 +80,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/connexion': typeof ConnexionRoute
   '/espace-client': typeof EspaceClientRoute
+  '/inscription': typeof InscriptionRoute
   '/paiements': typeof PaiementsRoute
   '/planning': typeof PlanningRoute
   '/gestion/salles': typeof GestionSallesRoute
@@ -84,6 +92,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/connexion': typeof ConnexionRoute
   '/espace-client': typeof EspaceClientRoute
+  '/inscription': typeof InscriptionRoute
   '/paiements': typeof PaiementsRoute
   '/planning': typeof PlanningRoute
   '/gestion/salles': typeof GestionSallesRoute
@@ -96,6 +105,7 @@ export interface FileRouteTypes {
     | '/'
     | '/connexion'
     | '/espace-client'
+    | '/inscription'
     | '/paiements'
     | '/planning'
     | '/gestion/salles'
@@ -106,6 +116,7 @@ export interface FileRouteTypes {
     | '/'
     | '/connexion'
     | '/espace-client'
+    | '/inscription'
     | '/paiements'
     | '/planning'
     | '/gestion/salles'
@@ -116,6 +127,7 @@ export interface FileRouteTypes {
     | '/'
     | '/connexion'
     | '/espace-client'
+    | '/inscription'
     | '/paiements'
     | '/planning'
     | '/gestion/salles'
@@ -127,6 +139,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ConnexionRoute: typeof ConnexionRoute
   EspaceClientRoute: typeof EspaceClientRoute
+  InscriptionRoute: typeof InscriptionRoute
   PaiementsRoute: typeof PaiementsRoute
   PlanningRoute: typeof PlanningRoute
   GestionSallesRoute: typeof GestionSallesRoute
@@ -155,6 +168,13 @@ declare module '@tanstack/react-router' {
       path: '/espace-client'
       fullPath: '/espace-client'
       preLoaderRoute: typeof EspaceClientRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inscription': {
+      id: '/inscription'
+      path: '/inscription'
+      fullPath: '/inscription'
+      preLoaderRoute: typeof InscriptionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/paiements': {
@@ -199,6 +219,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ConnexionRoute: ConnexionRoute,
   EspaceClientRoute: EspaceClientRoute,
+  InscriptionRoute: InscriptionRoute,
   PaiementsRoute: PaiementsRoute,
   PlanningRoute: PlanningRoute,
   GestionSallesRoute: GestionSallesRoute,

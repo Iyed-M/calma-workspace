@@ -4,9 +4,9 @@ Both developers build against this file. Change it only in a PR that says so at 
 
 ## Data model
 
-### Comptes et sessions (SCRUM-6)
+### Comptes et sessions (SCRUM-6, SCRUM-5)
 
-Better Auth persiste les comptes et sessions dans `user`, `account`, `session` et `verification`. La migration `0001_auth.sql` crée `user.role` avec `client` par défaut et `user.profil` avec les valeurs `etudiant`, `eleve`, `developpeur` et `entrepreneur`. Le profil est facultatif dans le socle commun, car les comptes du personnel n’en ont pas. Le futur formulaire client de SCRUM-5 devra exiger ce champ.
+Better Auth persiste les comptes et sessions dans `user`, `account`, `session` et `verification`. La migration `0001_auth.sql` crée `user.role` avec `client` par défaut et `user.profil` avec les valeurs `etudiant`, `eleve`, `developpeur` et `entrepreneur`. La migration `0004_gigantic_blindfold.sql` (SCRUM-5) ajoute les colonnes `nom`, `prenom`, `telephone` et `date_naissance` sur `user` (facultatives en base pour préserver les comptes du personnel, obligatoires dans le formulaire d’inscription client).
 
 Le rôle de la session est disponible dans `session.user.role`. Les valeurs sont `client`, `gerant`, `agent-suivi` et `agent-paiement`. Pour SCRUM-7, le rôle autorisé sur `/gestion/salles` est `gerant`. L’écran de base contient le bouton de déconnexion et sera complété par les fonctions de gestion des salles.
 
@@ -29,12 +29,15 @@ La migration `0003_reservations.sql` crée `reservation` avec un UUID, une salle
 | GET | `/api/espace/$role` | Rôle de l’espace | SCRUM-6 | Renvoie le nom et le rôle, ou 401 sans session et 403 si le rôle diffère |
 | GET | `/espace-client` | Client | SCRUM-8 | Page de recherche des salles et de leurs disponibilités |
 | GET | `/gestion/salles` | Gérant | SCRUM-7 | Page de gestion des salles |
+| GET | `/inscription` | Public | SCRUM-5 | Formulaire d’inscription client |
 
 La page `/connexion` redirige vers `/espace-client`, `/gestion/salles`, `/planning` ou `/paiements` selon le rôle. Les pages protégées redirigent les visiteurs sans session vers `/connexion` et répondent 403 si le rôle authentifié diffère.
 
 Les fonctions serveur `chargerGestionSalles`, `enregistrerGestionSalle` et `changerStatutGestionSalle` exigent une session avec le rôle `gerant`. Elles répondent 401 sans session et 403 pour un autre rôle.
 
 La fonction serveur `rechercherSalles` exige une session client. Elle valide la date, le début, la fin et le nombre de personnes avec le même schéma que le formulaire. Elle renvoie les erreurs par champ ou les salles disponibles. La date de référence est calculée dans le fuseau du centre, `Africa/Tunis`.
+
+La fonction serveur `inscrireClient` (SCRUM-5) est publique. Elle revalide les huit champs avec `creerInscriptionSchema(dateDuCentre())`, crée le compte `client` avec mot de passe haché par Better Auth (`hashPassword`), refuse les emails déjà utilisés (« Cet email est déjà utilisé ») et ouvre la session client via `auth.api.signInEmail`. `/api/auth/sign-up/email` reste désactivé (`disableSignUp: true`) pour empêcher toute création publique de compte personnel.
 
 ## Domain functions
 
@@ -45,3 +48,4 @@ Rule values and formulas are specified in `backlog.md` (Paramètres du centre, U
 | `creerRechercheSallesSchema` | `src/domain/disponibilites.ts` | SCRUM-8 | `(aujourdhui: string) → ZodSchema<RechercheSalles>` |
 | `creneauxEnConflit` | `src/domain/disponibilites.ts` | SCRUM-8 | `(premier: Creneau, second: Creneau) → boolean` |
 | `filtrerSallesDisponibles` | `src/domain/disponibilites.ts` | SCRUM-8 | `(salles, reservations, recherche: RechercheSalles) → Salle[]` |
+| `creerInscriptionSchema` | `src/domain/inscription.ts` | SCRUM-5 | `(aujourdhui: string) → ZodSchema<InscriptionSaisie>` |
