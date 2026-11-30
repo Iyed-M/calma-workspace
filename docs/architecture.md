@@ -10,6 +10,12 @@ Better Auth persiste les comptes et sessions dans `user`, `account`, `session` e
 
 Le rôle de la session est disponible dans `session.user.role`. Les valeurs sont `client`, `gerant`, `agent-suivi` et `agent-paiement`. Pour SCRUM-7, le rôle autorisé sur `/gestion/salles` est `gerant`. L’écran de base contient le bouton de déconnexion et sera complété par les fonctions de gestion des salles.
 
+### Salle (SCRUM-7)
+
+La table `salle` contient un identifiant UUID, un nom, un type, une capacité entière, une liste d’équipements et un statut `active` activé par défaut. Les types et équipements proviennent de `src/domain/salle.ts`. Un index impose l’unicité du nom sans distinction de casse. La validation retire les espaces en début et en fin de nom.
+
+La désactivation modifie seulement `salle.active` et conserve l’identifiant pour les futures références des réservations. `listerSallesActives()` fournit à SCRUM-8 les salles éligibles à la recherche, avant le filtrage par capacité et créneau.
+
 ## API routes
 
 | Method | Route | Role allowed | Story | Request → Response |
@@ -17,8 +23,11 @@ Le rôle de la session est disponible dans `session.user.role`. Les valeurs sont
 | POST | `/api/auth/sign-in/email` | Public | SCRUM-6 | Email et mot de passe → cookie de session Better Auth |
 | POST | `/api/auth/sign-out` | Session authentifiée | SCRUM-6 | Révoque la session |
 | GET | `/api/espace/$role` | Rôle de l’espace | SCRUM-6 | Renvoie le nom et le rôle, ou 401 sans session et 403 si le rôle diffère |
+| GET | `/gestion/salles` | Gérant | SCRUM-7 | Page de gestion des salles |
 
 La page `/connexion` redirige vers `/espace-client`, `/gestion/salles`, `/planning` ou `/paiements` selon le rôle. Les pages protégées redirigent les visiteurs sans session vers `/connexion` et répondent 403 si le rôle authentifié diffère.
+
+Les fonctions serveur `chargerGestionSalles`, `enregistrerGestionSalle` et `changerStatutGestionSalle` exigent une session avec le rôle `gerant`. Elles répondent 401 sans session et 403 pour un autre rôle.
 
 ## Domain functions
 
