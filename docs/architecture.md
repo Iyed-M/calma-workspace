@@ -47,5 +47,6 @@ Rule values and formulas are specified in `backlog.md` (Paramètres du centre, U
 | :--- | :--- | :--- | :--- |
 | `creerRechercheSallesSchema` | `src/domain/disponibilites.ts` | SCRUM-8 | `(aujourdhui: string) → ZodSchema<RechercheSalles>` |
 | `creneauxEnConflit` | `src/domain/disponibilites.ts` | SCRUM-8 | `(premier: Creneau, second: Creneau) → boolean` |
+| `creneauxSeChevauchent` | `src/domain/disponibilites.ts` | SCRUM-10 | `(premier: Creneau, second: Creneau) → boolean` |
 | `filtrerSallesDisponibles` | `src/domain/disponibilites.ts` | SCRUM-8 | `(salles, reservations, recherche: RechercheSalles) → Salle[]` |
 | `creerInscriptionSchema` | `src/domain/inscription.ts` | SCRUM-5 | `(aujourdhui: string) → ZodSchema<InscriptionSaisie>` |
