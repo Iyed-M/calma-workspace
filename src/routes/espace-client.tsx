@@ -1,6 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Espace } from "#/components/espace.tsx";
 import { RechercheDisponibilites } from "#/components/recherche-disponibilites.tsx";
+import { buttonVariants } from "#/components/ui/button.tsx";
 import { protegerEspace } from "#/lib/acces-espace.server.ts";
 import { verifierNavigationEspace } from "#/lib/navigation-espace.ts";
 import { chargerDateRecherche } from "#/lib/recherche-salles.ts";
@@ -17,7 +18,17 @@ export const Route = createFileRoute("/espace-client")({
 function EspaceClient() {
 	const aujourdhui = Route.useLoaderData();
 	return (
-		<Espace titre="Espace client">
+		<Espace
+			titre="Espace client"
+			actions={
+				<Link
+					to="/espace-client/profil"
+					className={buttonVariants({ variant: "outline" })}
+				>
+					Mon profil
+				</Link>
+			}
+		>
 			<RechercheDisponibilites aujourdhui={aujourdhui} />
 		</Espace>
 	);

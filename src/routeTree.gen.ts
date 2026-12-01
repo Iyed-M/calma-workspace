@@ -15,6 +15,7 @@ import { Route as EspaceClientRouteImport } from './routes/espace-client'
 import { Route as InscriptionRouteImport } from './routes/inscription'
 import { Route as PaiementsRouteImport } from './routes/paiements'
 import { Route as PlanningRouteImport } from './routes/planning'
+import { Route as EspaceClientProfilRouteImport } from './routes/espace-client_.profil'
 import { Route as GestionSallesRouteImport } from './routes/gestion.salles'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as ApiEspaceRoleRouteImport } from './routes/api/espace.$role'
@@ -49,6 +50,11 @@ const PlanningRoute = PlanningRouteImport.update({
   path: '/planning',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EspaceClientProfilRoute = EspaceClientProfilRouteImport.update({
+  id: '/espace-client_/profil',
+  path: '/espace-client/profil',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GestionSallesRoute = GestionSallesRouteImport.update({
   id: '/gestion/salles',
   path: '/gestion/salles',
@@ -72,6 +78,7 @@ export interface FileRoutesByFullPath {
   '/inscription': typeof InscriptionRoute
   '/paiements': typeof PaiementsRoute
   '/planning': typeof PlanningRoute
+  '/espace-client/profil': typeof EspaceClientProfilRoute
   '/gestion/salles': typeof GestionSallesRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/espace/$role': typeof ApiEspaceRoleRoute
@@ -83,6 +90,7 @@ export interface FileRoutesByTo {
   '/inscription': typeof InscriptionRoute
   '/paiements': typeof PaiementsRoute
   '/planning': typeof PlanningRoute
+  '/espace-client/profil': typeof EspaceClientProfilRoute
   '/gestion/salles': typeof GestionSallesRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/espace/$role': typeof ApiEspaceRoleRoute
@@ -95,6 +103,7 @@ export interface FileRoutesById {
   '/inscription': typeof InscriptionRoute
   '/paiements': typeof PaiementsRoute
   '/planning': typeof PlanningRoute
+  '/espace-client_/profil': typeof EspaceClientProfilRoute
   '/gestion/salles': typeof GestionSallesRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/espace/$role': typeof ApiEspaceRoleRoute
@@ -108,6 +117,7 @@ export interface FileRouteTypes {
     | '/inscription'
     | '/paiements'
     | '/planning'
+    | '/espace-client/profil'
     | '/gestion/salles'
     | '/api/auth/$'
     | '/api/espace/$role'
@@ -119,6 +129,7 @@ export interface FileRouteTypes {
     | '/inscription'
     | '/paiements'
     | '/planning'
+    | '/espace-client/profil'
     | '/gestion/salles'
     | '/api/auth/$'
     | '/api/espace/$role'
@@ -130,6 +141,7 @@ export interface FileRouteTypes {
     | '/inscription'
     | '/paiements'
     | '/planning'
+    | '/espace-client_/profil'
     | '/gestion/salles'
     | '/api/auth/$'
     | '/api/espace/$role'
@@ -142,6 +154,7 @@ export interface RootRouteChildren {
   InscriptionRoute: typeof InscriptionRoute
   PaiementsRoute: typeof PaiementsRoute
   PlanningRoute: typeof PlanningRoute
+  EspaceClientProfilRoute: typeof EspaceClientProfilRoute
   GestionSallesRoute: typeof GestionSallesRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiEspaceRoleRoute: typeof ApiEspaceRoleRoute
@@ -191,6 +204,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlanningRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/espace-client_/profil': {
+      id: '/espace-client_/profil'
+      path: '/espace-client/profil'
+      fullPath: '/espace-client/profil'
+      preLoaderRoute: typeof EspaceClientProfilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/gestion/salles': {
       id: '/gestion/salles'
       path: '/gestion/salles'
@@ -222,6 +242,7 @@ const rootRouteChildren: RootRouteChildren = {
   InscriptionRoute: InscriptionRoute,
   PaiementsRoute: PaiementsRoute,
   PlanningRoute: PlanningRoute,
+  EspaceClientProfilRoute: EspaceClientProfilRoute,
   GestionSallesRoute: GestionSallesRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiEspaceRoleRoute: ApiEspaceRoleRoute,
