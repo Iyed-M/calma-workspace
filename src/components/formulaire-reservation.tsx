@@ -53,7 +53,7 @@ export function FormulaireReservation({
 		reset,
 		formState: { errors, isSubmitting },
 	} = useForm<ReservationSaisie>({
-		resolver: zodResolver(creerReservationSchema(aujourdhui)),
+		resolver: zodResolver(creerReservationSchema(aujourdhui, salle.capacite)),
 		defaultValues: {
 			salleId: salle.id,
 			date: criteres.date,
@@ -228,7 +228,7 @@ export function FormulaireReservation({
 						</dl>
 					</section>
 
-					<FieldError errors={[errors.root]} />
+					<FieldError errors={[errors.root, errors.fin]} />
 
 					<Button type="submit">
 						{isSubmitting

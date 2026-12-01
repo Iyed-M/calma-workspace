@@ -147,3 +147,64 @@ test("US06 — la validation refuse le chevauchement avec un créneau confirmé"
 	]);
 	expect(validateReservation(demandeBase, salle, [])).toEqual([]);
 });
+describe("US12 — règles de réservation", () => {
+	const salle = {
+		id: salleId,
+		type: "salle-reunion" as const,
+		active: true,
+		capacite: 3,
+	};
+
+	test("AC1 — la capacité est inclusive côté formulaire et côté serveur", () => {
+		const demande = { ...demandeBase, nombrePersonnes: 4 };
+		const formulaire = creerReservationSchema(aujourdhui, salle.capacite);
+		expect(formulaire.safeParse(demandeBase).success).toBe(true);
+		expect(formulaire.safeParse(demande).success).toBe(false);
+		expect(validateReservation(demande, salle, [])).toEqual([
+			expect.objectContaining({ code: "capacite", champ: "nombrePersonnes" }),
+		]);
+		expect(validateReservation(demandeBase, salle, [])).toEqual([]);
+	});
+
+	test.each([
+		["10:15", false],
+		["10:30", true],
+		["18:00", true],
+		["18:30", false],
+	])("AC2 — un créneau de 10:00 à %s respecte les bornes : %s", (fin, accepte) => {
+		const resultat = schema.safeParse({ ...demandeBase, fin });
+		expect(resultat.success).toBe(accepte);
+		if (!resultat.success) {
+			expect(resultat.error.issues).toContainEqual(
+				expect.objectContaining({
+					path: ["fin"],
+					message:
+						"La durée de réservation doit être comprise entre 30 minutes et 8 heures.",
+				}),
+			);
+		}
+	});
+
+	test.each([
+		["09:00:00", "10:00:00"],
+		["09:00:00", "09:45:01"],
+		["11:14:59", "12:00:00"],
+	])("AC3 — un écart trop court avec %s – %s est refusé", (debut, fin) => {
+		expect(
+			validateReservation(demandeBase, salle, [
+				{ date: aujourdhui, debut, fin },
+			]),
+		).toEqual([expect.objectContaining({ code: "tampon" })]);
+	});
+
+	test.each([
+		["09:00:00", "09:45:00"],
+		["11:15:00", "12:00:00"],
+	])("AC4 — un écart exact de 15 minutes avec %s – %s est accepté", (debut, fin) => {
+		expect(
+			validateReservation(demandeBase, salle, [
+				{ date: aujourdhui, debut, fin },
+			]),
+		).toEqual([]);
+	});
+});

@@ -35,7 +35,10 @@ export const confirmerReservation = createServerFn({ method: "POST" })
 			return {
 				ok: false,
 				erreurs: data.error.issues.map((issue) => ({
-					code: "validation",
+					code:
+						issue.code === "custom" && issue.params?.code === "duree"
+							? "duree"
+							: "validation",
 					message: issue.message,
 					champ: issue.path[0] as keyof ReservationSaisie | undefined,
 				})),

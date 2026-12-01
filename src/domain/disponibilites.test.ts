@@ -45,8 +45,11 @@ test("le 30e jour et les bornes d’ouverture sont inclus", () => {
 			...recherche,
 			date: "2026-12-30",
 			debut: "08:00",
-			fin: "22:00",
+			fin: "16:00",
 		}).success,
+	).toBe(true);
+	expect(
+		schema.safeParse({ ...recherche, debut: "14:00", fin: "22:00" }).success,
 	).toBe(true);
 });
 
