@@ -133,7 +133,11 @@ test("US06 — la validation refuse le chevauchement avec un créneau confirmé"
 		active: true,
 		capacite: 6,
 	};
-	const creneauConfirme = { date: aujourdhui, debut: "09:30:00", fin: "10:30:00" };
+	const creneauConfirme = {
+		date: aujourdhui,
+		debut: "09:30:00",
+		fin: "10:30:00",
+	};
 
 	expect(validateReservation(demandeBase, salle, [creneauConfirme])).toEqual([
 		{

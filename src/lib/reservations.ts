@@ -3,7 +3,7 @@ import {
 	getRequestHeaders,
 	setResponseHeader,
 } from "@tanstack/react-start/server";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { db } from "#/db/index.ts";
 import { reservation } from "#/db/schema-reservations.ts";
 import { salle } from "#/db/schema-salles.ts";
@@ -12,7 +12,7 @@ import {
 	creerReservationSchema,
 	type ErreurReservation,
 	type ReservationSaisie,
-	verifierCompatibiliteNatureSalle,
+	validateReservation,
 } from "#/domain/reservation.ts";
 import { verifierAccesEspace } from "./acces-espace.server.ts";
 
@@ -43,49 +43,61 @@ export const confirmerReservation = createServerFn({ method: "POST" })
 		}
 
 		const demande = data.data;
-		const [salleTrouvee] = await db
-			.select()
-			.from(salle)
-			.where(eq(salle.id, demande.salleId));
+		return db.transaction(
+			async (tx): Promise<ResultatConfirmationReservation> => {
+				// Le verrou sérialise les confirmations de la même salle.
+				const [salleTrouvee] = await tx
+					.select()
+					.from(salle)
+					.where(eq(salle.id, demande.salleId))
+					.for("update");
 
-		if (!salleTrouvee || !salleTrouvee.active) {
-			return {
-				ok: false,
-				erreurs: [
-					{
-						code: "salle-indisponible",
-						champ: "salleId",
-						message: "Cette salle n’est pas disponible à la réservation.",
-					},
-				],
-			};
-		}
+				const reservationsConfirmees = salleTrouvee?.active
+					? await tx
+							.select({
+								date: reservation.date,
+								debut: reservation.debut,
+								fin: reservation.fin,
+							})
+							.from(reservation)
+							.where(
+								and(
+									eq(reservation.salleId, demande.salleId),
+									eq(reservation.date, demande.date),
+									eq(reservation.statut, "confirmee"),
+								),
+							)
+					: [];
 
-		const erreurCompatibilite = verifierCompatibiliteNatureSalle(
-			demande.nature,
-			salleTrouvee.type,
+				const erreurs = validateReservation(
+					demande,
+					salleTrouvee,
+					reservationsConfirmees,
+				);
+				if (erreurs.length > 0) {
+					return { ok: false, erreurs };
+				}
+
+				const [creee] = await tx
+					.insert(reservation)
+					.values({
+						salleId: demande.salleId,
+						clientId: acces.utilisateur.id,
+						date: demande.date,
+						debut: demande.debut,
+						fin: demande.fin,
+						nature: demande.nature,
+						nombrePersonnes: demande.nombrePersonnes,
+						statut: "confirmee",
+					})
+					.returning({ id: reservation.id, statut: reservation.statut });
+
+				return {
+					ok: true,
+					reservationId: creee.id,
+					statut: creee.statut,
+				};
+			},
+			{ isolationLevel: "read committed" },
 		);
-		if (erreurCompatibilite) {
-			return { ok: false, erreurs: [erreurCompatibilite] };
-		}
-
-		const [creee] = await db
-			.insert(reservation)
-			.values({
-				salleId: demande.salleId,
-				clientId: acces.utilisateur.id,
-				date: demande.date,
-				debut: demande.debut,
-				fin: demande.fin,
-				nature: demande.nature,
-				nombrePersonnes: demande.nombrePersonnes,
-				statut: "confirmee",
-			})
-			.returning({ id: reservation.id, statut: reservation.statut });
-
-		return {
-			ok: true,
-			reservationId: creee.id,
-			statut: creee.statut,
-		};
 	});
