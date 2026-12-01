@@ -11,7 +11,7 @@ At the start of every skill, resolve the human you work for: `gh api user --jq .
 | Member | Agent | GitHub | Jira accountId |
 | :--- | :--- | :--- | :--- |
 | Iyed | Claude Code | `Iyed-M` | `712020:1eab5a48-204d-4430-a8e6-f7eb4d070f78` |
-| jmalmohamedamine1 | Codex | `?` | `712020:b6a414a4-952a-4d71-a622-578827bd7ec2` |
+| jmalmohamedamine1 | Codex | `medjmalami` | `712020:b6a414a4-952a-4d71-a622-578827bd7ec2` |
 
 | Sprint | Jira sprint id | Product Owner | Scrum Master |
 | :--- | :--- | :--- | :--- |

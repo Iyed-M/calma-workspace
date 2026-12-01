@@ -49,3 +49,27 @@ Rule values and formulas are specified in `backlog.md` (Paramètres du centre, U
 | `creneauxEnConflit` | `src/domain/disponibilites.ts` | SCRUM-8 | `(premier: Creneau, second: Creneau) → boolean` |
 | `filtrerSallesDisponibles` | `src/domain/disponibilites.ts` | SCRUM-8 | `(salles, reservations, recherche: RechercheSalles) → Salle[]` |
 | `creerInscriptionSchema` | `src/domain/inscription.ts` | SCRUM-5 | `(aujourdhui: string) → ZodSchema<InscriptionSaisie>` |
+
+
+## Contrats du Sprint 2
+
+### Données de réservation · Iyed (SCRUM-9)
+
+La migration étend `reservation` avec `client_id` (texte, référence vers `user.id`), `nature`, `nombre_personnes` (entier positif) et `statut`. Une nouvelle réservation créée par l’application renseigne les quatre champs avec l’identité du client connecté et le statut `confirmee`. Les anciens créneaux restent occupés et peuvent avoir `client_id`, `nature` et `nombre_personnes` à NULL. Leur statut est repris à `confirmee` pour la recherche et la détection des conflits. La date et les heures conservent leur représentation locale au centre.
+
+### Confirmation de réservation · Iyed (SCRUM-9) puis Amine (SCRUM-10 et SCRUM-22)
+
+Depuis `/espace-client`, la fonction serveur de mutation `confirmerReservation(demande: ReservationSaisie)` exige une session client. `ReservationSaisie` comprend `salleId`, `date`, `debut`, `fin`, `nature` et `nombrePersonnes`. Le serveur lit l’identité de la session, revalide la saisie et utilise les données actuelles de la salle. Le succès renvoie `{ ok: true, reservationId: string, statut: "confirmee" }`. Un refus renvoie `{ ok: false, erreurs: ErreurReservation[] }`. Chaque erreur comporte un `code`, un `message` en français et, le cas échéant, un `champ` de la demande. Le formulaire affiche le message et rafraîchit les disponibilités après confirmation.
+
+SCRUM-10 verrouille la salle pendant la relecture des réservations confirmées du jour, la validation et l’insertion, dans la même transaction. Un chevauchement renvoie le code `chevauchement` avec « Cette salle est déjà réservée sur ce créneau ». SCRUM-22 utilise le même point d’écriture pour la capacité, la durée et le temps tampon, avec les codes `capacite`, `duree` et `tampon`.
+
+| Fonction | Module | Responsable | Signature |
+| :--- | :--- | :--- | :--- |
+| `creerReservationSchema` | `src/domain/reservation.ts` | Iyed | `(aujourdhui: string) → ZodSchema<ReservationSaisie>` |
+| `validateReservation` | `src/domain/reservation.ts` | Amine | `(demande: ReservationSaisie, salle: { id: string, type: TypeSalle, active: boolean, capacite: number }, reservationsConfirmees: readonly Creneau[]) → ErreurReservation[]` |
+
+Le formulaire et le serveur partagent le schéma de saisie. Le serveur fournit à la fonction pure les créneaux confirmés de la salle et de la date demandées. La recherche et la confirmation partagent les calculs de créneau et les paramètres définis dans `src/domain/parametres-centre.ts`.
+
+### Profil client · Iyed (SCRUM-21)
+
+La page `/espace-client/profil` et les fonctions serveur `chargerProfilClient()` et `modifierProfilClient({ nom, prenom, telephone, profil })` exigent une session client. La lecture utilise le compte connecté et charge aussi son email pour l’affichage en lecture seule. La mutation revalide les quatre champs selon les règles de l’inscription et met à jour le compte de la session avec les colonnes existantes de `user`.
