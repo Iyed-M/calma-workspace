@@ -3,6 +3,7 @@ import {
 	estNatureIndividuelle,
 	libellesNatureReservation,
 	naturesReservation,
+	validateReservation,
 	verifierCompatibiliteNatureSalle,
 } from "./reservation.ts";
 
@@ -123,4 +124,22 @@ test("le schéma refuse un créneau invalide ou une salle invalide", () => {
 	expect(schema.safeParse({ ...demandeBase, fin: "09:30" }).success).toBe(
 		false,
 	);
+});
+
+test("US06 — la validation refuse le chevauchement avec un créneau confirmé", () => {
+	const salle = {
+		id: salleId,
+		type: "salle-reunion" as const,
+		active: true,
+		capacite: 6,
+	};
+	const creneauConfirme = { date: aujourdhui, debut: "09:30:00", fin: "10:30:00" };
+
+	expect(validateReservation(demandeBase, salle, [creneauConfirme])).toEqual([
+		{
+			code: "chevauchement",
+			message: "Cette salle est déjà réservée sur ce créneau",
+		},
+	]);
+	expect(validateReservation(demandeBase, salle, [])).toEqual([]);
 });
