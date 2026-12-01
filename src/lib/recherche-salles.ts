@@ -3,7 +3,7 @@ import {
 	getRequestHeaders,
 	setResponseHeader,
 } from "@tanstack/react-start/server";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { z } from "zod";
 import { db } from "#/db/index.ts";
 import { listerSallesActives } from "#/db/salles.ts";
@@ -32,7 +32,15 @@ export const rechercherSalles = createServerFn({ method: "POST" })
 
 		const [salles, reservations] = await Promise.all([
 			listerSallesActives(),
-			db.select().from(reservation).where(eq(reservation.date, data.data.date)),
+			db
+				.select()
+				.from(reservation)
+				.where(
+					and(
+						eq(reservation.date, data.data.date),
+						eq(reservation.statut, "confirmee"),
+					),
+				),
 		]);
 		return {
 			salles: filtrerSallesDisponibles(salles, reservations, data.data),

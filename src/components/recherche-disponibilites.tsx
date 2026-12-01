@@ -1,6 +1,11 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import {
+	FormulaireReservation,
+	type ReservationConfirmee,
+	type SalleDisponible,
+} from "#/components/formulaire-reservation.tsx";
 import { Button } from "#/components/ui/button.tsx";
 import {
 	Field,
@@ -16,14 +21,8 @@ import {
 	type RechercheSalles,
 } from "#/domain/disponibilites.ts";
 import { horizonRechercheJours } from "#/domain/parametres-centre.ts";
-import {
-	libellesEquipement,
-	libellesTypeSalle,
-	type SalleSaisie,
-} from "#/domain/salle.ts";
+import { libellesEquipement, libellesTypeSalle } from "#/domain/salle.ts";
 import { rechercherSalles } from "#/lib/recherche-salles.ts";
-
-type SalleDisponible = SalleSaisie & { id: string };
 
 const champsHoraires = [
 	{ champ: "debut", libelle: "Heure de début" },
@@ -36,6 +35,9 @@ export function RechercheDisponibilites({
 	aujourdhui: string;
 }) {
 	const [salles, setSalles] = useState<SalleDisponible[]>();
+	const [criteres, setCriteres] = useState<RechercheSalles>();
+	const [salleSelectionnee, setSalleSelectionnee] = useState<SalleDisponible>();
+	const [confirmation, setConfirmation] = useState<ReservationConfirmee>();
 	const {
 		register,
 		handleSubmit,
@@ -46,21 +48,41 @@ export function RechercheDisponibilites({
 		defaultValues: { date: aujourdhui, nombrePersonnes: 1 },
 	});
 
+	async function lancerRecherche(saisie: RechercheSalles) {
+		const resultat = await rechercherSalles({ data: saisie });
+		if (resultat.salles) {
+			setSalles(resultat.salles);
+			setCriteres(saisie);
+			return true;
+		}
+		for (const [champ, messages] of Object.entries(resultat.erreurs)) {
+			setError(champ as keyof RechercheSalles, { message: messages[0] });
+		}
+		return false;
+	}
+
 	const soumettre = handleSubmit(async (saisie) => {
 		setSalles(undefined);
+		setSalleSelectionnee(undefined);
+		setConfirmation(undefined);
 		try {
-			const resultat = await rechercherSalles({ data: saisie });
-			if (resultat.salles) {
-				setSalles(resultat.salles);
-				return;
-			}
-			for (const [champ, messages] of Object.entries(resultat.erreurs)) {
-				setError(champ as keyof RechercheSalles, { message: messages[0] });
-			}
+			await lancerRecherche(saisie);
 		} catch {
 			setError("root", { message: "La recherche a échoué. Réessayez." });
 		}
 	});
+
+	async function apresConfirmation(details: ReservationConfirmee) {
+		setSalleSelectionnee(undefined);
+		setConfirmation(details);
+		if (criteres) {
+			try {
+				await lancerRecherche(criteres);
+			} catch {
+				// La confirmation reste affichée même si le rafraîchissement échoue.
+			}
+		}
+	}
 
 	return (
 		<section aria-labelledby="recherche-titre" className="space-y-5">
@@ -70,7 +92,11 @@ export function RechercheDisponibilites({
 			<form
 				noValidate
 				onSubmit={soumettre}
-				onChange={() => setSalles(undefined)}
+				onChange={() => {
+					setSalles(undefined);
+					setSalleSelectionnee(undefined);
+					setConfirmation(undefined);
+				}}
 				className="rounded-lg border bg-card p-5"
 			>
 				<fieldset disabled={isSubmitting} className="space-y-4">
@@ -144,12 +170,46 @@ export function RechercheDisponibilites({
 					</Button>
 				</fieldset>
 			</form>
-			<div aria-live="polite">{salles && <Resultats salles={salles} />}</div>
+			{confirmation && (
+				<output className="block rounded-lg border border-emerald-500/40 bg-emerald-500/10 p-4 text-sm text-emerald-900 dark:text-emerald-200">
+					Réservation confirmée (statut : Confirmée) pour{" "}
+					<strong>{confirmation.salle.nom}</strong> le{" "}
+					<strong>{confirmation.date}</strong> de{" "}
+					<strong>{confirmation.debut}</strong> à{" "}
+					<strong>{confirmation.fin}</strong>.
+				</output>
+			)}
+			<div aria-live="polite">
+				{salles && (
+					<Resultats
+						salles={salles}
+						onChoisirSalle={(salle) => {
+							setConfirmation(undefined);
+							setSalleSelectionnee(salle);
+						}}
+					/>
+				)}
+			</div>
+			{salleSelectionnee && criteres && (
+				<FormulaireReservation
+					aujourdhui={aujourdhui}
+					salle={salleSelectionnee}
+					criteres={criteres}
+					onAnnuler={() => setSalleSelectionnee(undefined)}
+					onConfirmee={apresConfirmation}
+				/>
+			)}
 		</section>
 	);
 }
 
-function Resultats({ salles }: { salles: SalleDisponible[] }) {
+function Resultats({
+	salles,
+	onChoisirSalle,
+}: {
+	salles: SalleDisponible[];
+	onChoisirSalle: (salle: SalleDisponible) => void;
+}) {
 	if (salles.length === 0)
 		return <p>Aucune salle disponible pour ce créneau</p>;
 
@@ -172,6 +232,14 @@ function Resultats({ salles }: { salles: SalleDisponible[] }) {
 									.join(", ")
 							: "Sans équipement"}
 					</p>
+					<Button
+						type="button"
+						variant="secondary"
+						size="sm"
+						onClick={() => onChoisirSalle(salle)}
+					>
+						Réserver
+					</Button>
 				</li>
 			))}
 		</ul>
