@@ -147,7 +147,6 @@ test("US06 — la validation refuse le chevauchement avec un créneau confirmé"
 	]);
 	expect(validateReservation(demandeBase, salle, [])).toEqual([]);
 });
-
 describe("US12 — règles de réservation", () => {
 	const salle = {
 		id: salleId,

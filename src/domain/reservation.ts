@@ -119,6 +119,7 @@ function verifierCapaciteReservation(
 	};
 }
 
+
 export function validateReservation(
 	demande: ReservationSaisie,
 	salle:
@@ -150,6 +151,7 @@ export function validateReservation(
 	);
 	if (erreurCapacite) return [erreurCapacite];
 
+
 	if (
 		reservationsConfirmees.some((creneau) =>
 			creneauxSeChevauchent(demande, creneau),
@@ -175,6 +177,7 @@ export function validateReservation(
 			},
 		];
 	}
+
 
 	return [];
 }
