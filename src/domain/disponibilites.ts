@@ -82,14 +82,26 @@ export type RechercheSalles = z.infer<
 	ReturnType<typeof creerRechercheSallesSchema>
 >;
 
-type Creneau = Pick<RechercheSalles, "date" | "debut" | "fin">;
+export type Creneau = Pick<RechercheSalles, "date" | "debut" | "fin">;
 
-export function creneauxEnConflit(premier: Creneau, second: Creneau) {
+function intervallesEnConflit(
+	premier: Creneau,
+	second: Creneau,
+	tamponMinutes: number,
+) {
 	return (
 		premier.date === second.date &&
-		enMinutes(premier.debut) < enMinutes(second.fin) + tempsTamponMinutes &&
-		enMinutes(second.debut) < enMinutes(premier.fin) + tempsTamponMinutes
+		enMinutes(premier.debut) < enMinutes(second.fin) + tamponMinutes &&
+		enMinutes(second.debut) < enMinutes(premier.fin) + tamponMinutes
 	);
+}
+
+export function creneauxSeChevauchent(premier: Creneau, second: Creneau) {
+	return intervallesEnConflit(premier, second, 0);
+}
+
+export function creneauxEnConflit(premier: Creneau, second: Creneau) {
+	return intervallesEnConflit(premier, second, tempsTamponMinutes);
 }
 
 export function filtrerSallesDisponibles<

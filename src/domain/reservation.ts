@@ -1,5 +1,9 @@
 import { z } from "zod";
-import { creerRechercheSallesSchema } from "./disponibilites.ts";
+import {
+	type Creneau,
+	creerRechercheSallesSchema,
+	creneauxSeChevauchent,
+} from "./disponibilites.ts";
 import { libellesTypeSalle, type typesSalle } from "./salle.ts";
 
 export const naturesReservation = [
@@ -88,4 +92,45 @@ export function verifierCompatibiliteNatureSalle(
 		champ: "nature",
 		message: `La nature « ${libellesNatureReservation[nature]} » n’est pas compatible avec une salle de type « ${libellesTypeSalle[typeSalle]} ».`,
 	};
+}
+
+export function validateReservation(
+	demande: ReservationSaisie,
+	salle:
+		| { id: string; type: TypeSalle; active: boolean; capacite: number }
+		| undefined,
+	reservationsConfirmees: readonly Creneau[],
+): ErreurReservation[] {
+	if (!salle?.active) {
+		return [
+			{
+				code: "salle-indisponible",
+				champ: "salleId",
+				message: "Cette salle n’est pas disponible à la réservation.",
+			},
+		];
+	}
+
+	const erreurCompatibilite = verifierCompatibiliteNatureSalle(
+		demande.nature,
+		salle.type,
+	);
+	if (erreurCompatibilite) {
+		return [erreurCompatibilite];
+	}
+
+	if (
+		reservationsConfirmees.some((creneau) =>
+			creneauxSeChevauchent(demande, creneau),
+		)
+	) {
+		return [
+			{
+				code: "chevauchement",
+				message: "Cette salle est déjà réservée sur ce créneau",
+			},
+		];
+	}
+
+	return [];
 }
