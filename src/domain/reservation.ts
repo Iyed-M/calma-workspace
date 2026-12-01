@@ -2,8 +2,10 @@ import { z } from "zod";
 import {
 	type Creneau,
 	creerRechercheSallesSchema,
+	creneauxEnConflit,
 	creneauxSeChevauchent,
 } from "./disponibilites.ts";
+import { tempsTamponMinutes } from "./parametres-centre.ts";
 import { libellesTypeSalle, type typesSalle } from "./salle.ts";
 
 export const naturesReservation = [
@@ -43,7 +45,7 @@ export function estNatureIndividuelle(nature: NatureReservation) {
 	return nature === "etude-personnelle" || nature === "tache-personnelle";
 }
 
-export function creerReservationSchema(aujourdhui: string) {
+export function creerReservationSchema(aujourdhui: string, capacite?: number) {
 	return creerRechercheSallesSchema(aujourdhui)
 		.extend({
 			salleId: z.uuid({ error: "Identifiant de salle invalide." }),
@@ -52,6 +54,17 @@ export function creerReservationSchema(aujourdhui: string) {
 			}),
 		})
 		.superRefine(({ nature, nombrePersonnes }, ctx) => {
+			const erreurCapacite =
+				capacite === undefined
+					? null
+					: verifierCapaciteReservation(nombrePersonnes, capacite);
+			if (erreurCapacite) {
+				ctx.addIssue({
+					code: "custom",
+					path: ["nombrePersonnes"],
+					message: erreurCapacite.message,
+				});
+			}
 			if (estNatureIndividuelle(nature)) {
 				if (nombrePersonnes !== 1) {
 					ctx.addIssue({
@@ -94,6 +107,18 @@ export function verifierCompatibiliteNatureSalle(
 	};
 }
 
+function verifierCapaciteReservation(
+	nombrePersonnes: number,
+	capacite: number,
+): ErreurReservation | null {
+	if (nombrePersonnes <= capacite) return null;
+	return {
+		code: "capacite",
+		champ: "nombrePersonnes",
+		message: `La capacité maximale de cette salle est de ${capacite} ${capacite === 1 ? "personne" : "personnes"}.`,
+	};
+}
+
 export function validateReservation(
 	demande: ReservationSaisie,
 	salle:
@@ -119,6 +144,12 @@ export function validateReservation(
 		return [erreurCompatibilite];
 	}
 
+	const erreurCapacite = verifierCapaciteReservation(
+		demande.nombrePersonnes,
+		salle.capacite,
+	);
+	if (erreurCapacite) return [erreurCapacite];
+
 	if (
 		reservationsConfirmees.some((creneau) =>
 			creneauxSeChevauchent(demande, creneau),
@@ -128,6 +159,19 @@ export function validateReservation(
 			{
 				code: "chevauchement",
 				message: "Cette salle est déjà réservée sur ce créneau",
+			},
+		];
+	}
+
+	if (
+		reservationsConfirmees.some((creneau) =>
+			creneauxEnConflit(demande, creneau),
+		)
+	) {
+		return [
+			{
+				code: "tampon",
+				message: `Respectez un temps tampon de ${tempsTamponMinutes} minutes entre deux réservations de cette salle.`,
 			},
 		];
 	}

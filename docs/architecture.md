@@ -62,14 +62,16 @@ La migration étend `reservation` avec `client_id` (texte, référence vers `use
 
 Depuis `/espace-client`, la fonction serveur de mutation `confirmerReservation(demande: ReservationSaisie)` exige une session client. `ReservationSaisie` comprend `salleId`, `date`, `debut`, `fin`, `nature` et `nombrePersonnes`. Le serveur lit l’identité de la session, revalide la saisie et utilise les données actuelles de la salle. Le succès renvoie `{ ok: true, reservationId: string, statut: "confirmee" }`. Un refus renvoie `{ ok: false, erreurs: ErreurReservation[] }`. Chaque erreur comporte un `code`, un `message` en français et, le cas échéant, un `champ` de la demande. Le formulaire affiche le message et rafraîchit les disponibilités après confirmation.
 
-SCRUM-10 verrouille la salle pendant la relecture des réservations confirmées du jour, la validation et l’insertion, dans une transaction PostgreSQL en isolation `READ COMMITTED`. La relecture démarre après l’acquisition du verrou, ce qui lui permet de voir une confirmation concurrente qui vient de se terminer. [ADR 004](adr/004-confirmation-concurrente.md). Un chevauchement renvoie le code `chevauchement` avec « Cette salle est déjà réservée sur ce créneau ». SCRUM-22 utilise le même point d’écriture pour la capacité, la durée et le temps tampon, avec les codes `capacite`, `duree` et `tampon`.
+SCRUM-10 verrouille la salle pendant la relecture des réservations confirmées du jour, la validation et l’insertion, dans une transaction PostgreSQL en isolation `READ COMMITTED`. La relecture démarre après l’acquisition du verrou, ce qui lui permet de voir une confirmation concurrente qui vient de se terminer. [ADR 004](adr/004-confirmation-concurrente.md). Un chevauchement renvoie le code `chevauchement` avec « Cette salle est déjà réservée sur ce créneau ».
 
 | Fonction | Module | Responsable | Signature |
 | :--- | :--- | :--- | :--- |
-| `creerReservationSchema` | `src/domain/reservation.ts` | Iyed | `(aujourdhui: string) → ZodSchema<ReservationSaisie>` |
+| `creerReservationSchema` | `src/domain/reservation.ts` | Iyed / Amine | `(aujourdhui: string, capacite?: number) → ZodSchema<ReservationSaisie>` |
 | `validateReservation` | `src/domain/reservation.ts` | Amine | `(demande: ReservationSaisie, salle: { id: string, type: TypeSalle, active: boolean, capacite: number } \| undefined, reservationsConfirmees: readonly Creneau[]) → ErreurReservation[]` |
 
-Le formulaire et le serveur partagent le schéma de saisie. Le serveur fournit à la fonction pure les créneaux confirmés de la salle et de la date demandées. La recherche et la confirmation partagent les calculs de créneau et les paramètres définis dans `src/domain/parametres-centre.ts`.
+Le formulaire et le serveur partagent le schéma de saisie. La recherche et la confirmation rejettent les durées hors de l’intervalle inclusif de 30 minutes à 8 heures. La confirmation renvoie alors `duree` avec le champ `fin`.
+
+Le formulaire compare le nombre de personnes à la capacité affichée. Dans la transaction de confirmation, `validateReservation` utilise la capacité actuelle de la salle verrouillée et renvoie `capacite` avec le champ `nombrePersonnes` si elle est dépassée. Elle contrôle aussi les créneaux confirmés de la salle à la date demandée. La recherche et la confirmation réutilisent `creneauxEnConflit` avec un temps tampon de 15 minutes. Un écart strictement inférieur est refusé avec le code `tampon` après le contrôle des chevauchements. Les limites et la granularité de 30 minutes des heures de saisie sont définies dans `src/domain/parametres-centre.ts`.
 
 ### Profil client · Iyed (SCRUM-21)
 

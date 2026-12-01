@@ -1,5 +1,7 @@
 import { z } from "zod";
 import {
+	dureeMaxReservationMinutes,
+	dureeMinReservationMinutes,
 	fuseauHoraireCentre,
 	horizonRechercheJours,
 	minuteFermeture,
@@ -53,6 +55,8 @@ const horaireSchema = z.iso
 		`Choisissez une heure par pas de ${pasCreneauMinutes} minutes.`,
 	);
 
+const messageDureeReservation = `La durée de réservation doit être comprise entre ${dureeMinReservationMinutes} minutes et ${dureeMaxReservationMinutes / 60} heures.`;
+
 export function creerRechercheSallesSchema(aujourdhui: string) {
 	return z
 		.object({
@@ -75,7 +79,23 @@ export function creerRechercheSallesSchema(aujourdhui: string) {
 		.refine(({ debut, fin }) => debut < fin, {
 			path: ["fin"],
 			error: "L’heure de fin doit être après l’heure de début.",
-		});
+		})
+		.refine(
+			({ debut, fin }) => {
+				const duree = enMinutes(fin) - enMinutes(debut);
+				// L’ordre du créneau a son propre message de validation.
+				return (
+					duree <= 0 ||
+					(duree >= dureeMinReservationMinutes &&
+						duree <= dureeMaxReservationMinutes)
+				);
+			},
+			{
+				path: ["fin"],
+				error: messageDureeReservation,
+				params: { code: "duree" },
+			},
+		);
 }
 
 export type RechercheSalles = z.infer<
