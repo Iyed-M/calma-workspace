@@ -21,12 +21,20 @@ function EspaceClient() {
 		<Espace
 			titre="Espace client"
 			actions={
-				<Link
-					to="/espace-client/profil"
-					className={buttonVariants({ variant: "outline" })}
-				>
-					Mon profil
-				</Link>
+				<>
+					<Link
+						to="/espace-client/reservations"
+						className={buttonVariants({ variant: "outline" })}
+					>
+						Mes réservations
+					</Link>
+					<Link
+						to="/espace-client/profil"
+						className={buttonVariants({ variant: "outline" })}
+					>
+						Mon profil
+					</Link>
+				</>
 			}
 		>
 			<RechercheDisponibilites aujourdhui={aujourdhui} />
