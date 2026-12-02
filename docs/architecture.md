@@ -103,4 +103,8 @@ La migration `0006_aromatic_daimon_hellstrom.sql` ajoute `tarif_horaire_millimes
 
 - `src/domain/planning.ts` définit `calculerTauxOccupation(heuresReservees: number, heuresOuverture: number): number`.
 - Page `/planning` réservée à `agent-suivi` : fonction serveur `chargerPlanningJour(date: string)` renvoyant les salles actives avec leurs réservations confirmées du jour triées par heure de début, le statut de paiement et le taux d’occupation journalier.
-- La page `/espace-client/reservations` et `chargerMesReservations()` exigent le rôle `client`. SCRUM-12 fournit les réservations confirmées du client connecté avec `prixMillimes`, `statutPaiement` et `paiementId` pour consulter le reçu. SCRUM-23 complétera la présentation avec les groupes `aVenir` et `passees`.
+
+#### Mes réservations · Amine (SCRUM-23)
+
+- La page `/espace-client/reservations` et `chargerMesReservations()` exigent le rôle `client`. La fonction lit les réservations du client connecté et renvoie `{ aVenir, passees }`. Le groupe `aVenir` contient les créneaux dont la fin est encore à venir dans le fuseau du centre, triés par date et heure de début croissantes. Le groupe `passees` contient les créneaux terminés, du plus récent au plus ancien. [ADR 006](adr/006-classement-mes-reservations.md)
+- Chaque entrée contient l’identifiant de réservation, le nom de salle, la date, le début et la fin, la nature, le nombre de personnes, le statut, `prixMillimes`, `statutPaiement` et `paiementId` pour consulter le reçu. La nature, le nombre de personnes et le prix peuvent être absents sur les anciennes réservations.

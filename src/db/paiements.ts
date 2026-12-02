@@ -52,21 +52,16 @@ export function rechercherReservationsPaiement(filtres: {
 
 export function chercherReservationsClient(clientId: string) {
 	return db
-		.select(creneau)
+		.select({
+			...creneau,
+			nature: reservation.nature,
+			nombrePersonnes: reservation.nombrePersonnes,
+			statut: reservation.statut,
+		})
 		.from(reservation)
 		.innerJoin(salle, eq(salle.id, reservation.salleId))
 		.leftJoin(paiement, eq(paiement.reservationId, reservation.id))
-		.where(
-			and(
-				eq(reservation.clientId, clientId),
-				eq(reservation.statut, "confirmee"),
-			),
-		)
-		.orderBy(
-			asc(reservation.date),
-			asc(reservation.debut),
-			asc(reservation.id),
-		);
+		.where(eq(reservation.clientId, clientId));
 }
 
 export function encaisserReservation(
