@@ -3,10 +3,12 @@ import { getRequestHeaders } from "@tanstack/react-start/server";
 import { z } from "zod";
 import {
 	changerStatutSalle,
+	definirTarifSalle,
 	enregistrerSalle,
 	listerSalles,
 } from "#/db/salles.ts";
 import { salleSchema } from "#/domain/salle.ts";
+import { tarifSchema } from "#/domain/tarification.ts";
 import { verifierAccesEspace } from "./acces-espace.server.ts";
 
 const verifierGerant = createMiddleware({ type: "function" }).server(
@@ -31,3 +33,8 @@ export const changerStatutGestionSalle = createServerFn({ method: "POST" })
 	.middleware([verifierGerant])
 	.validator(z.object({ id: z.uuid(), active: z.boolean() }))
 	.handler(({ data }) => changerStatutSalle(data.id, data.active));
+
+export const definirTarifGestionSalle = createServerFn({ method: "POST" })
+	.middleware([verifierGerant])
+	.validator(z.object({ id: z.uuid(), saisie: tarifSchema }))
+	.handler(({ data }) => definirTarifSalle(data.id, data.saisie));

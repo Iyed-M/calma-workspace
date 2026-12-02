@@ -34,6 +34,8 @@ test.beforeAll(async ({ request, baseURL }) => {
 			type: "salle-reunion",
 			capacite: 3,
 			active: true,
+			tarifHoraireMillimes: 5000,
+			tarifJournalierMillimes: 30000,
 		});
 		await tx.insert(user).values({
 			id: clientId,

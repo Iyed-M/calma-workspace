@@ -9,6 +9,7 @@ import {
 	pasCreneauMinutes,
 	tempsTamponMinutes,
 } from "./parametres-centre.ts";
+import { aUnTarif } from "./tarification.ts";
 
 const formatDateCentre = new Intl.DateTimeFormat("sv-SE", {
 	timeZone: fuseauHoraireCentre,
@@ -125,7 +126,13 @@ export function creneauxEnConflit(premier: Creneau, second: Creneau) {
 }
 
 export function filtrerSallesDisponibles<
-	Salle extends { id: string; active: boolean; capacite: number },
+	Salle extends {
+		id: string;
+		active: boolean;
+		capacite: number;
+		tarifHoraireMillimes?: number | null;
+		tarifJournalierMillimes?: number | null;
+	},
 >(
 	salles: readonly Salle[],
 	reservations: ReadonlyArray<Creneau & { salleId: string }>,
@@ -139,6 +146,7 @@ export function filtrerSallesDisponibles<
 	return salles.filter(
 		(salle) =>
 			salle.active &&
+			aUnTarif(salle) &&
 			salle.capacite >= recherche.nombrePersonnes &&
 			!sallesOccupees.has(salle.id),
 	);

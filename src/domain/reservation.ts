@@ -7,6 +7,7 @@ import {
 } from "./disponibilites.ts";
 import { tempsTamponMinutes } from "./parametres-centre.ts";
 import { libellesTypeSalle, type typesSalle } from "./salle.ts";
+import { aUnTarif } from "./tarification.ts";
 
 export const naturesReservation = [
 	"etude-personnelle",
@@ -122,7 +123,14 @@ function verifierCapaciteReservation(
 export function validateReservation(
 	demande: ReservationSaisie,
 	salle:
-		| { id: string; type: TypeSalle; active: boolean; capacite: number }
+		| {
+				id: string;
+				type: TypeSalle;
+				active: boolean;
+				capacite: number;
+				tarifHoraireMillimes: number | null;
+				tarifJournalierMillimes: number | null;
+		  }
 		| undefined,
 	reservationsConfirmees: readonly Creneau[],
 ): ErreurReservation[] {
@@ -132,6 +140,17 @@ export function validateReservation(
 				code: "salle-indisponible",
 				champ: "salleId",
 				message: "Cette salle n’est pas disponible à la réservation.",
+			},
+		];
+	}
+
+	if (!aUnTarif(salle)) {
+		return [
+			{
+				code: "tarif-manquant",
+				champ: "salleId",
+				message:
+					"Cette salle n’a pas encore de tarif défini et ne peut pas être réservée.",
 			},
 		];
 	}
