@@ -19,27 +19,27 @@ La page `/planning` transmet la date sélectionnée dans l’URL. `chargerPlanni
 | SCRUM-76 · Construire la vue et le sélecteur de date | Amine | 2 |
 | SCRUM-77 · Automatiser les critères Playwright | Amine | 1 |
 
-Le taux est calculé à partir des durées des réservations. Le temps tampon sert à la validation des créneaux et reste hors du numérateur. Les heures d’ouverture viennent de `src/domain/parametres-centre.ts`.
+Le taux est calculé à partir des durées des réservations. Le temps tampon sert à la validation des créneaux et reste hors du numérateur. Les heures d’ouverture viennent de `src/domain/parametres-centre.ts`. Le planning réutilise les statuts et les libellés du paiement définis par [SCRUM-12](SCRUM-12.md).
 
 **Extraits à présenter**
 
-- `src/lib/planning.ts:45` · La jointure applique la date aux réservations et conserve ainsi les salles libres.
+- `src/lib/planning.ts:46` · La jointure applique la date aux réservations et conserve ainsi les salles libres.
 - `src/domain/planning.ts:9` · La formule exprime le rapport entre heures réservées et heures d’ouverture en pourcentage.
-- `src/routes/planning.tsx:31` · La page affiche le jour consulté en toutes lettres à partir de la date chargée.
+- `src/routes/planning.tsx:104` · La colonne de paiement affiche le libellé français du statut lu en base.
 
-**Reste à faire**
+**Difficulté rencontrée**
 
-Après la fusion de SCRUM-12, sélectionner `reservation.statutPaiement`, afficher « En attente » et « Payée », compléter AC2 avec les deux statuts et produire sa capture. Relancer les vérifications et ouvrir la PR après validation des cinq critères.
+Le statut de paiement dépendait de la migration SCRUM-12. Après sa fusion, le scénario AC2 a d’abord échoué sur l’absence du libellé « En attente ». Le chargement du statut enregistré et l’ajout de sa colonne ont permis de vérifier les deux valeurs dans le même planning.
 
 ## Tests
 
 Deux tests Jest couvrent le calcul d’un pourcentage et le cas d’une salle libre.
-Biome, TypeScript et les 113 tests Jest passent. La suite Playwright a passé ses 56 tests sur la base de test isolée. Les cinq scénarios de la story ont été relancés après l’ajout de la date en toutes lettres. Le scénario AC2 couvre les champs disponibles à ce stade.
+Biome, TypeScript et les 117 tests Jest passent. Les cinq scénarios Playwright de la story passent et leurs captures ont été vérifiées. La suite complète passe ses 62 scénarios après application des migrations sur une base PostgreSQL vierge et isolée.
 
 | Critère | Scénario Playwright | Preuve |
 | :--- | :--- | :--- |
 | AC1 | Jour courant, regroupement, tri et ancien créneau | [AC1.png](../../evidence/SCRUM-13/AC1.png) |
-| AC2 | Créneau, client, nature et effectif vérifiés, statut de paiement à intégrer | En attente de SCRUM-12 |
+| AC2 | Créneau, client, nature, effectif et statuts « En attente » et « Payée » | [AC2.png](../../evidence/SCRUM-13/AC2.png) |
 | AC3 | Changement de date et actualisation des réservations | [AC3.png](../../evidence/SCRUM-13/AC3.png) |
 | AC4 | Libellé « Libre toute la journée » dans la salle sans créneau | [AC4.png](../../evidence/SCRUM-13/AC4.png) |
 | AC5 | Pourcentages de 25 %, 3,6 % et 0 % à partir des créneaux | [AC5.png](../../evidence/SCRUM-13/AC5.png) |
