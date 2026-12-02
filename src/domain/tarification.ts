@@ -63,7 +63,15 @@ function enMinutes(heure: string) {
 	return Number(heures) * 60 + Number(minutes) + Number(secondes) / 60;
 }
 
-export function calculerPrixReservation({
+export const typesTarif = ["horaire", "journalier"] as const;
+export type TypeTarif = (typeof typesTarif)[number];
+
+export const libellesTypeTarif = {
+	horaire: "tarif horaire",
+	journalier: "tarif journalier",
+} satisfies Record<TypeTarif, string>;
+
+export function calculerDetailPrixReservation({
 	debut,
 	fin,
 	tarifHoraireMillimes,
@@ -73,8 +81,20 @@ export function calculerPrixReservation({
 	fin: string;
 	tarifHoraireMillimes: number;
 	tarifJournalierMillimes: number;
-}) {
+}): { prixMillimes: number; typeTarif: TypeTarif } {
 	const dureeMinutes = enMinutes(fin) - enMinutes(debut);
 	const prixHoraire = Math.round((dureeMinutes / 60) * tarifHoraireMillimes);
-	return Math.min(prixHoraire, tarifJournalierMillimes);
+	if (tarifJournalierMillimes <= prixHoraire) {
+		return { prixMillimes: tarifJournalierMillimes, typeTarif: "journalier" };
+	}
+	return { prixMillimes: prixHoraire, typeTarif: "horaire" };
+}
+
+export function calculerPrixReservation(parametres: {
+	debut: string;
+	fin: string;
+	tarifHoraireMillimes: number;
+	tarifJournalierMillimes: number;
+}) {
+	return calculerDetailPrixReservation(parametres).prixMillimes;
 }

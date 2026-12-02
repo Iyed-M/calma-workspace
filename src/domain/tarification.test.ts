@@ -1,7 +1,9 @@
 import {
+	calculerDetailPrixReservation,
 	calculerPrixReservation,
 	dinarsEnMillimes,
 	formaterMontantTnd,
+	libellesTypeTarif,
 	millimesEnDinars,
 	tarifSchema,
 } from "./tarification.ts";
@@ -76,5 +78,24 @@ describe("US14 — tarification des salles", () => {
 				tarifJournalierMillimes: 30000,
 			}),
 		).toBe(attendu);
+	});
+});
+
+describe("US07 — prix de la réservation et type de tarif", () => {
+	test.each([
+		["10:00", "11:30", 7500, "horaire", "tarif horaire"],
+		["09:00", "13:00", 20000, "horaire", "tarif horaire"],
+		["09:00", "16:00", 30000, "journalier", "tarif journalier"],
+		["09:00", "15:00", 30000, "journalier", "tarif journalier"],
+		["08:30", "09:00", 2500, "horaire", "tarif horaire"],
+	] as const)("AC1 & AC5 — %s–%s (5 TND/h, 30 TND/j) -> %i millimes (%s)", (debut, fin, prixMillimes, typeTarif, libelle) => {
+		const detail = calculerDetailPrixReservation({
+			debut,
+			fin,
+			tarifHoraireMillimes: 5000,
+			tarifJournalierMillimes: 30000,
+		});
+		expect(detail).toEqual({ prixMillimes, typeTarif });
+		expect(libellesTypeTarif[detail.typeTarif]).toBe(libelle);
 	});
 });

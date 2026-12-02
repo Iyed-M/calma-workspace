@@ -14,11 +14,21 @@ import {
 	type ReservationSaisie,
 	validateReservation,
 } from "#/domain/reservation.ts";
-import { aUnTarif, calculerPrixReservation } from "#/domain/tarification.ts";
+import {
+	aUnTarif,
+	calculerDetailPrixReservation,
+	type TypeTarif,
+} from "#/domain/tarification.ts";
 import { verifierAccesEspace } from "./acces-espace.server.ts";
 
 export type ResultatConfirmationReservation =
-	| { ok: true; reservationId: string; statut: "confirmee" }
+	| {
+			ok: true;
+			reservationId: string;
+			statut: "confirmee";
+			prixMillimes: number;
+			typeTarif: TypeTarif;
+	  }
 	| { ok: false; erreurs: ErreurReservation[] };
 
 export const confirmerReservation = createServerFn({ method: "POST" })
@@ -82,7 +92,7 @@ export const confirmerReservation = createServerFn({ method: "POST" })
 					return { ok: false, erreurs };
 				}
 
-				const prixMillimes = calculerPrixReservation({
+				const { prixMillimes, typeTarif } = calculerDetailPrixReservation({
 					debut: demande.debut,
 					fin: demande.fin,
 					tarifHoraireMillimes: salleTrouvee.tarifHoraireMillimes,
@@ -100,6 +110,7 @@ export const confirmerReservation = createServerFn({ method: "POST" })
 						nature: demande.nature,
 						nombrePersonnes: demande.nombrePersonnes,
 						prixMillimes,
+						typeTarif,
 						statut: "confirmee",
 					})
 					.returning({ id: reservation.id, statut: reservation.statut });
@@ -108,6 +119,8 @@ export const confirmerReservation = createServerFn({ method: "POST" })
 					ok: true,
 					reservationId: creee.id,
 					statut: creee.statut,
+					prixMillimes,
+					typeTarif,
 				};
 			},
 			{ isolationLevel: "read committed" },

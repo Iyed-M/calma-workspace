@@ -19,9 +19,19 @@ import {
 	type ReservationSaisie,
 } from "#/domain/reservation.ts";
 import { libellesTypeSalle, type SalleSaisie } from "#/domain/salle.ts";
+import {
+	aUnTarif,
+	calculerDetailPrixReservation,
+	formaterMontantTnd,
+	libellesTypeTarif,
+} from "#/domain/tarification.ts";
 import { confirmerReservation } from "#/lib/reservations.ts";
 
-export type SalleDisponible = SalleSaisie & { id: string };
+export type SalleDisponible = SalleSaisie & {
+	id: string;
+	tarifHoraireMillimes?: number | null;
+	tarifJournalierMillimes?: number | null;
+};
 
 export type ReservationConfirmee = {
 	reservationId: string;
@@ -79,6 +89,14 @@ export function FormulaireReservation({
 		natureSelectionnee !== undefined &&
 		naturesReservation.includes(natureSelectionnee) &&
 		estNatureIndividuelle(natureSelectionnee);
+	const detailPrix = aUnTarif(salle)
+		? calculerDetailPrixReservation({
+				debut: criteres.debut,
+				fin: criteres.fin,
+				tarifHoraireMillimes: salle.tarifHoraireMillimes,
+				tarifJournalierMillimes: salle.tarifJournalierMillimes,
+			})
+		: null;
 
 	const champNature = register("nature", {
 		onChange: (evenement) => {
@@ -223,6 +241,14 @@ export function FormulaireReservation({
 								<dt className="inline font-medium">Nombre de personnes : </dt>
 								<dd className="inline">
 									{Number.isFinite(nombrePersonnes) ? nombrePersonnes : "—"}
+								</dd>
+							</div>
+							<div>
+								<dt className="inline font-medium">Prix : </dt>
+								<dd className="inline">
+									{detailPrix
+										? `${formaterMontantTnd(detailPrix.prixMillimes)} (${libellesTypeTarif[detailPrix.typeTarif]})`
+										: "—"}
 								</dd>
 							</div>
 						</dl>
