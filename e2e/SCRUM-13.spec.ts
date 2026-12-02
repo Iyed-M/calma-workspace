@@ -58,6 +58,7 @@ test.beforeAll(async ({ request, baseURL }) => {
 				clientId,
 				nature: "reunion",
 				nombrePersonnes: 4,
+				statutPaiement: "payee",
 			},
 			{
 				salleId: salleAtlas.id,
@@ -137,12 +138,11 @@ test("AC1 — Affiche les réservations du jour regroupées par salle et triées
 	await evidence(page, "SCRUM-13", "AC1");
 });
 
-test("AC2 — Affiche le créneau, le client, la nature et le nombre de personnes", async ({
+test("AC2 — Affiche le créneau, le client, la nature, le nombre de personnes et le statut de paiement", async ({
 	page,
 }) => {
-	const ligne = page
-		.getByRole("region", { name: salleAtlas.nom })
-		.getByRole("row", { name: /09:00 – 10:30/ });
+	const atlas = page.getByRole("region", { name: salleAtlas.nom });
+	const ligne = atlas.getByRole("row", { name: /09:00 – 10:30/ });
 	await expect(
 		ligne.getByRole("cell", { name: "Salma Ben Ali" }),
 	).toBeVisible();
@@ -150,6 +150,15 @@ test("AC2 — Affiche le créneau, le client, la nature et le nombre de personne
 	await expect(
 		ligne.getByRole("cell", { name: "3", exact: true }),
 	).toBeVisible();
+	await expect(
+		ligne.getByRole("cell", { name: "En attente", exact: true }),
+	).toBeVisible();
+	await expect(
+		atlas
+			.getByRole("row", { name: /13:00 – 15:00/ })
+			.getByRole("cell", { name: "Payée", exact: true }),
+	).toBeVisible();
+	await evidence(page, "SCRUM-13", "AC2");
 });
 
 test("AC3 — Permet de choisir une autre date", async ({ page }) => {

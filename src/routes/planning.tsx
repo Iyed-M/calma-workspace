@@ -6,6 +6,7 @@ import { Button } from "#/components/ui/button.tsx";
 import { Card, CardContent, CardHeader } from "#/components/ui/card.tsx";
 import { Field, FieldError, FieldLabel } from "#/components/ui/field.tsx";
 import { Input } from "#/components/ui/input.tsx";
+import { libellesStatutPaiement } from "#/domain/paiement.ts";
 import { saisieDatePlanningSchema } from "#/domain/planning.ts";
 import { libellesNatureReservation } from "#/domain/reservation.ts";
 import { protegerEspace } from "#/lib/acces-espace.server.ts";
@@ -78,6 +79,9 @@ function PagePlanning() {
 													<th scope="col" className="p-2">
 														Personnes
 													</th>
+													<th scope="col" className="p-2">
+														Statut de paiement
+													</th>
 												</tr>
 											</thead>
 											<tbody className="divide-y">
@@ -97,6 +101,13 @@ function PagePlanning() {
 														</td>
 														<td className="p-2">
 															{reservation.nombrePersonnes ?? "Non renseigné"}
+														</td>
+														<td className="p-2 whitespace-nowrap">
+															{
+																libellesStatutPaiement[
+																	reservation.statutPaiement
+																]
+															}
 														</td>
 													</tr>
 												))}

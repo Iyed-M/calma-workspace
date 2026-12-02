@@ -38,6 +38,7 @@ export const chargerPlanningJour = createServerFn({ method: "GET" })
 					fin: reservation.fin,
 					nature: reservation.nature,
 					nombrePersonnes: reservation.nombrePersonnes,
+					statutPaiement: reservation.statutPaiement,
 				},
 				client: user.name,
 			})
