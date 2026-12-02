@@ -87,3 +87,19 @@ La migration `0006_aromatic_daimon_hellstrom.sql` ajoute `tarif_horaire_millimes
 - `definirTarifGestionSalle({ id, saisie })` exige le rôle `gerant`, revalide `saisie` avec `tarifSchema` et enregistre les tarifs en millimes sur la salle.
 - `filtrerSallesDisponibles` exclut les salles sans tarif et `validateReservation` refuse la confirmation avec le code `tarif-manquant` sur `salleId`.
 - `confirmerReservation` calcule et fige `prix_millimes` sur la réservation au moment de l’insertion, de sorte qu’un changement de tarif ultérieur ne modifie pas les réservations existantes.
+
+### Prix de réservation · Iyed (SCRUM-11)
+
+`calculerPrixReservation({ debut, fin, tarifHoraireMillimes, tarifJournalierMillimes })` renvoie actuellement le prix en millimes. SCRUM-11 ajoutera un calcul détaillé dans `src/domain/tarification.ts` à partir des mêmes paramètres pour fournir aussi `typeTarif` (`horaire` ou `journalier`) au récapitulatif avant validation. La migration de SCRUM-11 ajoutera `reservation.type_tarif`, nullable pour les données antérieures. Le prix reste enregistré dans la colonne `prix_millimes` créée par SCRUM-24.
+
+### Paiement et reçu · Amine (SCRUM-12)
+
+- `reservation` ajoute `statut_paiement` (`en_attente | payee`, défaut `en_attente`).
+- La table `paiement` stocke `id` (uuid), `reservation_id` (uuid unique → `reservation.id`), `numero_recu` (texte unique), `montant_millimes` (entier, repris de `reservation.prix_millimes`), `mode_paiement` (`especes | carte_bancaire`), `agent_id` (texte → `user.id`) et `paye_le` (timestamp).
+- Page `/paiements` réservée à `agent-paiement` et route `/api/recus/$paiementId` accessible à `agent-paiement` et au client propriétaire de la réservation.
+
+### Planning du jour et mes réservations · Amine (SCRUM-13, SCRUM-23)
+
+- `src/domain/planning.ts` définit `calculerTauxOccupation(heuresReservees: number, heuresOuverture: number): number`.
+- Page `/planning` réservée à `agent-suivi` : fonction serveur `chargerPlanningJour(date: string)` renvoyant les salles actives avec leurs réservations confirmées du jour triées par heure de début, le statut de paiement et le taux d’occupation journalier.
+- Page `/espace-client/reservations` réservée à `client` : fonction serveur `chargerMesReservations()` renvoyant les réservations du client connecté séparées en `aVenir` (triées par date/heure croissante) et `passees`, avec `prixMillimes`, `statutPaiement` et `paiementId` (pour télécharger le reçu).
