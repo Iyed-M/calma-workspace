@@ -52,8 +52,110 @@ Plan validé dans le chat par Amine pour les deux membres avec la réponse « ou
 
 ## 2. Conception
 
-- Diagrammes UML (StarUML, `docs/uml/`) : cas d'utilisation, classes, séquence pour ce sprint
-- Maquettes (`docs/mockups/`) :
+### Cas d’utilisation du client
+
+```mermaid
+flowchart TB
+    client["Client connecté"]
+    subgraph espace["Espace client"]
+        recherche(["Rechercher un créneau disponible"])
+        reservation(["Réserver une salle"])
+        recapitulatif(["Vérifier le récapitulatif"])
+        confirmation(["Confirmer la réservation"])
+        profil(["Consulter et modifier son profil"])
+    end
+    client --> recherche
+    recherche --> reservation
+    reservation --> recapitulatif
+    recapitulatif --> confirmation
+    client --> profil
+```
+
+Le formulaire de réservation reprend le créneau sélectionné dans les résultats. Dans « Mon profil », le client peut modifier son nom, son prénom, son téléphone et son profil. L’adresse e-mail est affichée en lecture seule.
+
+### Classes du domaine
+
+```mermaid
+classDiagram
+    direction LR
+    class Client {
+        +string id
+        +string nom
+        +string prenom
+        +string email
+        +string telephone
+        +Profil profil
+    }
+    class Salle {
+        +UUID id
+        +string nom
+        +TypeSalle type
+        +int capacite
+        +boolean active
+    }
+    class Reservation["Réservation"] {
+        +UUID id
+        +NatureReservation nature
+        +int nombrePersonnes
+        +StatutReservation statut
+    }
+    class Creneau["Créneau"] {
+        +date date
+        +time debut
+        +time fin
+    }
+    Client "0..1" -- "0..*" Reservation : effectue
+    Salle "1" -- "0..*" Reservation : accueille
+    Reservation "1" *-- "1" Creneau : couvre
+```
+
+Le créneau est stocké dans la ligne de réservation. Toute réservation créée dans l’espace client est liée au compte connecté. Les créneaux hérités du sprint 1 peuvent exister sans client, nature ni effectif. [Contrats du sprint 2](../../architecture.md#contrats-du-sprint-2)
+
+### Séquence de confirmation d’une réservation
+
+```mermaid
+sequenceDiagram
+    actor Client
+    participant Interface as Espace client
+    participant Serveur as Fonctions serveur
+    participant Domaine as Domaine réservation
+    participant Base as PostgreSQL
+
+    Client->>Interface: Choisir une salle et la nature
+    Interface-->>Client: Afficher le récapitulatif
+    Client->>Interface: Confirmer
+    Interface->>Serveur: confirmerReservation
+    Serveur->>Domaine: Valider la saisie et la durée
+    Serveur->>Serveur: Vérifier la session client
+
+    alt Session refusée ou saisie invalide
+        Serveur-->>Interface: Refuser la demande
+        Interface-->>Client: Signaler le refus
+    else Session et saisie valides
+        Serveur->>Base: Début de transaction et verrou par salle
+        opt Salle active
+            Serveur->>Base: Relire les créneaux confirmés du jour
+            Base-->>Serveur: Créneaux confirmés
+        end
+        Serveur->>Domaine: validateReservation
+        alt Règle enfreinte
+            Domaine-->>Serveur: Motifs du refus
+            Serveur->>Base: Fin de transaction sans insertion
+            Serveur-->>Interface: Renvoyer les erreurs
+            Interface-->>Client: Afficher le motif
+        else Réservation autorisée
+            Domaine-->>Serveur: Validation réussie
+            Serveur->>Base: Insérer la réservation confirmée
+            Base-->>Serveur: Identifiant de la réservation
+            Serveur->>Base: Valider la transaction
+            Serveur-->>Interface: Renvoyer la confirmation
+            Interface-->>Client: Afficher la confirmation
+            Interface->>Serveur: rechercherSalles
+        end
+    end
+```
+
+`validateReservation` vérifie la salle, la nature, la capacité, les chevauchements et le temps tampon. Le verrou impose l’ordre des confirmations concurrentes pour la même salle. La seconde confirmation relit les créneaux après la fin de la première transaction. [ADR 004](../../adr/004-confirmation-concurrente.md)
 
 ## 3. Implémentation
 
