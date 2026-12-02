@@ -76,3 +76,27 @@ Le formulaire compare le nombre de personnes à la capacité affichée. Dans la 
 ### Profil client · Iyed (SCRUM-21)
 
 La page `/espace-client/profil` et les fonctions serveur `chargerProfilClient()` et `modifierProfilClient({ nom, prenom, telephone, profil })` exigent une session client. La lecture utilise le compte connecté et charge aussi son email pour l’affichage en lecture seule. La mutation revalide les quatre champs selon les règles de l’inscription et met à jour le compte de la session avec les colonnes existantes de `user`.
+
+## Contrats du Sprint 3
+
+### Tarifs des salles et prix de réservation · Iyed (SCRUM-24, SCRUM-11)
+
+- `salle` ajoute `tarif_horaire_millimes` (entier nullable) et `tarif_journalier_millimes` (entier nullable). Les montants sont stockés en millimes (`1 TND = 1000 millimes`) pour éviter les erreurs d’arrondi sur les tranches de 30 minutes (`7,500 TND`). Le tarif journalier doit être strictement inférieur à `8 × tarif_horaire_millimes`.
+- Une salle sans tarif (`tarif_horaire_millimes IS NULL` ou `tarif_journalier_millimes IS NULL`) ne peut pas être réservée côté serveur.
+- `reservation` ajoute `prix_millimes` (entier nullable pour les données antérieures) et `type_tarif` (`horaire | journalier`, nullable). Un changement ultérieur des tarifs de la salle ne modifie pas `prix_millimes` des réservations déjà enregistrées.
+
+| Fonction | Module | Responsable | Signature |
+| :--- | :--- | :--- | :--- |
+| `calculerPrixReservation` | `src/domain/tarification.ts` | Iyed | `(dureeMinutes: number, tarifHoraireMillimes: number, tarifJournalierMillimes: number) → { prixMillimes: number; typeTarif: "horaire" \| "journalier" }` |
+| `calculerTauxOccupation` | `src/domain/planning.ts` | Amine | `(heuresReservees: number, heuresOuverture: number) → number` |
+
+### Paiement et reçu · Iyed (SCRUM-12)
+
+- `reservation` ajoute `statut_paiement` (`en_attente | payee`, défaut `en_attente`).
+- La table `paiement` stocke `id` (uuid), `reservation_id` (uuid unique → `reservation.id`), `numero_recu` (texte unique), `montant_millimes` (entier, repris de `reservation.prix_millimes`), `mode_paiement` (`especes | carte_bancaire`), `agent_id` (texte → `user.id`) et `paye_le` (timestamp).
+- Page `/paiements` réservée à `agent-paiement` et route `/api/recus/$paiementId` accessible à `agent-paiement` et au client propriétaire de la réservation.
+
+### Planning du jour et mes réservations · Amine (SCRUM-13, SCRUM-23)
+
+- Page `/planning` réservée à `agent-suivi` : fonction serveur `chargerPlanningJour(date: string)` renvoyant les salles actives avec leurs réservations confirmées du jour triées par heure de début, le statut de paiement et le taux d’occupation journalier.
+- Page `/espace-client/reservations` réservée à `client` : fonction serveur `chargerMesReservations()` renvoyant les réservations du client connecté séparées en `aVenir` (triées par date/heure croissante) et `passees`, avec `prixMillimes`, `statutPaiement` et `paiementId` (pour télécharger le reçu).
