@@ -49,10 +49,18 @@ test.beforeAll(async ({ request, baseURL }) => {
 			password,
 		});
 	});
-	const reponse = await request.post("/api/auth/sign-in/email", {
-		headers: { Origin: baseURL },
-		data: { email, password: motDePasse },
-	});
+	const connecter = () =>
+		request.post("/api/auth/sign-in/email", {
+			headers: { Origin: baseURL },
+			data: { email, password: motDePasse },
+		});
+	let reponse = await connecter();
+	if (reponse.status() === 429) {
+		const secondes = Number(reponse.headers()["x-retry-after"]);
+		expect(secondes).toBeGreaterThan(0);
+		await new Promise((resolve) => setTimeout(resolve, secondes * 1000 + 250));
+		reponse = await connecter();
+	}
 	expect(reponse.ok()).toBe(true);
 	cookies = (await request.storageState()).cookies;
 });

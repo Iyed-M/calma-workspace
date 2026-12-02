@@ -5,16 +5,21 @@ import { authClient } from "#/lib/auth-client.ts";
 
 export function Espace({
 	titre,
+	actions,
 	children,
 }: {
 	titre: string;
+	actions?: ReactNode;
 	children?: ReactNode;
 }) {
 	return (
 		<main className="mx-auto max-w-5xl space-y-5 p-6 sm:p-8">
 			<div className="flex flex-wrap items-center justify-between gap-4">
 				<h1 className="text-3xl font-bold">{titre}</h1>
-				<BoutonDeconnexion />
+				<div className="flex flex-wrap items-center gap-2">
+					{actions}
+					<BoutonDeconnexion />
+				</div>
 			</div>
 			{children}
 		</main>
