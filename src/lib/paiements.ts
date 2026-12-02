@@ -8,6 +8,7 @@ import {
 	encaisserReservation,
 	rechercherReservationsPaiement,
 } from "#/db/paiements.ts";
+import { regrouperMesReservations } from "#/domain/mes-reservations.ts";
 import { paiementSchema, recherchePaiementSchema } from "#/domain/paiement.ts";
 import { verifierAccesEspace } from "./acces-espace.server.ts";
 
@@ -47,6 +48,7 @@ export const chargerMesReservations = createServerFn({ method: "GET" }).handler(
 		const acces = await verifierAccesEspace(getRequestHeaders(), "client");
 		if (acces.statut !== 200)
 			throw new Response(null, { status: acces.statut });
-		return chercherReservationsClient(acces.utilisateur.id);
+		const reservations = await chercherReservationsClient(acces.utilisateur.id);
+		return regrouperMesReservations(reservations, new Date());
 	},
 );
