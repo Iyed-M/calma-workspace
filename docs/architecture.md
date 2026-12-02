@@ -102,7 +102,7 @@ La migration `0006_aromatic_daimon_hellstrom.sql` ajoute `tarif_horaire_millimes
 ### Planning du jour et mes réservations · Amine (SCRUM-13, SCRUM-23)
 
 - `src/domain/planning.ts` définit `calculerTauxOccupation(heuresReservees: number, heuresOuverture: number): number`.
-- Page `/planning` réservée à `agent-suivi` : fonction serveur `chargerPlanningJour(date: string)` renvoyant les salles actives avec leurs réservations confirmées du jour triées par heure de début, le statut de paiement et le taux d’occupation journalier.
+- La page `/planning?date=AAAA-MM-JJ` et la fonction serveur `chargerPlanningJour({ date?: string })` exigent le rôle `agent-suivi`. En l’absence de date, le serveur prend le jour courant dans le fuseau du centre. La réponse `{ date, salles }` contient les salles actives, même libres, leurs réservations confirmées triées par heure de début, et le taux d’occupation en pourcentage. Les réservations historiques peuvent avoir un client, une nature ou un nombre de personnes non renseigné. Chaque réservation expose `statutPaiement` (`en_attente` ou `payee`), lu dans `reservation.statut_paiement`.
 
 #### Mes réservations · Amine (SCRUM-23)
 
