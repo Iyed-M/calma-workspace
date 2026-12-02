@@ -10,6 +10,7 @@ import {
 	time,
 	uuid,
 } from "drizzle-orm/pg-core";
+import { statutsPaiement } from "../domain/paiement.ts";
 import {
 	naturesReservation,
 	statutsReservation,
@@ -26,6 +27,8 @@ export const statutReservation = pgEnum(
 	statutsReservation,
 );
 
+export const statutPaiement = pgEnum("statut_paiement", statutsPaiement);
+
 export const reservation = pgTable(
 	"reservation",
 	{
@@ -41,6 +44,9 @@ export const reservation = pgTable(
 		nombrePersonnes: integer("nombre_personnes"),
 		prixMillimes: integer("prix_millimes"),
 		statut: statutReservation().default("confirmee").notNull(),
+		statutPaiement: statutPaiement("statut_paiement")
+			.default("en_attente")
+			.notNull(),
 	},
 	(table) => [
 		index("reservation_date_idx").on(table.date),
