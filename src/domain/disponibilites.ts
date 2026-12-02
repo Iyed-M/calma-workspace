@@ -26,7 +26,7 @@ export function ajouterJours(date: string, jours: number) {
 	return instant.toISOString().slice(0, 10);
 }
 
-function enMinutes(heure: string) {
+export function enMinutes(heure: string) {
 	const [heures, minutes, secondes = "0"] = heure.split(":");
 	return Number(heures) * 60 + Number(minutes) + Number(secondes) / 60;
 }
