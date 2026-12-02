@@ -79,18 +79,20 @@ La page `/espace-client/profil` et les fonctions serveur `chargerProfilClient()`
 
 ## Contrats du Sprint 3
 
-### Tarifs des salles et prix de réservation · Iyed (SCRUM-24, SCRUM-11)
+### Tarification des salles · Iyed (SCRUM-24)
 
-- `salle` ajoute `tarif_horaire_millimes` (entier nullable) et `tarif_journalier_millimes` (entier nullable). Les montants sont stockés en millimes (`1 TND = 1000 millimes`) pour éviter les erreurs d’arrondi sur les tranches de 30 minutes (`7,500 TND`). Le tarif journalier doit être strictement inférieur à `8 × tarif_horaire_millimes`.
-- Une salle sans tarif (`tarif_horaire_millimes IS NULL` ou `tarif_journalier_millimes IS NULL`) ne peut pas être réservée côté serveur.
-- `reservation` ajoute `prix_millimes` (entier nullable pour les données antérieures) et `type_tarif` (`horaire | journalier`, nullable). Un changement ultérieur des tarifs de la salle ne modifie pas `prix_millimes` des réservations déjà enregistrées.
+La migration `0006_aromatic_daimon_hellstrom.sql` ajoute `tarif_horaire_millimes` et `tarif_journalier_millimes` (entiers en millimes, facultatifs ensemble) sur `salle`, ainsi que `prix_millimes` (entier positif en millimes, facultatif pour les lignes antérieures) sur `reservation`. Les contraintes SQL imposent des montants strictement positifs et `tarif_journalier_millimes < 8 * tarif_horaire_millimes`.
 
-| Fonction | Module | Responsable | Signature |
-| :--- | :--- | :--- | :--- |
-| `calculerPrixReservation` | `src/domain/tarification.ts` | Iyed | `(dureeMinutes: number, tarifHoraireMillimes: number, tarifJournalierMillimes: number) → { prixMillimes: number; typeTarif: "horaire" \| "journalier" }` |
-| `calculerTauxOccupation` | `src/domain/planning.ts` | Amine | `(heuresReservees: number, heuresOuverture: number) → number` |
+- `src/domain/tarification.ts` exporte `tarifSchema`, `dinarsEnMillimes`, `millimesEnDinars`, `formaterMontantTnd`, `aUnTarif` et `calculerPrixReservation({ debut, fin, tarifHoraireMillimes, tarifJournalierMillimes })`.
+- `definirTarifGestionSalle({ id, saisie })` exige le rôle `gerant`, revalide `saisie` avec `tarifSchema` et enregistre les tarifs en millimes sur la salle.
+- `filtrerSallesDisponibles` exclut les salles sans tarif et `validateReservation` refuse la confirmation avec le code `tarif-manquant` sur `salleId`.
+- `confirmerReservation` calcule et fige `prix_millimes` sur la réservation au moment de l’insertion, de sorte qu’un changement de tarif ultérieur ne modifie pas les réservations existantes.
 
-### Paiement et reçu · Iyed (SCRUM-12)
+### Prix de réservation · Iyed (SCRUM-11)
+
+`calculerPrixReservation({ debut, fin, tarifHoraireMillimes, tarifJournalierMillimes })` renvoie actuellement le prix en millimes. SCRUM-11 ajoutera un calcul détaillé dans `src/domain/tarification.ts` à partir des mêmes paramètres pour fournir aussi `typeTarif` (`horaire` ou `journalier`) au récapitulatif avant validation. La migration de SCRUM-11 ajoutera `reservation.type_tarif`, nullable pour les données antérieures. Le prix reste enregistré dans la colonne `prix_millimes` créée par SCRUM-24.
+
+### Paiement et reçu · Amine (SCRUM-12)
 
 - `reservation` ajoute `statut_paiement` (`en_attente | payee`, défaut `en_attente`).
 - La table `paiement` stocke `id` (uuid), `reservation_id` (uuid unique → `reservation.id`), `numero_recu` (texte unique), `montant_millimes` (entier, repris de `reservation.prix_millimes`), `mode_paiement` (`especes | carte_bancaire`), `agent_id` (texte → `user.id`) et `paye_le` (timestamp).
@@ -98,5 +100,6 @@ La page `/espace-client/profil` et les fonctions serveur `chargerProfilClient()`
 
 ### Planning du jour et mes réservations · Amine (SCRUM-13, SCRUM-23)
 
+- `src/domain/planning.ts` définit `calculerTauxOccupation(heuresReservees: number, heuresOuverture: number): number`.
 - Page `/planning` réservée à `agent-suivi` : fonction serveur `chargerPlanningJour(date: string)` renvoyant les salles actives avec leurs réservations confirmées du jour triées par heure de début, le statut de paiement et le taux d’occupation journalier.
 - Page `/espace-client/reservations` réservée à `client` : fonction serveur `chargerMesReservations()` renvoyant les réservations du client connecté séparées en `aVenir` (triées par date/heure croissante) et `passees`, avec `prixMillimes`, `statutPaiement` et `paiementId` (pour télécharger le reçu).

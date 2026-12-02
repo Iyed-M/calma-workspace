@@ -132,6 +132,8 @@ test("US06 — la validation refuse le chevauchement avec un créneau confirmé"
 		type: "salle-reunion" as const,
 		active: true,
 		capacite: 6,
+		tarifHoraireMillimes: 5000,
+		tarifJournalierMillimes: 30000,
 	};
 	const creneauConfirme = {
 		date: aujourdhui,
@@ -153,6 +155,8 @@ describe("US12 — règles de réservation", () => {
 		type: "salle-reunion" as const,
 		active: true,
 		capacite: 3,
+		tarifHoraireMillimes: 5000,
+		tarifJournalierMillimes: 30000,
 	};
 
 	test("AC1 — la capacité est inclusive côté formulaire et côté serveur", () => {
@@ -207,4 +211,21 @@ describe("US12 — règles de réservation", () => {
 			]),
 		).toEqual([]);
 	});
+});
+
+test("US14 AC3 — une salle sans tarif ne peut pas être réservée", () => {
+	const salleSansTarif = {
+		id: salleId,
+		type: "salle-reunion" as const,
+		active: true,
+		capacite: 6,
+		tarifHoraireMillimes: null,
+		tarifJournalierMillimes: null,
+	};
+	expect(validateReservation(demandeBase, salleSansTarif, [])).toEqual([
+		expect.objectContaining({
+			code: "tarif-manquant",
+			champ: "salleId",
+		}),
+	]);
 });

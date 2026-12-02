@@ -13,7 +13,13 @@ const recherche = {
 	nombrePersonnes: 3,
 };
 const schema = creerRechercheSallesSchema(aujourdhui);
-const salle = { id: "salle-a", active: true, capacite: 3 };
+const salle = {
+	id: "salle-a",
+	active: true,
+	capacite: 3,
+	tarifHoraireMillimes: 5000,
+	tarifJournalierMillimes: 30000,
+};
 
 test("la date de référence est celle du centre à Tunis", () => {
 	expect(dateDuCentre(new Date("2026-11-29T23:30:00Z"))).toBe(aujourdhui);
@@ -59,13 +65,19 @@ test("les horaires sont proposés toutes les 30 minutes entre 08:00 et 22:00", (
 	expect(horairesDisponibles.at(-1)).toBe("22:00");
 });
 
-test("le filtre retient les salles actives dont la capacité est suffisante", () => {
+test("le filtre retient les salles actives dont la capacité est suffisante et qui ont un tarif", () => {
 	expect(
 		filtrerSallesDisponibles(
 			[
 				salle,
 				{ ...salle, id: "salle-b", active: false },
 				{ ...salle, id: "salle-c", capacite: 2 },
+				{
+					...salle,
+					id: "salle-sans-tarif",
+					tarifHoraireMillimes: null,
+					tarifJournalierMillimes: null,
+				},
 			],
 			[],
 			recherche,

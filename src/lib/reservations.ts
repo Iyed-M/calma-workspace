@@ -14,6 +14,7 @@ import {
 	type ReservationSaisie,
 	validateReservation,
 } from "#/domain/reservation.ts";
+import { aUnTarif, calculerPrixReservation } from "#/domain/tarification.ts";
 import { verifierAccesEspace } from "./acces-espace.server.ts";
 
 export type ResultatConfirmationReservation =
@@ -77,9 +78,16 @@ export const confirmerReservation = createServerFn({ method: "POST" })
 					salleTrouvee,
 					reservationsConfirmees,
 				);
-				if (erreurs.length > 0) {
+				if (erreurs.length > 0 || !salleTrouvee || !aUnTarif(salleTrouvee)) {
 					return { ok: false, erreurs };
 				}
+
+				const prixMillimes = calculerPrixReservation({
+					debut: demande.debut,
+					fin: demande.fin,
+					tarifHoraireMillimes: salleTrouvee.tarifHoraireMillimes,
+					tarifJournalierMillimes: salleTrouvee.tarifJournalierMillimes,
+				});
 
 				const [creee] = await tx
 					.insert(reservation)
@@ -91,6 +99,7 @@ export const confirmerReservation = createServerFn({ method: "POST" })
 						fin: demande.fin,
 						nature: demande.nature,
 						nombrePersonnes: demande.nombrePersonnes,
+						prixMillimes,
 						statut: "confirmee",
 					})
 					.returning({ id: reservation.id, statut: reservation.statut });

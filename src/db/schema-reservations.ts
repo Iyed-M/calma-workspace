@@ -39,6 +39,7 @@ export const reservation = pgTable(
 		fin: time({ precision: 0 }).notNull(),
 		nature: natureReservation(),
 		nombrePersonnes: integer("nombre_personnes"),
+		prixMillimes: integer("prix_millimes"),
 		statut: statutReservation().default("confirmee").notNull(),
 	},
 	(table) => [
@@ -47,6 +48,10 @@ export const reservation = pgTable(
 		check(
 			"reservation_nombre_personnes_positif",
 			sql`${table.nombrePersonnes} IS NULL OR ${table.nombrePersonnes} >= 1`,
+		),
+		check(
+			"reservation_prix_positif",
+			sql`${table.prixMillimes} IS NULL OR ${table.prixMillimes} > 0`,
 		),
 	],
 );

@@ -80,6 +80,8 @@ async function ajouterSalle(nom: string, capacite = 8, active = true) {
 		capacite,
 		equipements: ["wifi", "videoprojecteur"],
 		active,
+		tarifHoraireMillimes: 5000,
+		tarifJournalierMillimes: 30000,
 	});
 	return id;
 }

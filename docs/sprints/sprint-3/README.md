@@ -16,7 +16,7 @@ Permettre au gérant de tarifer les salles, au client de voir le prix de sa rés
 | :--- | :--- | :--- | :---: | :--- |
 | [SCRUM-24](https://medjmalami.atlassian.net/browse/SCRUM-24) | US14 | Définir les tarifs des salles | 2 | Iyed |
 | [SCRUM-11](https://medjmalami.atlassian.net/browse/SCRUM-11) | US07 | Voir le prix de ma réservation | 3 | Iyed |
-| [SCRUM-12](https://medjmalami.atlassian.net/browse/SCRUM-12) | US08 | Enregistrer un paiement et donner un reçu | 5 | Iyed |
+| [SCRUM-12](https://medjmalami.atlassian.net/browse/SCRUM-12) | US08 | Enregistrer un paiement et donner un reçu | 5 | Amine |
 | [SCRUM-13](https://medjmalami.atlassian.net/browse/SCRUM-13) | US09 | Voir le planning du jour | 3 | Amine |
 | [SCRUM-23](https://medjmalami.atlassian.net/browse/SCRUM-23) | US13 | Consulter mes réservations | 2 | Amine |
 | | | **Total** | **15** | |
@@ -25,11 +25,11 @@ Le Sprint 2 s’est terminé avec 20 points livrés sur 20 engagés et aucun rep
 
 **Répartition et contrats partagés :**
 
-Iyed prend la chaîne tarification, calcul du prix et paiement avec reçu (10 points, 21 h). Amine prend les vues de consultation en lecture seule : planning du jour et mes réservations (5 points, 11 h).
+Iyed prend les tarifs des salles et le calcul du prix (5 points, 11 h). Amine prend le paiement avec reçu, le planning du jour et mes réservations (10 points, 21 h).
 
-Ordre de fusion : `SCRUM-24` (tarifs sur `salle`), puis `SCRUM-11` (calcul et stockage du prix sur `reservation`), puis `SCRUM-12` (statut de paiement, table `paiement` et reçu PDF). `SCRUM-13` et `SCRUM-23` démarrent en parallèle sur les requêtes de lecture et se branchent sur `prix_millimes`, `statut_paiement` et le lien de reçu dès que `SCRUM-11` et `SCRUM-12` sont fusionnés. [Contrats du Sprint 3](../../architecture.md#contrats-du-sprint-3)
+Ordre de fusion : `SCRUM-24` (tarifs sur `salle`), puis `SCRUM-11` (affichage du prix et enregistrement du type de tarif sur `reservation`), puis `SCRUM-12` (statut de paiement, table `paiement` et reçu PDF). `SCRUM-13` et `SCRUM-23` démarrent en parallèle sur les requêtes de lecture. Elles utilisent `prix_millimes` dès SCRUM-24 et intègrent `statut_paiement` et le lien de reçu après la fusion de SCRUM-12. [Contrats du Sprint 3](../../architecture.md#contrats-du-sprint-3)
 
-Plan validé dans le chat par Iyed pour les deux membres.
+Plan initial validé dans le chat par Iyed pour les deux membres. La répartition ci-dessus tient compte de la réattribution de SCRUM-12 à Amine dans Jira.
 
 ### Sous-tâches planifiées
 
@@ -39,14 +39,14 @@ Plan validé dans le chat par Iyed pour les deux membres.
 | [SCRUM-63](https://medjmalami.atlassian.net/browse/SCRUM-63) · Migrer `salle` (tarif horaire et journalier) et mettre à jour `/gestion/salles` | SCRUM-24 | Iyed | 2 |
 | [SCRUM-64](https://medjmalami.atlassian.net/browse/SCRUM-64) · Refuser la réservation d’une salle sans tarif et préserver le prix des réservations existantes | SCRUM-24 | Iyed | 1 |
 | [SCRUM-65](https://medjmalami.atlassian.net/browse/SCRUM-65) · Automatiser les 4 critères d’acceptation Playwright (US14) | SCRUM-24 | Iyed | 1 |
-| [SCRUM-66](https://medjmalami.atlassian.net/browse/SCRUM-66) · Implémenter et tester `calculerPrixReservation` dans `src/domain/tarification.ts` | SCRUM-11 | Iyed | 2 |
-| [SCRUM-67](https://medjmalami.atlassian.net/browse/SCRUM-67) · Migrer `reservation` pour stocker le prix et le type de tarif à la confirmation | SCRUM-11 | Iyed | 1 |
+| [SCRUM-66](https://medjmalami.atlassian.net/browse/SCRUM-66) · Ajouter et tester le calcul détaillé du tarif dans `src/domain/tarification.ts` | SCRUM-11 | Iyed | 2 |
+| [SCRUM-67](https://medjmalami.atlassian.net/browse/SCRUM-67) · Migrer `reservation` pour stocker le type de tarif à la confirmation | SCRUM-11 | Iyed | 1 |
 | [SCRUM-68](https://medjmalami.atlassian.net/browse/SCRUM-68) · Afficher le prix et le type de tarif dans le récapitulatif de réservation | SCRUM-11 | Iyed | 1 |
 | [SCRUM-69](https://medjmalami.atlassian.net/browse/SCRUM-69) · Automatiser les critères et les exemples chiffrés (1 h 30, 4 h, 7 h) (US07) | SCRUM-11 | Iyed | 2 |
-| [SCRUM-70](https://medjmalami.atlassian.net/browse/SCRUM-70) · Migrer le statut de paiement sur `reservation` et créer la table `paiement` | SCRUM-12 | Iyed | 2 |
-| [SCRUM-71](https://medjmalami.atlassian.net/browse/SCRUM-71) · Créer les fonctions serveur de recherche et d’enregistrement de paiement avec numéro de reçu unique | SCRUM-12 | Iyed | 3 |
-| [SCRUM-72](https://medjmalami.atlassian.net/browse/SCRUM-72) · Construire `/paiements` et le reçu imprimable / téléchargeable en PDF | SCRUM-12 | Iyed | 3 |
-| [SCRUM-73](https://medjmalami.atlassian.net/browse/SCRUM-73) · Automatiser les 6 critères d’acceptation Playwright (US08) | SCRUM-12 | Iyed | 2 |
+| [SCRUM-70](https://medjmalami.atlassian.net/browse/SCRUM-70) · Migrer le statut de paiement sur `reservation` et créer la table `paiement` | SCRUM-12 | Amine | 2 |
+| [SCRUM-71](https://medjmalami.atlassian.net/browse/SCRUM-71) · Créer les fonctions serveur de recherche et d’enregistrement de paiement avec numéro de reçu unique | SCRUM-12 | Amine | 3 |
+| [SCRUM-72](https://medjmalami.atlassian.net/browse/SCRUM-72) · Construire `/paiements` et le reçu imprimable / téléchargeable en PDF | SCRUM-12 | Amine | 3 |
+| [SCRUM-73](https://medjmalami.atlassian.net/browse/SCRUM-73) · Automatiser les 6 critères d’acceptation Playwright (US08) | SCRUM-12 | Amine | 2 |
 | [SCRUM-74](https://medjmalami.atlassian.net/browse/SCRUM-74) · Créer le calcul pur du taux d’occupation journalier dans `src/domain/planning.ts` | SCRUM-13 | Amine | 1 |
 | [SCRUM-75](https://medjmalami.atlassian.net/browse/SCRUM-75) · Créer la fonction serveur `chargerPlanningJour(date)` regroupée par salle et triée par heure | SCRUM-13 | Amine | 2 |
 | [SCRUM-76](https://medjmalami.atlassian.net/browse/SCRUM-76) · Construire `/planning` avec sélecteur de date, salles libres et taux d’occupation | SCRUM-13 | Amine | 2 |

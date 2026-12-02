@@ -1,7 +1,9 @@
 import { type ReactNode, useState } from "react";
 import { Button } from "#/components/ui/button.tsx";
 import type { SalleSaisie } from "#/domain/salle.ts";
+import type { TarifSaisie } from "#/domain/tarification.ts";
 import { FormulaireSalle } from "./formulaire-salle.tsx";
+import { FormulaireTarif } from "./formulaire-tarif.tsx";
 import { ListeSalles, type SalleGeree } from "./liste-salles.tsx";
 
 interface GestionSallesProps {
@@ -10,6 +12,7 @@ interface GestionSallesProps {
 		saisie: SalleSaisie,
 		id?: string,
 	) => Promise<"nom-existant" | "ok">;
+	definirTarif?: (id: string, saisie: TarifSaisie) => Promise<void>;
 	changerStatut: (id: string, active: boolean) => Promise<void>;
 	deconnexion?: ReactNode;
 }
@@ -17,13 +20,16 @@ interface GestionSallesProps {
 export function GestionSalles({
 	salles,
 	enregistrer,
+	definirTarif,
 	changerStatut,
 	deconnexion,
 }: GestionSallesProps) {
 	const [edition, setEdition] = useState<SalleGeree | "nouvelle">();
+	const [editionTarif, setEditionTarif] = useState<SalleGeree>();
 	const [statutEnCours, setStatutEnCours] = useState(false);
 	const [erreurStatut, setErreurStatut] = useState(false);
 	const salleEditee = edition === "nouvelle" ? undefined : edition;
+	const operationEnCours = !!edition || !!editionTarif || statutEnCours;
 
 	async function appliquerStatut(salle: SalleGeree) {
 		setErreurStatut(false);
@@ -43,7 +49,7 @@ export function GestionSalles({
 				<h1 className="text-3xl font-bold">Gestion des salles</h1>
 				<div className="flex flex-wrap items-center gap-2">
 					<Button
-						disabled={!!edition || statutEnCours}
+						disabled={operationEnCours}
 						onClick={() => setEdition("nouvelle")}
 					>
 						Ajouter une salle
@@ -71,6 +77,26 @@ export function GestionSalles({
 					/>
 				</section>
 			)}
+			{editionTarif && definirTarif && (
+				<section
+					aria-labelledby="tarif-formulaire-titre"
+					className="max-w-xl space-y-4 rounded-lg border p-5"
+				>
+					<h2 id="tarif-formulaire-titre" className="text-xl font-semibold">
+						Définir les tarifs — {editionTarif.nom}
+					</h2>
+					<FormulaireTarif
+						key={editionTarif.id}
+						tarifHoraireMillimes={editionTarif.tarifHoraireMillimes}
+						tarifJournalierMillimes={editionTarif.tarifJournalierMillimes}
+						enregistrer={async (saisie) => {
+							await definirTarif(editionTarif.id, saisie);
+							setEditionTarif(undefined);
+						}}
+						annuler={() => setEditionTarif(undefined)}
+					/>
+				</section>
+			)}
 			{erreurStatut && (
 				<p role="alert" className="text-destructive">
 					Le changement de statut a échoué. Réessayez.
@@ -79,8 +105,9 @@ export function GestionSalles({
 			<ListeSalles
 				salles={salles}
 				modifier={setEdition}
+				definirTarif={setEditionTarif}
 				changerStatut={appliquerStatut}
-				operationEnCours={!!edition || statutEnCours}
+				operationEnCours={operationEnCours}
 			/>
 		</main>
 	);
