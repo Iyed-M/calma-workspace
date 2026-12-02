@@ -94,12 +94,13 @@ La migration `0006_aromatic_daimon_hellstrom.sql` ajoute `tarif_horaire_millimes
 
 ### Paiement et reçu · Amine (SCRUM-12)
 
-- `reservation` ajoute `statut_paiement` (`en_attente | payee`, défaut `en_attente`).
-- La table `paiement` stocke `id` (uuid), `reservation_id` (uuid unique → `reservation.id`), `numero_recu` (texte unique), `montant_millimes` (entier, repris de `reservation.prix_millimes`), `mode_paiement` (`especes | carte_bancaire`), `agent_id` (texte → `user.id`) et `paye_le` (timestamp).
-- Page `/paiements` réservée à `agent-paiement` et route `/api/recus/$paiementId` accessible à `agent-paiement` et au client propriétaire de la réservation.
+- `reservation.statut_paiement` vaut `en_attente` par défaut ou `payee` après encaissement. Les réservations historiques gardent leur prix existant. L’encaissement exige une réservation confirmée avec un client et un prix enregistré.
+- `paiement` possède un identifiant UUID, une clé étrangère unique `reservation_id`, un `numero_recu` unique, le `montant_millimes` tiré de la réservation, le `mode_paiement` (`especes | carte_bancaire`), la clé étrangère `agent_id` et `paye_le` avec fuseau horaire. Les colonnes `nom_client`, `nom_salle` et `nom_agent` conservent les noms au moment du paiement.
+- `/paiements`, `rechercherPaiements({ nom?, date? })` et `enregistrerPaiement({ reservationId, mode })` exigent le rôle `agent-paiement`. L’enregistrement crée le paiement et passe la réservation à `payee` dans la même transaction.
+- `/recus/$paiementId` affiche le reçu imprimable et `GET /api/recus/$paiementId` fournit le PDF en pièce jointe. Ces accès exigent un agent de paiement ou le client propriétaire de la réservation. Les réponses contenant ces données demandent l’absence de mise en cache.
 
 ### Planning du jour et mes réservations · Amine (SCRUM-13, SCRUM-23)
 
 - `src/domain/planning.ts` définit `calculerTauxOccupation(heuresReservees: number, heuresOuverture: number): number`.
 - Page `/planning` réservée à `agent-suivi` : fonction serveur `chargerPlanningJour(date: string)` renvoyant les salles actives avec leurs réservations confirmées du jour triées par heure de début, le statut de paiement et le taux d’occupation journalier.
-- Page `/espace-client/reservations` réservée à `client` : fonction serveur `chargerMesReservations()` renvoyant les réservations du client connecté séparées en `aVenir` (triées par date/heure croissante) et `passees`, avec `prixMillimes`, `statutPaiement` et `paiementId` (pour télécharger le reçu).
+- La page `/espace-client/reservations` et `chargerMesReservations()` exigent le rôle `client`. SCRUM-12 fournit les réservations confirmées du client connecté avec `prixMillimes`, `statutPaiement` et `paiementId` pour consulter le reçu. SCRUM-23 complétera la présentation avec les groupes `aVenir` et `passees`.
