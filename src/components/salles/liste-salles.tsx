@@ -4,12 +4,19 @@ import {
 	libellesTypeSalle,
 	type SalleSaisie,
 } from "#/domain/salle.ts";
+import { aUnTarif, formaterMontantTnd } from "#/domain/tarification.ts";
 
-export type SalleGeree = SalleSaisie & { id: string; active: boolean };
+export type SalleGeree = SalleSaisie & {
+	id: string;
+	active: boolean;
+	tarifHoraireMillimes?: number | null;
+	tarifJournalierMillimes?: number | null;
+};
 
 interface ListeSallesProps {
 	salles: SalleGeree[];
 	modifier: (salle: SalleGeree) => void;
+	definirTarif: (salle: SalleGeree) => void;
 	changerStatut: (salle: SalleGeree) => void;
 	operationEnCours: boolean;
 }
@@ -17,6 +24,7 @@ interface ListeSallesProps {
 export function ListeSalles({
 	salles,
 	modifier,
+	definirTarif,
 	changerStatut,
 	operationEnCours,
 }: ListeSallesProps) {
@@ -35,6 +43,7 @@ export function ListeSalles({
 							"Type",
 							"Capacité",
 							"Équipements",
+							"Tarifs",
 							"Statut",
 							"Actions",
 						].map((colonne) => (
@@ -60,6 +69,11 @@ export function ListeSalles({
 									: "Aucun"}
 							</td>
 							<td className="px-4 py-3">
+								{aUnTarif(salle)
+									? `${formaterMontantTnd(salle.tarifHoraireMillimes)} / h · ${formaterMontantTnd(salle.tarifJournalierMillimes)} / j`
+									: "Non défini"}
+							</td>
+							<td className="px-4 py-3">
 								{salle.active ? "Active" : "Inactive"}
 							</td>
 							<td className="px-4 py-3">
@@ -72,6 +86,15 @@ export function ListeSalles({
 										onClick={() => modifier(salle)}
 									>
 										Modifier
+									</Button>
+									<Button
+										type="button"
+										variant="outline"
+										size="sm"
+										disabled={operationEnCours}
+										onClick={() => definirTarif(salle)}
+									>
+										Tarifs
 									</Button>
 									<Button
 										type="button"

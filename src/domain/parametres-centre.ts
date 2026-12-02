@@ -6,3 +6,4 @@ export const dureeMinReservationMinutes = 30;
 export const dureeMaxReservationMinutes = 8 * 60;
 export const tempsTamponMinutes = 15;
 export const horizonRechercheJours = 30;
+export const dureeMaxSansTarifJournalierHeures = 8;

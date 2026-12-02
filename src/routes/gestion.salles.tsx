@@ -5,6 +5,7 @@ import { protegerEspace } from "#/lib/acces-espace.server.ts";
 import {
 	changerStatutGestionSalle,
 	chargerGestionSalles,
+	definirTarifGestionSalle,
 	enregistrerGestionSalle,
 } from "#/lib/gestion-salles.ts";
 
@@ -28,6 +29,10 @@ function PageGestionSalles() {
 				});
 				if (resultat === "ok") await router.invalidate();
 				return resultat;
+			}}
+			definirTarif={async (id, saisie) => {
+				await definirTarifGestionSalle({ data: { id, saisie } });
+				await router.invalidate();
 			}}
 			changerStatut={async (id, active) => {
 				await changerStatutGestionSalle({ data: { id, active } });

@@ -69,3 +69,43 @@ test("la liste affiche une salle inactive et propose de réactiver son identifia
 	await utilisateur.click(ligne.getByRole("button", { name: "Réactiver" }));
 	expect(changerStatut).toHaveBeenCalledWith("jasmin", true);
 });
+
+test("le gérant peut définir les tarifs d’une salle et voit l’erreur si journalier >= 8 × horaire", async () => {
+	const utilisateur = userEvent.setup();
+	const definirTarif = jest.fn().mockResolvedValue(undefined);
+	render(
+		<GestionSalles
+			salles={[salleInactive]}
+			enregistrer={jest.fn()}
+			definirTarif={definirTarif}
+			changerStatut={jest.fn()}
+		/>,
+	);
+
+	const ligne = within(screen.getByRole("row", { name: /Box Jasmin/ }));
+	expect(ligne.getByText("Non défini")).toBeVisible();
+
+	await utilisateur.click(ligne.getByRole("button", { name: "Tarifs" }));
+	const horaire = screen.getByLabelText("Tarif horaire (TND)");
+	const journalier = screen.getByLabelText("Tarif journalier (TND)");
+
+	await utilisateur.type(horaire, "5");
+	await utilisateur.type(journalier, "40");
+	await utilisateur.click(screen.getByRole("button", { name: "Enregistrer" }));
+
+	expect(
+		await screen.findByText(
+			"Le tarif journalier doit être inférieur à 8 fois le tarif horaire.",
+		),
+	).toBeVisible();
+	expect(definirTarif).not.toHaveBeenCalled();
+
+	await utilisateur.clear(journalier);
+	await utilisateur.type(journalier, "30");
+	await utilisateur.click(screen.getByRole("button", { name: "Enregistrer" }));
+
+	expect(definirTarif).toHaveBeenCalledWith("jasmin", {
+		tarifHoraire: 5,
+		tarifJournalier: 30,
+	});
+});

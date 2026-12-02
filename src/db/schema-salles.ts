@@ -1,6 +1,7 @@
 import { sql } from "drizzle-orm";
 import {
 	boolean,
+	check,
 	integer,
 	pgEnum,
 	pgTable,
@@ -26,6 +27,22 @@ export const salle = pgTable(
 			.default(sql`'{}'::equipement_salle[]`)
 			.notNull(),
 		active: boolean().default(true).notNull(),
+		tarifHoraireMillimes: integer("tarif_horaire_millimes"),
+		tarifJournalierMillimes: integer("tarif_journalier_millimes"),
 	},
-	(table) => [uniqueIndex(indexNomSalle).on(sql`lower(${table.nom})`)],
+	(table) => [
+		uniqueIndex(indexNomSalle).on(sql`lower(${table.nom})`),
+		check(
+			"salle_tarif_horaire_positif",
+			sql`${table.tarifHoraireMillimes} IS NULL OR ${table.tarifHoraireMillimes} > 0`,
+		),
+		check(
+			"salle_tarif_journalier_positif",
+			sql`${table.tarifJournalierMillimes} IS NULL OR ${table.tarifJournalierMillimes} > 0`,
+		),
+		check(
+			"salle_tarif_coherence",
+			sql`(${table.tarifHoraireMillimes} IS NULL AND ${table.tarifJournalierMillimes} IS NULL) OR (${table.tarifHoraireMillimes} IS NOT NULL AND ${table.tarifJournalierMillimes} IS NOT NULL AND ${table.tarifJournalierMillimes} < 8 * ${table.tarifHoraireMillimes})`,
+		),
+	],
 );

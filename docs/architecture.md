@@ -76,3 +76,14 @@ Le formulaire compare le nombre de personnes à la capacité affichée. Dans la 
 ### Profil client · Iyed (SCRUM-21)
 
 La page `/espace-client/profil` et les fonctions serveur `chargerProfilClient()` et `modifierProfilClient({ nom, prenom, telephone, profil })` exigent une session client. La lecture utilise le compte connecté et charge aussi son email pour l’affichage en lecture seule. La mutation revalide les quatre champs selon les règles de l’inscription et met à jour le compte de la session avec les colonnes existantes de `user`.
+
+## Contrats du Sprint 3
+
+### Tarification des salles · Iyed (SCRUM-24)
+
+La migration `0006_aromatic_daimon_hellstrom.sql` ajoute `tarif_horaire_millimes` et `tarif_journalier_millimes` (entiers en millimes, facultatifs ensemble) sur `salle`, ainsi que `prix_millimes` (entier positif en millimes, facultatif pour les lignes antérieures) sur `reservation`. Les contraintes SQL imposent des montants strictement positifs et `tarif_journalier_millimes < 8 * tarif_horaire_millimes`.
+
+- `src/domain/tarification.ts` exporte `tarifSchema`, `dinarsEnMillimes`, `millimesEnDinars`, `formaterMontantTnd`, `aUnTarif` et `calculerPrixReservation({ debut, fin, tarifHoraireMillimes, tarifJournalierMillimes })`.
+- `definirTarifGestionSalle({ id, saisie })` exige le rôle `gerant`, revalide `saisie` avec `tarifSchema` et enregistre les tarifs en millimes sur la salle.
+- `filtrerSallesDisponibles` exclut les salles sans tarif et `validateReservation` refuse la confirmation avec le code `tarif-manquant` sur `salleId`.
+- `confirmerReservation` calcule et fige `prix_millimes` sur la réservation au moment de l’insertion, de sorte qu’un changement de tarif ultérieur ne modifie pas les réservations existantes.

@@ -39,6 +39,8 @@ async function ajouterSalle(
 		capacite,
 		equipements: ["wifi"],
 		active: true,
+		tarifHoraireMillimes: 5000,
+		tarifJournalierMillimes: 30000,
 	});
 	return id;
 }

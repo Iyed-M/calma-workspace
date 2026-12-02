@@ -101,6 +101,8 @@ test.beforeAll(async ({ browser, playwright, baseURL }) => {
 			type: "box-individuel" as const,
 			capacite: 1,
 			active: true,
+			tarifHoraireMillimes: 5000,
+			tarifJournalierMillimes: 30000,
 		})),
 	);
 	for (const id of clientIds) {
