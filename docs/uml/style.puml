@@ -1,0 +1,18 @@
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 13
+skinparam ArrowColor #406265
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam classAttributeIconSize 0
+skinparam ActorBorderColor #193B3D
+skinparam ActorBackgroundColor #D8F0E9
+skinparam usecaseBorderColor #487575
+skinparam usecaseBackgroundColor #EEF7F4
+skinparam classBorderColor #487575
+skinparam classBackgroundColor #EEF7F4
+skinparam participantBorderColor #487575
+skinparam participantBackgroundColor #D8F0E9
+skinparam sequenceGroupBorderColor #487575
+skinparam noteBackgroundColor #FFF8E6
+skinparam noteBorderColor #B39663

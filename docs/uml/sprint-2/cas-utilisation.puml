@@ -1,0 +1,21 @@
+@startuml
+!include ../style.puml
+!pragma layout smetana
+left to right direction
+title Sprint 2 — Réservation et profil
+actor "Client connecté" as Client
+rectangle "Calma WorkSpace" {
+  usecase "Réserver une salle" as Reserver
+  usecase "Renseigner la nature\net le nombre de personnes" as Saisie
+  usecase "Vérifier les règles du créneau" as Regles
+  usecase "Consulter et modifier\nson profil" as Profil
+}
+Client -- Reserver
+Client -- Profil
+Reserver ..> Saisie : <<include>>
+Reserver ..> Regles : <<include>>
+note right of Regles
+  Compatibilité de la nature, capacité,
+  durée, chevauchement et temps tampon
+end note
+@enduml

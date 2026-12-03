@@ -1,0 +1,27 @@
+@startuml
+!include ../style.puml
+!pragma layout smetana
+left to right direction
+title Sprint 1 — Comptes, salles et disponibilités
+actor Visiteur
+actor Client
+actor "Gérant" as Gerant
+actor "Agent de suivi" as Suivi
+actor "Agent de paiement" as Paiement
+
+rectangle "Calma WorkSpace" {
+  usecase "Créer un compte client" as Inscription
+  usecase "Se connecter et accéder\nà son espace" as Connexion
+  usecase "Rechercher les salles libres\npar date, créneau et effectif" as Recherche
+  usecase "Configurer une salle\n(capacité, type, équipements)" as Gestion
+  usecase "Activer ou désactiver\nune salle" as Statut
+}
+Visiteur -- Inscription
+Client -- Connexion
+Client -- Recherche
+Gerant -- Connexion
+Gerant -- Gestion
+Gerant -- Statut
+Suivi -- Connexion
+Paiement -- Connexion
+@enduml

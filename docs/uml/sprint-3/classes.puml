@@ -1,0 +1,44 @@
+@startuml
+!include ../style.puml
+!pragma layout smetana
+left to right direction
+hide empty methods
+title Sprint 3 — Modèle de la tarification et du paiement
+class Salle {
+  id : UUID
+  nom : Texte
+  tarifHoraireMillimes : Entier [0..1]
+  tarifJournalierMillimes : Entier [0..1]
+}
+class "Réservation" as Reservation {
+  id : UUID
+  date : Date locale
+  debut : Heure locale
+  fin : Heure locale
+  prixMillimes : Entier [0..1]
+  typeTarif : TypeTarif [0..1]
+  statutPaiement : StatutPaiement
+}
+class Utilisateur {
+  id : Texte
+  role : Rôle
+}
+class Paiement {
+  id : UUID
+  montantMillimes : Entier
+  mode : ModePaiement
+  numeroRecu : Texte {unique}
+  payeLe : Instant
+  nomClient : Texte
+  nomSalle : Texte
+  nomAgent : Texte
+}
+Salle "1" -- "0..*" Reservation : salle réservée
+Utilisateur "0..1" -- "0..*" Reservation : client
+Reservation "1" -- "0..1" Paiement : encaissement
+Utilisateur "1" -- "0..*" Paiement : agent de paiement
+note bottom of Paiement
+  Le reçu HTML/PDF est produit
+  à partir du paiement enregistré.
+end note
+@enduml

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sprint 1 — Comptes, salles et disponibilité</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<main>
+  <header><div class="brand">Calma WorkSpace · Sprint 1</div><h1>Comptes, salles et disponibilité</h1></header>
+  <div class="grid">
+    <article class="panel">
+      <div class="bar">/inscription · Visiteur</div>
+      <div class="content">
+        <h2>Créer un compte</h2>
+        <div class="fields">
+          <label>Prénom<input value="Nour" readonly></label>
+          <label>Nom<input value="Ben Salem" readonly></label>
+          <label>Courriel<input type="email" value="nour@example.test" readonly></label>
+          <label>Téléphone<input value="20 123 456" readonly></label>
+          <label>Date de naissance<input value="14/03/2003" readonly></label>
+          <label>Profil<select><option selected>Étudiant</option></select></label>
+          <label>Mot de passe<input type="password" value="fictif2026" readonly></label>
+          <label>Confirmer le mot de passe<input type="password" value="fictif2026" readonly></label>
+        </div>
+        <div class="actions"><button class="button" type="button">Créer mon compte</button><span class="muted">Déjà inscrit ? Se connecter</span></div>
+      </div>
+    </article>
+    <article class="panel">
+      <div class="bar">/gestion/salles · Gérant</div>
+      <div class="content">
+        <div class="row"><h2>Gestion des salles</h2><button class="button" type="button">Ajouter une salle</button></div>
+        <table>
+          <thead><tr><th>Salle</th><th>Type · places</th><th>Statut</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Cèdre</strong><br><small>Wi-Fi, écran</small></td><td>Réunion · 6</td><td><span class="pill">Active</span></td><td>Modifier</td></tr>
+            <tr><td><strong>Jasmin</strong><br><small>Wi-Fi, prises</small></td><td>Box individuel · 1</td><td><span class="pill pending">Inactive</span></td><td>Activer</td></tr>
+          </tbody>
+        </table>
+        <div class="summary"><h3>Modifier « Cèdre »</h3><div class="fields"><label>Type<select><option>Salle de réunion</option></select></label><label>Capacité<input value="6 places" readonly></label></div><small>Équipements sélectionnés · Wi-Fi, écran</small></div>
+      </div>
+    </article>
+    <article class="panel wide">
+      <div class="bar">/espace-client · Client</div>
+      <div class="content">
+        <h2>Rechercher des salles disponibles</h2>
+        <div class="fields four">
+          <label>Date<input value="04/12/2026" readonly></label><label>Début<input value="09:00" readonly></label>
+          <label>Fin<input value="10:30" readonly></label><label>Nombre de personnes<input value="4" readonly></label>
+        </div>
+        <div class="actions"><button class="button" type="button">Rechercher</button></div>
+        <div class="item"><div class="row"><h3>Cèdre</h3><span class="pill">Disponible de 09:00 à 10:30</span></div><small>Salle de réunion · 6 places · Wi-Fi, écran</small></div>
+      </div>
+    </article>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,26 @@
+@startuml
+!include ../style.puml
+!pragma layout smetana
+left to right direction
+title Sprint 3 — Tarification, paiement et suivi
+actor "Gérant" as Gerant
+actor Client
+actor "Agent de paiement" as Paiement
+actor "Agent de suivi" as Suivi
+
+rectangle "Calma WorkSpace" {
+  usecase "Définir les tarifs\nd’une salle" as Tarifs
+  usecase "Voir le prix avant\nde réserver" as Prix
+  usecase "Consulter ses\nréservations" as Liste
+  usecase "Consulter ou télécharger\nun reçu" as Recu
+  usecase "Enregistrer un paiement\net numéroter le reçu" as Encaissement
+  usecase "Consulter le planning du jour\net le taux d’occupation" as Planning
+}
+Gerant -- Tarifs
+Client -- Prix
+Client -- Liste
+Client -- Recu
+Paiement -- Recu
+Paiement -- Encaissement
+Suivi -- Planning
+@enduml

@@ -1,0 +1,22 @@
+@startuml
+!include ../style.puml
+title Sprint 1 — Rechercher les salles disponibles
+actor Client
+boundary "Espace client" as UI
+control "rechercherSalles" as Recherche
+database PostgreSQL as DB
+
+Client -> UI : saisir date, créneau et effectif
+UI -> Recherche : rechercherSalles(critères)
+Recherche -> Recherche : vérifier le rôle client et la saisie
+alt session et critères valides
+  Recherche -> DB : lire les salles actives et les créneaux du jour
+  DB --> Recherche : salles et créneaux
+  Recherche -> Recherche : filtrer selon capacité et disponibilité
+  Recherche --> UI : salles disponibles
+  UI --> Client : afficher les résultats
+else accès refusé ou saisie invalide
+  Recherche --> UI : refus d’accès ou erreurs de champs
+  UI --> Client : afficher le retour approprié
+end
+@enduml

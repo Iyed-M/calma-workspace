@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Sprint 3 · Encaisser et émettre un reçu",
+    "quality_profile": "showcase",
+    "column_fit": "spread",
+    "viewBox": [
+      1260,
+      680
+    ]
+  },
+  "participants": [
+    {
+      "id": "agent",
+      "type": "external",
+      "label": "Agent de paiement"
+    },
+    {
+      "id": "web",
+      "type": "frontend",
+      "label": "Espace paiements"
+    },
+    {
+      "id": "serveur",
+      "type": "backend",
+      "label": "Paiement et reçu"
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "PostgreSQL"
+    }
+  ],
+  "messages": [
+    {
+      "id": "message-1",
+      "from": "agent",
+      "to": "web",
+      "label": "Choisir le mode et encaisser",
+      "y": 184
+    },
+    {
+      "id": "message-2",
+      "from": "web",
+      "to": "serveur",
+      "label": "enregistrerPaiement(id, mode)",
+      "y": 236,
+      "variant": "emphasis",
+      "note": "Vérifier le rôle"
+    },
+    {
+      "id": "message-4",
+      "from": "serveur",
+      "to": "db",
+      "label": "Verrouiller et relire la réservation",
+      "y": 288
+    },
+    {
+      "id": "message-5",
+      "from": "db",
+      "to": "serveur",
+      "label": "Prix enregistré et statut",
+      "y": 340,
+      "variant": "return"
+    },
+    {
+      "id": "message-6",
+      "from": "serveur",
+      "to": "db",
+      "label": "Créer le paiement et passer à « Payée »",
+      "y": 392
+    },
+    {
+      "id": "message-7",
+      "from": "serveur",
+      "to": "web",
+      "label": "Identifiant du paiement",
+      "y": 444,
+      "variant": "return"
+    },
+    {
+      "id": "message-8",
+      "from": "web",
+      "to": "serveur",
+      "label": "GET /recus/{paiementId}",
+      "y": 496
+    },
+    {
+      "id": "message-9",
+      "from": "serveur",
+      "to": "db",
+      "label": "Lire le reçu et vérifier l’accès",
+      "y": 548
+    },
+    {
+      "id": "message-10",
+      "from": "serveur",
+      "to": "web",
+      "label": "Rendu du reçu",
+      "y": 594,
+      "variant": "return"
+    }
+  ]
+}

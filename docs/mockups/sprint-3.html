@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sprint 3 — Tarification, paiement et suivi</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<main>
+  <header><div class="brand">Calma WorkSpace · Sprint 3</div><h1>Tarification, paiement et suivi</h1></header>
+  <div class="grid">
+    <article class="panel">
+      <div class="bar">/gestion/salles · Gérant</div>
+      <div class="content">
+        <h2>Tarifs de la salle Cèdre</h2>
+        <div class="fields"><label>Tarif horaire (TND)<input value="5,000" readonly></label><label>Tarif journalier (TND)<input value="30,000" readonly></label></div>
+        <small>Le tarif journalier doit être inférieur à 8 × le tarif horaire.</small>
+        <div class="actions"><button class="button" type="button">Enregistrer les tarifs</button></div>
+      </div>
+    </article>
+    <article class="panel">
+      <div class="bar">/espace-client · Récapitulatif avant confirmation</div>
+      <div class="content">
+        <h2>Vérifier ma réservation</h2>
+        <dl><dt>Salle</dt><dd>Cèdre</dd><dt>Créneau</dt><dd>4 décembre · 09:00–10:30</dd><dt>Nature</dt><dd>Réunion · 4 personnes</dd></dl>
+        <div class="row"><strong class="price">7,500 TND</strong><span class="pill">Tarif horaire</span></div>
+        <div class="actions"><button class="button" type="button">Confirmer la réservation</button></div>
+      </div>
+    </article>
+    <article class="panel">
+      <div class="bar">/paiements puis /recus/{paiementId} · Agent de paiement</div>
+      <div class="content">
+        <h2>Encaisser une réservation</h2>
+        <div class="fields"><label>Nom du client<input value="Ben Salem" readonly></label><label>Date<input value="04/12/2026" readonly></label></div>
+        <div class="item"><div class="row"><h3>Nour Ben Salem · Cèdre</h3><span class="pill pending">En attente</span></div><small>09:00–10:30 · 7,500 TND</small></div>
+        <div class="actions"><label class="choice"><input type="radio" name="mode" checked>Espèces</label><label class="choice"><input type="radio" name="mode">Carte</label><button class="button" type="button">Enregistrer le paiement</button></div>
+        <div class="summary"><div class="row"><h3>Reçu · RECU-9E1869C5-BA6F-46C4-9D89-A2EF5E3CB460</h3><span class="pill">Payée</span></div><small>Nour Ben Salem · Cèdre · 7,500 TND · Espèces</small><div class="actions"><button class="button secondary" type="button">Imprimer</button><button class="button secondary" type="button">Télécharger le PDF</button></div></div>
+      </div>
+    </article>
+    <article class="panel">
+      <div class="bar">/planning · Agent de suivi</div>
+      <div class="content">
+        <div class="row"><h2>Planning du jour</h2><label>Date<input value="04/12/2026" readonly></label></div>
+        <div class="item">
+          <div class="row"><h3>Cèdre</h3><span class="pill">Occupation · 10,7 %</span></div>
+          <table><thead><tr><th>Créneau</th><th>Client et nature</th><th>Paiement</th></tr></thead><tbody><tr><td>09:00–10:30</td><td>Nour Ben Salem<br><small>Réunion · 4 personnes</small></td><td><span class="pill">Payée</span></td></tr></tbody></table>
+        </div>
+        <div class="item"><div class="row"><h3>Jasmin</h3><span class="pill">Occupation · 0 %</span></div><small>Libre toute la journée</small></div>
+      </div>
+    </article>
+    <article class="panel wide">
+      <div class="bar">/espace-client/reservations · Client</div>
+      <div class="content">
+        <h2>Mes réservations</h2>
+        <div class="columns">
+          <div class="item"><h3>À venir</h3><div class="row"><strong>Cèdre</strong><span class="pill">Payée</span></div><small>4 décembre · 09:00–10:30 · Réunion · 4 personnes</small><div class="row"><strong>7,500 TND</strong><button class="button secondary" type="button">Consulter le reçu</button></div></div>
+          <div class="item"><h3>Passées</h3><div class="row"><strong>Jasmin</strong><span class="pill">Payée</span></div><small>2 décembre · 10:00–11:00 · Étude personnelle · 1 personne</small><div class="row"><strong>5,000 TND</strong><button class="button secondary" type="button">Consulter le reçu</button></div></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</main>
+</body>
+</html>

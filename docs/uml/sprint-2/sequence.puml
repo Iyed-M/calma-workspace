@@ -1,0 +1,26 @@
+@startuml
+!include ../style.puml
+title Sprint 2 — Confirmer une réservation
+actor Client
+boundary "Formulaire de réservation" as UI
+control "confirmerReservation" as Serveur
+database PostgreSQL as DB
+
+Client -> UI : confirmer le récapitulatif
+UI -> Serveur : confirmerReservation(demande)
+Serveur -> Serveur : vérifier session et saisie
+group Transaction PostgreSQL
+  Serveur -> DB : verrouiller la salle
+  Serveur -> DB : relire ses réservations confirmées du jour
+  DB --> Serveur : créneaux confirmés
+  Serveur -> Serveur : validateReservation(demande, salle, créneaux)
+  alt règles satisfaites
+    Serveur -> DB : insérer la réservation confirmée
+    DB --> Serveur : identifiant et validation de la transaction
+  else capacité, durée, conflit ou autre règle refusée
+    Serveur -> DB : terminer la transaction sans insertion
+  end
+end
+Serveur --> UI : confirmation ou erreurs métier
+UI --> Client : confirmation ou correction demandée
+@enduml

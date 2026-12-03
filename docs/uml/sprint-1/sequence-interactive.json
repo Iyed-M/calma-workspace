@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Sprint 1 · Rechercher une salle disponible",
+    "quality_profile": "showcase",
+    "column_fit": "spread",
+    "viewBox": [
+      1260,
+      680
+    ]
+  },
+  "participants": [
+    {
+      "id": "client",
+      "type": "external",
+      "label": "Client"
+    },
+    {
+      "id": "web",
+      "type": "frontend",
+      "label": "Espace client"
+    },
+    {
+      "id": "serveur",
+      "type": "backend",
+      "label": "Recherche"
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "PostgreSQL"
+    }
+  ],
+  "messages": [
+    {
+      "id": "message-1",
+      "from": "client",
+      "to": "web",
+      "label": "Saisir date, créneau et effectif",
+      "y": 184
+    },
+    {
+      "id": "message-2",
+      "from": "web",
+      "to": "serveur",
+      "label": "rechercherSalles(critères)",
+      "y": 236,
+      "variant": "emphasis",
+      "note": "Vérifier session et saisie"
+    },
+    {
+      "id": "message-4",
+      "from": "serveur",
+      "to": "db",
+      "label": "Lire salles actives et créneaux",
+      "y": 288
+    },
+    {
+      "id": "message-5",
+      "from": "db",
+      "to": "serveur",
+      "label": "Salles et créneaux du jour",
+      "y": 340,
+      "variant": "return",
+      "note": "Filtrer capacité et conflits"
+    },
+    {
+      "id": "message-7",
+      "from": "serveur",
+      "to": "web",
+      "label": "Salles disponibles",
+      "y": 392,
+      "variant": "return"
+    },
+    {
+      "id": "message-8",
+      "from": "web",
+      "to": "client",
+      "label": "Afficher les résultats",
+      "y": 444,
+      "variant": "return"
+    }
+  ]
+}

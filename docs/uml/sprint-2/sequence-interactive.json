@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Sprint 2 · Confirmer une réservation",
+    "quality_profile": "showcase",
+    "column_fit": "spread",
+    "viewBox": [
+      1260,
+      680
+    ]
+  },
+  "participants": [
+    {
+      "id": "client",
+      "type": "external",
+      "label": "Client"
+    },
+    {
+      "id": "web",
+      "type": "frontend",
+      "label": "Formulaire"
+    },
+    {
+      "id": "serveur",
+      "type": "backend",
+      "label": "Confirmation"
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "PostgreSQL"
+    }
+  ],
+  "messages": [
+    {
+      "id": "message-1",
+      "from": "client",
+      "to": "web",
+      "label": "Confirmer le créneau",
+      "y": 184
+    },
+    {
+      "id": "message-2",
+      "from": "web",
+      "to": "serveur",
+      "label": "confirmerReservation(demande)",
+      "y": 236,
+      "variant": "emphasis",
+      "note": "Vérifier session et saisie"
+    },
+    {
+      "id": "message-4",
+      "from": "serveur",
+      "to": "db",
+      "label": "Verrouiller la salle",
+      "y": 288
+    },
+    {
+      "id": "message-5",
+      "from": "serveur",
+      "to": "db",
+      "label": "Relire les réservations du jour",
+      "y": 340
+    },
+    {
+      "id": "message-6",
+      "from": "db",
+      "to": "serveur",
+      "label": "Créneaux confirmés",
+      "y": 392,
+      "variant": "return",
+      "note": "Valider les règles métier"
+    },
+    {
+      "id": "message-8",
+      "from": "serveur",
+      "to": "db",
+      "label": "Insérer la réservation et valider",
+      "y": 444
+    },
+    {
+      "id": "message-9",
+      "from": "serveur",
+      "to": "web",
+      "label": "Confirmation ou erreurs",
+      "y": 496,
+      "variant": "return"
+    },
+    {
+      "id": "message-10",
+      "from": "web",
+      "to": "client",
+      "label": "Afficher le résultat",
+      "y": 548,
+      "variant": "return"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+@startuml
+!include ../style.puml
+!pragma layout smetana
+left to right direction
+hide empty methods
+title Sprint 1 — Modèle des comptes et de la disponibilité
+class "Utilisateur" as Utilisateur {
+  id : Texte
+  email : Texte
+  role : Rôle
+  profil : Profil [0..1]
+  nom : Texte [0..1]
+  prenom : Texte [0..1]
+}
+class Session {
+  id : Texte
+  expiresAt : Instant
+}
+class Salle {
+  id : UUID
+  nom : Texte
+  type : TypeSalle
+  capacite : Entier
+  equipements : Équipement [0..*]
+  active : Booléen
+}
+class "Réservation" as Reservation {
+  id : UUID
+  date : Date locale
+  debut : Heure locale
+  fin : Heure locale
+}
+Utilisateur "1" -- "0..*" Session : ouvre
+Salle "1" -- "0..*" Reservation : est occupée par
+note bottom of Reservation
+  Les créneaux enregistrés alimentent
+  la recherche de disponibilité.
+end note
+@enduml

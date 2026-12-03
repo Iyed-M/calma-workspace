@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sprint 2 — Réservation et profil</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<main>
+  <header><div class="brand">Calma WorkSpace · Sprint 2</div><h1>Réservation et profil client</h1></header>
+  <div class="grid">
+    <article class="panel wide">
+      <div class="bar">/espace-client · Réserver une salle</div>
+      <div class="content">
+        <h2>Réserver la salle Cèdre</h2>
+        <div class="columns">
+          <div class="fields">
+            <label>Nature<select><option>Réunion</option></select></label>
+            <label>Nombre de personnes<input value="4" readonly></label>
+            <small>Salle de réunion · 6 places</small>
+          </div>
+          <div class="summary">
+            <h3>Récapitulatif</h3>
+            <dl><dt>Salle</dt><dd>Cèdre</dd><dt>Date</dt><dd>Vendredi 4 décembre 2026</dd><dt>Créneau</dt><dd>09:00–10:30</dd><dt>Nature et effectif</dt><dd>Réunion · 4 personnes</dd></dl>
+            <div class="actions"><button class="button" type="button">Confirmer la réservation</button><button class="button secondary" type="button">Modifier</button></div>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="panel">
+      <div class="bar">/espace-client · Créneau indisponible</div>
+      <div class="content">
+        <h2>Choisir un autre créneau</h2>
+        <div class="notice">Cette salle est déjà réservée sur ce créneau.</div>
+        <div class="fields"><label>Début<input value="09:00" readonly></label><label>Fin<input value="10:30" readonly></label></div>
+        <div class="actions"><button class="button secondary" type="button">Retour à la recherche</button></div>
+      </div>
+    </article>
+    <article class="panel">
+      <div class="bar">/espace-client/profil · Client</div>
+      <div class="content">
+        <h2>Mon profil</h2>
+        <div class="fields"><label>Prénom<input value="Nour" readonly></label><label>Nom<input value="Ben Salem" readonly></label><label>Téléphone<input value="20 123 456" readonly></label><label>Profil<select><option>Étudiant</option></select></label></div>
+        <label>Courriel · lecture seule<input class="locked" value="nour@example.test" readonly></label>
+        <div class="actions"><button class="button" type="button">Enregistrer les modifications</button></div>
+      </div>
+    </article>
+  </div>
+</main>
+</body>
+</html>

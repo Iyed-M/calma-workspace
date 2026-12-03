@@ -1,0 +1,32 @@
+@startuml
+!include ../style.puml
+title Sprint 3 — Encaisser une réservation et remettre le reçu
+actor "Agent de paiement" as Agent
+boundary "Espace paiements" as UI
+control "Paiement et reçu" as Serveur
+database PostgreSQL as DB
+
+Agent -> UI : choisir espèces ou carte
+UI -> Serveur : enregistrerPaiement(reservationId, mode)
+Serveur -> Serveur : vérifier le rôle
+group Transaction PostgreSQL
+  Serveur -> DB : verrouiller et relire la réservation
+  DB --> Serveur : statut, client et prix enregistré
+  alt réservation payable
+    Serveur -> DB : créer le paiement avec numéro de reçu unique
+    Serveur -> DB : passer le statut à « Payée »
+    DB --> Serveur : transaction validée
+  else réservation déjà payée ou non payable
+    Serveur -> DB : terminer la transaction sans écriture
+  end
+end
+alt paiement enregistré
+  Serveur --> UI : identifiant du paiement
+  UI -> Serveur : GET /recus/{paiementId}
+  Serveur -> DB : rechercher le reçu selon les droits d’accès
+  DB --> Serveur : données du reçu
+  Serveur --> UI : reçu imprimable et accès au PDF
+else échec de l’encaissement
+  Serveur --> UI : message de refus
+end
+@enduml

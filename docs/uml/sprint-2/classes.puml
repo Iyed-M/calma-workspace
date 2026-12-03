@@ -1,0 +1,38 @@
+@startuml
+!include ../style.puml
+!pragma layout smetana
+left to right direction
+hide empty methods
+title Sprint 2 — Modèle de la réservation
+class "Utilisateur" as Utilisateur {
+  id : Texte
+  nom : Texte [0..1]
+  prenom : Texte [0..1]
+  email : Texte
+  telephone : Texte [0..1]
+  profil : Profil [0..1]
+}
+class Salle {
+  id : UUID
+  nom : Texte
+  type : TypeSalle
+  capacite : Entier
+  active : Booléen
+}
+class "Réservation" as Reservation {
+  id : UUID
+  date : Date locale
+  debut : Heure locale
+  fin : Heure locale
+  nature : NatureRéservation [0..1]
+  nombrePersonnes : Entier [0..1]
+  statut : StatutRéservation
+}
+Utilisateur "0..1" -- "0..*" Reservation : client
+Salle "1" -- "0..*" Reservation : salle réservée
+note bottom of Reservation
+  Une confirmation renseigne le client,
+  la nature et le nombre de personnes.
+  Les anciens créneaux peuvent les omettre.
+end note
+@enduml
