@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { Button } from "#/components/ui/button.tsx";
 import {
@@ -22,6 +22,7 @@ import { libellesTypeSalle, type SalleSaisie } from "#/domain/salle.ts";
 import {
 	aUnTarif,
 	calculerDetailPrixReservation,
+	type DetailPrixReservation,
 	formaterMontantTnd,
 	libellesTypeTarif,
 } from "#/domain/tarification.ts";
@@ -73,7 +74,10 @@ export function FormulaireReservation({
 		},
 	});
 
+	const [nouveauPrix, setNouveauPrix] = useState<DetailPrixReservation>();
+
 	useEffect(() => {
+		setNouveauPrix(undefined);
 		reset({
 			salleId: salle.id,
 			date: criteres.date,
@@ -89,7 +93,7 @@ export function FormulaireReservation({
 		natureSelectionnee !== undefined &&
 		naturesReservation.includes(natureSelectionnee) &&
 		estNatureIndividuelle(natureSelectionnee);
-	const detailPrix = aUnTarif(salle)
+	const detailPrixInitial = aUnTarif(salle)
 		? calculerDetailPrixReservation({
 				debut: criteres.debut,
 				fin: criteres.fin,
@@ -97,6 +101,7 @@ export function FormulaireReservation({
 				tarifJournalierMillimes: salle.tarifJournalierMillimes,
 			})
 		: null;
+	const detailPrix = nouveauPrix ?? detailPrixInitial;
 
 	const champNature = register("nature", {
 		onChange: (evenement) => {
@@ -113,7 +118,9 @@ export function FormulaireReservation({
 
 	const soumettre = handleSubmit(async (saisie) => {
 		try {
-			const resultat = await confirmerReservation({ data: saisie });
+			const resultat = await confirmerReservation({
+				data: { ...saisie, prixAccepte: detailPrix },
+			});
 			if (resultat.ok) {
 				onConfirmee({
 					reservationId: resultat.reservationId,
@@ -121,6 +128,14 @@ export function FormulaireReservation({
 					date: saisie.date,
 					debut: saisie.debut,
 					fin: saisie.fin,
+				});
+				return;
+			}
+			if ("nouveauPrix" in resultat) {
+				setNouveauPrix(resultat.nouveauPrix);
+				setError("root", {
+					message:
+						"Le tarif a changé. Vérifiez le récapitulatif et confirmez à nouveau.",
 				});
 				return;
 			}

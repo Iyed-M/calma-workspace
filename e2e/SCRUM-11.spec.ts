@@ -245,3 +245,49 @@ test("AC5 — Exemples chiffrés (5 TND/h, 30 TND/j) : 1 h 30 → 7,500 TND ; 4 
 	await expect(recap7h).toContainText("30,000 TND (tarif journalier)");
 	await evidence(page, "SCRUM-11", "AC5");
 });
+
+test("Un changement de prix ou de type de tarif exige une nouvelle confirmation", async ({
+	page,
+}) => {
+	const nom = `Salle tarif modifié · ${prefixe}`;
+	const idSalle = await ajouterSalleTarifee("Salle tarif modifié");
+	await page.context().addCookies(cookiesClient);
+	await page.goto("/espace-client");
+	const recap = await ouvrirRecapitulatif(
+		page,
+		nom,
+		ajouterJours(dateDuCentre(), 3),
+		"10:00",
+		"11:30",
+	);
+	await expect(recap).toContainText("7,500 TND (tarif horaire)");
+	await page.getByLabel("Nature de la réservation").selectOption("reunion");
+	const confirmer = page.getByRole("button", {
+		name: "Confirmer la réservation",
+	});
+
+	await db
+		.update(salle)
+		.set({ tarifHoraireMillimes: 10000 })
+		.where(eq(salle.id, idSalle));
+	await confirmer.click();
+	await expect(recap).toContainText("15,000 TND (tarif horaire)");
+	await expect(
+		page.getByText("Le tarif a changé.", { exact: false }),
+	).toBeVisible();
+
+	await db
+		.update(salle)
+		.set({ tarifJournalierMillimes: 15000 })
+		.where(eq(salle.id, idSalle));
+	await confirmer.click();
+	await expect(recap).toContainText("15,000 TND (tarif journalier)");
+	await evidence(page, "SCRUM-11", "AC2-tarif-modifie");
+
+	await confirmer.click();
+	await expect(page.getByText("Réservation confirmée")).toBeVisible();
+	await page.getByRole("link", { name: "Mes réservations" }).click();
+	await expect(page.locator("li", { hasText: nom })).toContainText(
+		"15,000 TND",
+	);
+});

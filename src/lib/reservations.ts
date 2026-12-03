@@ -17,7 +17,8 @@ import {
 import {
 	aUnTarif,
 	calculerDetailPrixReservation,
-	type TypeTarif,
+	type DetailPrixReservation,
+	detailPrixReservationSchema,
 } from "#/domain/tarification.ts";
 import { verifierAccesEspace } from "./acces-espace.server.ts";
 
@@ -27,13 +28,19 @@ export type ResultatConfirmationReservation =
 			reservationId: string;
 			statut: "confirmee";
 			prixMillimes: number;
-			typeTarif: TypeTarif;
+			typeTarif: DetailPrixReservation["typeTarif"];
 	  }
-	| { ok: false; erreurs: ErreurReservation[] };
+	| { ok: false; erreurs: ErreurReservation[] }
+	| { ok: false; nouveauPrix: DetailPrixReservation };
 
 export const confirmerReservation = createServerFn({ method: "POST" })
-	.validator((saisie: ReservationSaisie) =>
-		creerReservationSchema(dateDuCentre()).safeParse(saisie),
+	.validator(
+		(
+			saisie: ReservationSaisie & { prixAccepte: DetailPrixReservation | null },
+		) =>
+			creerReservationSchema(dateDuCentre())
+				.safeExtend({ prixAccepte: detailPrixReservationSchema.nullable() })
+				.safeParse(saisie),
 	)
 	.handler(async ({ data }): Promise<ResultatConfirmationReservation> => {
 		setResponseHeader("Cache-Control", "no-store");
@@ -92,12 +99,21 @@ export const confirmerReservation = createServerFn({ method: "POST" })
 					return { ok: false, erreurs };
 				}
 
-				const { prixMillimes, typeTarif } = calculerDetailPrixReservation({
+				const prixCourant = calculerDetailPrixReservation({
 					debut: demande.debut,
 					fin: demande.fin,
 					tarifHoraireMillimes: salleTrouvee.tarifHoraireMillimes,
 					tarifJournalierMillimes: salleTrouvee.tarifJournalierMillimes,
 				});
+
+				const { prixAccepte } = demande;
+				if (
+					!prixAccepte ||
+					prixAccepte.prixMillimes !== prixCourant.prixMillimes ||
+					prixAccepte.typeTarif !== prixCourant.typeTarif
+				) {
+					return { ok: false, nouveauPrix: prixCourant };
+				}
 
 				const [creee] = await tx
 					.insert(reservation)
@@ -109,8 +125,7 @@ export const confirmerReservation = createServerFn({ method: "POST" })
 						fin: demande.fin,
 						nature: demande.nature,
 						nombrePersonnes: demande.nombrePersonnes,
-						prixMillimes,
-						typeTarif,
+						...prixCourant,
 						statut: "confirmee",
 					})
 					.returning({ id: reservation.id, statut: reservation.statut });
@@ -119,8 +134,7 @@ export const confirmerReservation = createServerFn({ method: "POST" })
 					ok: true,
 					reservationId: creee.id,
 					statut: creee.statut,
-					prixMillimes,
-					typeTarif,
+					...prixCourant,
 				};
 			},
 			{ isolationLevel: "read committed" },

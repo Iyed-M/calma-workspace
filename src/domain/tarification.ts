@@ -66,6 +66,13 @@ function enMinutes(heure: string) {
 export const typesTarif = ["horaire", "journalier"] as const;
 export type TypeTarif = (typeof typesTarif)[number];
 
+export const detailPrixReservationSchema = z.object({
+	prixMillimes: z.int().nonnegative(),
+	typeTarif: z.enum(typesTarif),
+});
+
+export type DetailPrixReservation = z.infer<typeof detailPrixReservationSchema>;
+
 export const libellesTypeTarif = {
 	horaire: "tarif horaire",
 	journalier: "tarif journalier",
@@ -81,7 +88,7 @@ export function calculerDetailPrixReservation({
 	fin: string;
 	tarifHoraireMillimes: number;
 	tarifJournalierMillimes: number;
-}): { prixMillimes: number; typeTarif: TypeTarif } {
+}): DetailPrixReservation {
 	const dureeMinutes = enMinutes(fin) - enMinutes(debut);
 	const prixHoraire = Math.round((dureeMinutes / 60) * tarifHoraireMillimes);
 	if (tarifJournalierMillimes <= prixHoraire) {

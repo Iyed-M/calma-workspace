@@ -92,8 +92,8 @@ La migration `0006_aromatic_daimon_hellstrom.sql` ajoute `tarif_horaire_millimes
 
 - La migration `0008_mushy_johnny_storm.sql` ajoute l’enum `type_tarif` (`horaire`, `journalier`) et la colonne nullable `reservation.type_tarif`.
 - `src/domain/tarification.ts` exporte `typesTarif`, `libellesTypeTarif` et `calculerDetailPrixReservation({ debut, fin, tarifHoraireMillimes, tarifJournalierMillimes })`, qui renvoie `{ prixMillimes, typeTarif }`. `calculerPrixReservation` délègue à cette fonction.
-- `confirmerReservation` calcule et enregistre `prix_millimes` et `type_tarif` sur la réservation au moment de l’insertion.
-- `FormulaireReservation` affiche le prix et le type de tarif (`tarif horaire` ou `tarif journalier`) dans le récapitulatif avant validation.
+- `confirmerReservation` reçoit `prixAccepte` (montant en millimes et type de tarif affichés). Sous le verrou de la salle, elle compare ces valeurs au tarif courant. En cas d’écart, elle renvoie `nouveauPrix` sans insertion. Sinon, elle enregistre le prix et le type de tarif calculés côté serveur.
+- `FormulaireReservation` affiche le prix et le type de tarif (`tarif horaire` ou `tarif journalier`) dans le récapitulatif avant validation. Si le tarif a changé, le formulaire présente le nouveau tarif et demande au client de confirmer à nouveau.
 
 ### Paiement et reçu · Amine (SCRUM-12)
 

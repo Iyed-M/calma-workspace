@@ -58,3 +58,5 @@ Aucun.
 | AC3 | `e2e/SCRUM-11.spec.ts` › AC3 | Réussi | `docs/evidence/SCRUM-11/AC3.png` |
 | AC4 | `e2e/SCRUM-11.spec.ts` › AC4 | Réussi | `docs/evidence/SCRUM-11/AC4.png` |
 | AC5 | `e2e/SCRUM-11.spec.ts` › AC5 | Réussi | `docs/evidence/SCRUM-11/AC5.png` |
+
+Le test de régression Playwright vérifie qu’un changement de montant ou de type de tarif exige une nouvelle confirmation. Le serveur compare le tarif affiché avec le tarif courant sous le verrou de la salle avant toute insertion. [Capture du récapitulatif actualisé](../../evidence/SCRUM-11/AC2-tarif-modifie.png)
