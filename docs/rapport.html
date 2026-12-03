@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calma WorkSpace · Rapport de projet Scrum</title>
+<style>
+
+:root {
+  --ink: #202b2a;
+  --muted: #4c5f5a;
+  --primary: #184f46;
+  --line: #c9d9d4;
+  font: 11pt/1.45 "Liberation Sans", Arial, sans-serif;
+  color: var(--ink);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #edf1ef; }
+.page {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 10mm auto;
+  padding: 14mm 16mm 22mm;
+  position: relative;
+  background: white;
+  break-after: page;
+}
+.page:last-child { break-after: auto; }
+header, footer {
+  color: var(--primary);
+  font-size: 9pt;
+  font-weight: 700;
+  letter-spacing: .045em;
+}
+header { border-bottom: .45mm solid var(--line); padding-bottom: 2.4mm; margin-bottom: 6mm; }
+footer {
+  position: absolute;
+  bottom: 9mm;
+  left: 16mm;
+  right: 16mm;
+  border-top: .3mm solid var(--line);
+  padding-top: 2.4mm;
+  display: flex;
+  justify-content: space-between;
+}
+h1, h2, h3, p, pre { margin: 0 0 3.5mm; }
+h1, h2 { font-family: "Liberation Serif", Georgia, serif; color: var(--primary); line-height: 1.07; }
+h1 { font-size: 67pt; letter-spacing: -.04em; }
+h2 { font-size: 28pt; margin-bottom: 5mm; }
+h3 { font-size: 13pt; margin: 5mm 0 1.5mm; color: var(--primary); }
+.intro { font-size: 13.5pt; }
+.small, .date, .source { color: var(--muted); font-size: 9.5pt; }
+.source { margin-top: 3.5mm; }
+.total { font-weight: 700; color: var(--primary); }
+a { color: var(--primary); text-underline-offset: 2px; }
+.toc { margin-bottom: 6mm; }
+.toc h3 a, .toc > a { text-decoration: none; }
+.toc > a { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding: 1.2mm 0 1.2mm 4mm; }
+.cover { background: #f1f6f3; }
+.cover-title { padding: 40mm 0 12mm; }
+.cover-title > p { font-size: 15pt; color: var(--primary); }
+.cover-title .subtitle { max-width: 119mm; padding: 3mm 0; font-size: 17pt; }
+.cover-team { border-top: .45mm solid var(--line); padding: 6mm 0; display: grid; grid-template-columns: 1.5fr 1fr; gap: 8mm; }
+table { width: 100%; border-collapse: collapse; margin: 3mm 0 4mm; font-size: 10.2pt; line-height: 1.26; }
+table.compact { font-size: 9.2pt; line-height: 1.19; }
+th, td { border-bottom: .24mm solid var(--line); padding: 1.5mm 2mm; text-align: left; vertical-align: top; }
+.compact th, .compact td { padding: .82mm 1.6mm; }
+th { background: #e6efeb; color: #234d45; }
+tbody tr:nth-child(even) { background: #f7faf8; }
+tr, figure, pre { break-inside: avoid; }
+td a, .compact td:nth-child(3):last-child { white-space: nowrap; }
+#p5 td:first-child { white-space: nowrap; }
+figure { margin: 6mm 0 3mm; text-align: center; }
+figure img { display: block; margin: auto; width: auto; height: auto; max-width: 100%; max-height: 191mm; }
+figure.usecase img { min-width: 0; width: 100%; max-height: 188mm; object-fit: contain; }
+figure.classes img, figure.sequence img { width: 100%; object-fit: contain; }
+figure.burndown img, figure.mockup img { width: 100%; }
+figcaption { margin-top: 3mm; font-size: 9.5pt; color: var(--muted); }
+pre { padding: 3mm 4mm; border: .3mm solid var(--line); background: #f5f8f6; line-height: 1.3; font-size: 9pt; }
+@page { size: A4; margin: 0; }
+@media print {
+  :root { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  body { background: white; }
+  .page { margin: 0; min-height: 296.7mm; }
+}
+</style>
+</head>
+<body>
+<main>
+<section class="page cover" id="p1">
+  <header>ISIMS · D-IINFO · MÉTHODES AGILES</header>
+  <div class="cover-title">
+  <p>Rapport de projet Scrum</p><h1>Calma<br>WorkSpace</h1>
+  <p class="subtitle">Réservation de salles, encaissement et suivi de l’occupation</p></div>
+  <div class="cover-team">
+    <p><strong>Équipe</strong><br>Idriss Ouled Abdellah · Iyed Mhiri · Mohamed Amine Jmal</p>
+    <p><strong>Enseignant responsable</strong><br>Dr. Mouez Ali</p>
+  </div>
+  <footer><span>Semestre 1 · Année universitaire 2026–2027</span><span>Projet Scrum</span></footer>
+</section>
+<section class="page" id="p2">
+  <header>Rapport de projet Scrum</header>
+  <h2>Table des matières</h2>
+  <nav aria-label="Table des matières"><div class="toc">
+  <h3>1. <a href="#p3">Équipe, vision et organisation</a></h3><a href="#p3"><span>Membres et contributions</span><span>3</span></a><a href="#p4"><span>Vision et acteurs</span><span>4</span></a><a href="#p5"><span>Product Backlog</span><span>5</span></a><a href="#p6"><span>Accords de travail et outils</span><span>6</span></a></div><div class="toc">
+  <h3>2. <a href="#p7">Sprint 1 · Comptes, salles et disponibilités</a></h3><a href="#p7"><span>Analyse</span><span>7</span></a><a href="#p8"><span>Conception</span><span>8</span></a><a href="#p12"><span>Implémentation</span><span>12</span></a><a href="#p14"><span>Tests</span><span>14</span></a><a href="#p15"><span>Revue et burndown</span><span>15</span></a></div><div class="toc">
+  <h3>3. <a href="#p16">Sprint 2 · Réservation et profil client</a></h3><a href="#p16"><span>Analyse</span><span>16</span></a><a href="#p17"><span>Conception</span><span>17</span></a><a href="#p21"><span>Implémentation</span><span>21</span></a><a href="#p23"><span>Tests</span><span>23</span></a><a href="#p24"><span>Revue et burndown</span><span>24</span></a></div><div class="toc">
+  <h3>4. <a href="#p25">Sprint 3 · Tarification, paiement et suivi</a></h3><a href="#p25"><span>Analyse</span><span>25</span></a><a href="#p26"><span>Conception</span><span>26</span></a><a href="#p30"><span>Implémentation</span><span>30</span></a><a href="#p32"><span>Tests</span><span>32</span></a><a href="#p33"><span>Revue et burndown</span><span>33</span></a></div></nav>
+  <footer><span>Calma WorkSpace · Rapport Scrum</span><span>02</span></footer>
+</section>
+<section class="page" id="p3">
+  <header>Chapitre 1 · Équipe, vision et organisation</header>
+  <h2>Membres et contributions</h2>
+
+<p class="intro">L’équipe a construit le parcours de réservation en trois incréments. Idriss Ouled Abdellah a assuré le rôle de Product Owner pendant les trois sprints. Iyed Mhiri et Mohamed Amine Jmal ont développé l’application et partagé les responsabilités de Scrum Master.</p>
+  <table><thead><tr><th>Membre</th><th>Rôle aux sprints 1, 2 et 3</th></tr></thead><tbody>
+<tr><td>Idriss Ouled Abdellah</td><td>Product Owner. Porte les priorités du produit et les décisions d’acceptation.</td></tr>
+<tr><td>Iyed Mhiri</td><td>Développeur et responsabilités de Scrum Master partagées.</td></tr>
+<tr><td>Mohamed Amine Jmal</td><td>Développeur et responsabilités de Scrum Master partagées.</td></tr>
+</tbody></table>
+  <h3>Sprint 1 · Poser les bases</h3>
+  <p>Iyed a mis en place le socle du projet et développé l’inscription client. Amine a développé la connexion par rôle, la gestion des salles et la recherche de disponibilités.</p>
+  <h3>Sprint 2 · Confirmer les créneaux</h3>
+  <p>Iyed a relié la recherche au formulaire de réservation et développé la modification du profil. Amine a pris en charge le contrôle des chevauchements, de la capacité, de la durée et du temps tampon.</p>
+  <h3>Sprint 3 · Couvrir l’exploitation du centre</h3>
+  <p>Iyed a développé la définition des tarifs et le calcul du prix. Amine a développé l’encaissement, le reçu, le planning du jour et la liste des réservations du client.</p>
+  <p class="source"><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/agent/scrum.md">Répartition des rôles</a> · <a href="https://github.com/Iyed-M/calma-workspace/commits/main/">Historique des contributions</a></p>
+  <footer><span>Calma WorkSpace · Rapport Scrum</span><span>03</span></footer>
+</section>
+<section class="page" id="p4">
+  <header>Chapitre 1 · Équipe, vision et organisation</header>
+  <h2>Vision et acteurs</h2>
+
+<p class="intro">Calma WorkSpace aide un centre de travail et d’étude à louer des salles adaptées à l’activité du client, à encaisser les réservations et à suivre l’occupation au quotidien.</p>
+<p>Le parcours commence par une recherche à une date donnée avec un créneau et un effectif. Le client choisit une salle et précise la nature de la réservation. Il vérifie le prix avant de confirmer. Le personnel retrouve ensuite la réservation dans les écrans d’encaissement et de suivi.</p>
+  <table><thead><tr><th>Acteur</th><th>Responsabilité dans l’application</th></tr></thead><tbody>
+<tr><td>Client</td><td>Crée son compte, cherche une salle, réserve et consulte ses réservations. Profils proposés : étudiant, élève, développeur et entrepreneur.</td></tr>
+<tr><td>Gérant</td><td>Configure le type, la capacité, les équipements, le statut et les tarifs des salles.</td></tr>
+<tr><td>Agent de suivi</td><td>Consulte les créneaux et le taux d’occupation de chaque salle pour une date donnée.</td></tr>
+<tr><td>Agent de paiement</td><td>Retrouve une réservation, enregistre l’encaissement et remet un reçu.</td></tr>
+</tbody></table>
+  <h3>Règles du centre</h3>
+  <p>Le centre ouvre de 8 h à 22 h. Le client saisit les heures par pas de 30 minutes et peut réserver de 30 minutes à 8 heures, jusqu’à 30 jours à l’avance. Deux réservations d’une même salle doivent laisser au moins 15 minutes d’intervalle.</p>
+  <table><thead><tr><th>Nature</th><th>Effectif</th><th>Type de salle</th></tr></thead><tbody>
+<tr><td>Étude personnelle ou tâche personnelle</td><td>1 personne</td><td>Box individuel</td></tr>
+<tr><td>Réunion</td><td>Au moins 2 personnes</td><td>Salle de réunion</td></tr>
+<tr><td>Formation de groupe</td><td>Au moins 2 personnes</td><td>Salle de formation</td></tr>
+</tbody></table>
+  <p class="source"><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/Calma-WorkSpace-Scrum-Project.md">Sujet</a> · <a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/backlog.md">Paramètres du centre</a></p>
+  <footer><span>Calma WorkSpace · Rapport Scrum</span><span>04</span></footer>
+</section>
+<section class="page" id="p5">
+  <header>Chapitre 1 · Équipe, vision et organisation</header>
+  <h2>Product Backlog</h2>
+
+<p>Le backlog regroupe 13 stories réparties sur les trois sprints, pour un total de 51 points. Les six extensions de priorité basse restent dans le backlog.</p>
+  <table class=compact><thead><tr><th>Story · Jira</th><th>Besoin</th><th>Priorité</th><th>Pts</th><th>Sprint</th></tr></thead><tbody>
+<tr><td> US01 · <a href="https://medjmalami.atlassian.net/browse/SCRUM-5">SCRUM-5</a></td><td>En tant que client, je veux créer un compte afin d&#x27;utiliser le centre.</td><td>Haute</td><td>3</td><td>Sprint 1 </td></tr>
+<tr><td> US02 · <a href="https://medjmalami.atlassian.net/browse/SCRUM-6">SCRUM-6</a></td><td>En tant qu&#x27;utilisateur, je veux me connecter afin d&#x27;accéder à mon espace.</td><td>Haute</td><td>3</td><td>Sprint 1 </td></tr>
+<tr><td> US11 · <a href="https://medjmalami.atlassian.net/browse/SCRUM-21">SCRUM-21</a></td><td>En tant que client, je veux modifier mon profil afin de garder mes informations à jour.</td><td>Moyenne</td><td>2</td><td>Sprint 2 </td></tr>
+<tr><td> US03 · <a href="https://medjmalami.atlassian.net/browse/SCRUM-7">SCRUM-7</a></td><td>En tant que gérant, je veux gérer les salles afin de les proposer aux clients.</td><td>Haute</td><td>5</td><td>Sprint 1 </td></tr>
+<tr><td> US04 · <a href="https://medjmalami.atlassian.net/browse/SCRUM-8">SCRUM-8</a></td><td>En tant que client, je veux voir les salles libres afin de choisir un créneau.</td><td>Haute</td><td>5</td><td>Sprint 1 </td></tr>
+<tr><td> US05 · <a href="https://medjmalami.atlassian.net/browse/SCRUM-9">SCRUM-9</a></td><td>En tant que client, je veux réserver une salle afin de travailler.</td><td>Haute</td><td>8</td><td>Sprint 2 </td></tr>
+<tr><td> US06 · <a href="https://medjmalami.atlassian.net/browse/SCRUM-10">SCRUM-10</a></td><td>En tant que gérant, je veux bloquer les réservations en double afin d&#x27;éviter les conflits.</td><td>Haute</td><td>5</td><td>Sprint 2 </td></tr>
+<tr><td> US12 · <a href="https://medjmalami.atlassian.net/browse/SCRUM-22">SCRUM-22</a></td><td>En tant que gérant, je veux que la capacité, la durée maximale et le temps tampon soient respectés afin de garantir le bon fonctionnement du centre.</td><td>Haute</td><td>5</td><td>Sprint 2 </td></tr>
+<tr><td> US13 · <a href="https://medjmalami.atlassian.net/browse/SCRUM-23">SCRUM-23</a></td><td>En tant que client, je veux consulter mes réservations afin de connaître mes prochains créneaux.</td><td>Moyenne</td><td>2</td><td>Sprint 3 </td></tr>
+<tr><td> US14 · <a href="https://medjmalami.atlassian.net/browse/SCRUM-24">SCRUM-24</a></td><td>En tant que gérant, je veux définir les tarifs des salles afin de fixer le prix des réservations.</td><td>Haute</td><td>2</td><td>Sprint 3 </td></tr>
+<tr><td> US07 · <a href="https://medjmalami.atlassian.net/browse/SCRUM-11">SCRUM-11</a></td><td>En tant que client, je veux voir le prix de ma réservation afin de savoir combien payer.</td><td>Haute</td><td>3</td><td>Sprint 3 </td></tr>
+<tr><td> US08 · <a href="https://medjmalami.atlassian.net/browse/SCRUM-12">SCRUM-12</a></td><td>En tant qu&#x27;agent de paiement, je veux enregistrer un paiement et donner un reçu afin de garder une preuve.</td><td>Haute</td><td>5</td><td>Sprint 3 </td></tr>
+<tr><td> US09 · <a href="https://medjmalami.atlassian.net/browse/SCRUM-13">SCRUM-13</a></td><td>En tant qu&#x27;agent de suivi, je veux voir le planning du jour afin d&#x27;accueillir les clients.</td><td>Moyenne</td><td>3</td><td>Sprint 3 </td></tr>
+<tr><td> US10 · <a href="https://medjmalami.atlassian.net/browse/SCRUM-25">SCRUM-25</a></td><td>En tant que client, je veux annuler ma réservation afin de libérer la salle.</td><td>Basse</td><td>3</td><td>Plus tard </td></tr>
+<tr><td> US15 · <a href="https://medjmalami.atlassian.net/browse/SCRUM-26">SCRUM-26</a></td><td>En tant que client, je veux souscrire un abonnement mensuel afin de payer moins cher un usage régulier.</td><td>Basse</td><td>8</td><td>Plus tard </td></tr>
+<tr><td> US16 · <a href="https://medjmalami.atlassian.net/browse/SCRUM-27">SCRUM-27</a></td><td>En tant que parent, je veux autoriser la réservation de mon enfant mineur afin qu&#x27;il puisse utiliser le centre.</td><td>Basse</td><td>5</td><td>Plus tard </td></tr>
+<tr><td> US17 · <a href="https://medjmalami.atlassian.net/browse/SCRUM-28">SCRUM-28</a></td><td>En tant que client, je veux recevoir des notifications afin de ne pas oublier mes réservations.</td><td>Basse</td><td>5</td><td>Plus tard </td></tr>
+<tr><td> US18 · <a href="https://medjmalami.atlassian.net/browse/SCRUM-29">SCRUM-29</a></td><td>En tant qu&#x27;agent de suivi, je veux enregistrer l&#x27;arrivée des clients afin de suivre la présence.</td><td>Basse</td><td>3</td><td>Plus tard </td></tr>
+<tr><td> US19 · <a href="https://medjmalami.atlassian.net/browse/SCRUM-30">SCRUM-30</a></td><td>En tant que gérant, je veux un tableau de bord afin de suivre l&#x27;occupation et le chiffre d&#x27;affaires.</td><td>Basse</td><td>5</td><td>Plus tard </td></tr>
+</tbody></table>
+  <p class="source"><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/backlog.md">Critères d’acceptation par story</a> · <a href="https://medjmalami.atlassian.net/browse/SCRUM">Projet Jira</a></p>
+  <footer><span>Calma WorkSpace · Rapport Scrum</span><span>05</span></footer>
+</section>
+<section class="page" id="p6">
+  <header>Chapitre 1 · Équipe, vision et organisation</header>
+  <h2>Accords de travail et outils</h2>
+
+<p class="intro">L’équipe répartit les stories et les sous-tâches dans Jira, puis convient du modèle de données et des interfaces utilisés par les deux développeurs. Le contrat d’architecture consigne les changements qui peuvent affecter le travail en parallèle.</p>
+  <h3>Développement et intégration</h3>
+  <p>Une branche et une pull request portent la clé Jira de la story. Le développeur part des critères d’acceptation, écrit des tests et implémente les règles. L’autre membre relit le changement avant la fusion sur <code>main</code>. Les décisions techniques et leurs conséquences sont consignées dans des ADR.</p>
+  <h3>Definition of Done</h3>
+  <p>Une story est terminée lorsque le code a été approuvé par l’autre membre, que les tests passent en CI, que le Product Owner valide les critères et que l’incrément fonctionne dans l’environnement de test. Cet environnement exécute <code>main</code> localement à partir d’une base PostgreSQL propre. GitHub Actions fournit le résultat de CI.</p>
+  <table><thead><tr><th>Besoin</th><th>Outils retenus</th></tr></thead><tbody>
+<tr><td>Suivi du projet</td><td>Jira pour le backlog, les sous-tâches, les estimations et les burndowns.</td></tr>
+<tr><td>Application</td><td>TypeScript strict, TanStack Start et React 19. Tailwind CSS et shadcn/ui pour l’interface.</td></tr>
+<tr><td>Validation et données</td><td>Zod et react-hook-form pour les formulaires. Drizzle et PostgreSQL 17 pour le stockage. Better Auth pour les sessions.</td></tr>
+<tr><td>Vérification</td><td>Jest pour les tests unitaires, Playwright pour l’acceptation, Biome pour le contrôle du code et GitHub Actions pour la CI.</td></tr>
+<tr><td>Conception</td><td>PlantUML pour les diagrammes du rapport. Maquettes HTML pour visualiser les écrans de chaque incrément.</td></tr>
+</tbody></table>
+  <p class="source"><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/WORKFLOW.md">Accords de travail</a> · <a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/adr/001-stack.md">ADR 001 · Pile technique</a> · <a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/architecture.md">Contrats partagés</a></p>
+  <footer><span>Calma WorkSpace · Rapport Scrum</span><span>06</span></footer>
+</section>
+<section class="page" id="p7">
+  <header>Chapitre 2 · Sprint 1 · 1. Analyse</header>
+  <h2>Comptes, salles et disponibilités</h2>
+  <p class="date">Du 24 novembre au 1ᵉʳ décembre 2026 · Échéance initiale le 8 décembre.</p>
+  <p class="intro">Donner au client un compte et un accès à la recherche de salles. Permettre au gérant de configurer les salles qui alimentent cette recherche.</p>
+  <table><thead><tr><th>Jira</th><th>US</th><th>Story</th><th>Pts</th><th>Responsable</th></tr></thead><tbody>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-5">SCRUM-5</a></td><td>US01</td><td>En tant que client, je veux créer un compte afin d&#x27;utiliser le centre.</td><td>3</td><td>Iyed</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-6">SCRUM-6</a></td><td>US02</td><td>En tant qu&#x27;utilisateur, je veux me connecter afin d&#x27;accéder à mon espace.</td><td>3</td><td>Amine</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-7">SCRUM-7</a></td><td>US03</td><td>En tant que gérant, je veux gérer les salles afin de les proposer aux clients.</td><td>5</td><td>Amine</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-8">SCRUM-8</a></td><td>US04</td><td>En tant que client, je veux voir les salles libres afin de choisir un créneau.</td><td>5</td><td>Amine</td></tr>
+</tbody></table>
+  <p class="total">16 points engagés</p>
+  <h3>Un parcours depuis l’inscription</h3>
+  <p>Le formulaire recueille l’identité, les coordonnées et le profil du client. Après la création du compte, le client peut accéder à son espace. La connexion dirige chaque rôle vers un espace distinct.</p>
+  <h3>Une recherche fondée sur des salles configurées</h3>
+  <p>Le gérant enregistre les salles et peut les désactiver. Le client saisit sa date, ses heures et son effectif. Le moteur retient les salles actives, assez grandes et libres autour du créneau demandé.</p>
+  <p class="source"><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/sprints/sprint-1/README.md">Dossier du sprint</a></p>
+  <footer><span>Calma WorkSpace · Rapport Scrum</span><span>07</span></footer>
+</section>
+<section class="page" id="p8">
+  <header>Chapitre 2 · Sprint 1 · 2. Conception</header>
+  <h2>Cas d’utilisation</h2>
+  <p>Le client peut s’inscrire, s’authentifier et interroger les disponibilités. Le gérant se connecte pour créer, modifier ou désactiver une salle. La connexion oriente chacun selon son rôle.</p>
+  <figure class="usecase"><img src="uml/sprint-1/cas-utilisation.svg" alt="Cas d’utilisation"><figcaption>Figure 1 · Cas d’utilisation</figcaption></figure>
+  <footer><span>Calma WorkSpace · Rapport Scrum</span><span>08</span></footer>
+</section>
+<section class="page" id="p9">
+  <header>Chapitre 2 · Sprint 1 · 2. Conception</header>
+  <h2>Diagramme de classes</h2>
+  <p>Le compte et la session donnent accès à l’espace autorisé. La salle porte la capacité, le type et les équipements. Les créneaux existants permettent de calculer la disponibilité pour la date demandée.</p>
+  <figure class="classes"><img src="uml/sprint-1/classes.svg" alt="Classes du domaine"><figcaption>Figure 2 · Classes du domaine</figcaption></figure>
+  <footer><span>Calma WorkSpace · Rapport Scrum</span><span>09</span></footer>
+</section>
+<section class="page" id="p10">
+  <header>Chapitre 2 · Sprint 1 · 2. Conception</header>
+  <h2>Diagramme de séquence</h2>
+  <p>La recherche vérifie la session et la saisie, lit les salles et les créneaux du jour, puis applique les filtres de disponibilité.</p>
+  <figure class="sequence"><img src="uml/sprint-1/sequence.svg" alt="Recherche de salles"><figcaption>Figure 3 · Recherche de salles</figcaption></figure>
+  <footer><span>Calma WorkSpace · Rapport Scrum</span><span>10</span></footer>
+</section>
+<section class="page" id="p11">
+  <header>Chapitre 2 · Sprint 1 · 2. Conception</header>
+  <h2>Maquettes du sprint</h2>
+  <p>Les maquettes représentent l’inscription, la gestion des salles et la recherche. Les données sont fictives. La liste de résultats expose la capacité et les équipements pour aider à choisir une salle.</p>
+  <figure class="mockup"><img src="mockups/sprint-1.png" alt="Écrans de l’incrément 1 avec des données fictives"><figcaption>Figure 4 · Écrans de l’incrément 1 avec des données fictives</figcaption></figure>
+  <footer><span>Calma WorkSpace · Rapport Scrum</span><span>11</span></footer>
+</section>
+<section class="page" id="p12">
+  <header>Chapitre 2 · Sprint 1 · 3. Implémentation</header>
+  <h2>Sprint Backlog</h2>
+  <table class=compact><thead><tr><th>Sous-tâche Jira</th><th>Story</th><th>Responsable</th><th>Est. (h)</th><th>Saisi (h)</th></tr></thead><tbody>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-44">SCRUM-44</a> · Définir et tester les règles de validation de l’inscription client</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-5">SCRUM-5</a></td><td>Iyed</td><td>—</td><td>0,25 </td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-45">SCRUM-45</a> · Étendre le schéma user et implémenter la fonction serveur d’inscription</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-5">SCRUM-5</a></td><td>Iyed</td><td>—</td><td>—</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-46">SCRUM-46</a> · Créer la page /inscription et relier la navigation</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-5">SCRUM-5</a></td><td>Iyed</td><td>—</td><td>—</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-36">SCRUM-36</a> · Persister les comptes et les sessions Better Auth</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-6">SCRUM-6</a></td><td>Amine</td><td>3</td><td>—</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-37">SCRUM-37</a> · Valider les six critères avec Playwright</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-6">SCRUM-6</a></td><td>Amine</td><td>3</td><td>—</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-38">SCRUM-38</a> · Créer la connexion, la déconnexion et les accès par rôle</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-6">SCRUM-6</a></td><td>Amine</td><td>4</td><td>—</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-39">SCRUM-39</a> · Initialiser les comptes du personnel</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-6">SCRUM-6</a></td><td>Amine</td><td>2</td><td>—</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-32">SCRUM-32</a> · Définir et tester les règles de validation des salles</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-7">SCRUM-7</a></td><td>Amine</td><td>2</td><td>—</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-33">SCRUM-33</a> · Créer l’interface de gestion des salles</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-7">SCRUM-7</a></td><td>Amine</td><td>3</td><td>—</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-34">SCRUM-34</a> · Valider les critères et préparer les preuves Playwright</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-7">SCRUM-7</a></td><td>Amine</td><td>3</td><td>—</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-35">SCRUM-35</a> · Persister les salles et intégrer le contrôle d’accès gérant</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-7">SCRUM-7</a></td><td>Amine</td><td>3</td><td>—</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-40">SCRUM-40</a> · Valider les critères de recherche et les créneaux</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-8">SCRUM-8</a></td><td>Amine</td><td>2</td><td>—</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-41">SCRUM-41</a> · Relier la recherche aux salles et aux réservations</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-8">SCRUM-8</a></td><td>Amine</td><td>3</td><td>—</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-42">SCRUM-42</a> · Construire le formulaire et les résultats client</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-8">SCRUM-8</a></td><td>Amine</td><td>3</td><td>—</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-43">SCRUM-43</a> · Vérifier les six critères et documenter la livraison</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-8">SCRUM-8</a></td><td>Amine</td><td>2</td><td>—</td></tr>
+</tbody></table>
+  <p>Le temps journalisé sur les sous-tâches est de 0,25 h. Les estimations des trois sous-tâches d’inscription étaient absentes. Le ticket de mise en place du projet est suivi séparément.</p>
+  <p class="small">Le tiret indique une donnée absente dans Jira. Les heures saisies correspondent aux worklogs.</p>
+  <p class="source"><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/sprints/sprint-1/README.md">Dossier du sprint</a></p>
+  <footer><span>Calma WorkSpace · Rapport Scrum</span><span>12</span></footer>
+</section>
+<section class="page" id="p13">
+  <header>Chapitre 2 · Sprint 1 · 3. Implémentation</header>
+  <h2>Choix techniques et difficultés</h2>
+  <h3>Authentification et autorisations</h3>
+  <p>Better Auth persiste le compte, le mot de passe haché et la session. L’inscription publique crée un rôle client. Le script d’initialisation crée les comptes du personnel, dont les permissions sont contrôlées côté serveur.</p>
+  <h3>Choix du modèle de créneau</h3>
+  <p>Chaque créneau associe une date et deux heures locales. Les comparaisons s’effectuent dans la journée du centre, dans le fuseau Africa/Tunis. Le temps tampon est appliqué aux deux extrémités du créneau.</p>
+  <h3>Dépendance entre gestion et recherche</h3>
+  <p>La recherche dépendait du modèle des salles. Elle a d’abord été vérifiée sur la base de la PR de gestion des salles. Une base PostgreSQL 17 neuve sur un port isolé a permis de poursuivre les essais lorsque le port local était utilisé.</p>
+  <h3>Extrait du code</h3>
+  <p class="small"><code>src/domain/disponibilites.ts</code> · lignes 87 à 93</p>
+  <pre><code>export function creneauxEnConflit(premier: Creneau, second: Creneau) {
+  return (
+    premier.date === second.date &amp;&amp;
+    enMinutes(premier.debut) &lt; enMinutes(second.fin) + tempsTamponMinutes &amp;&amp;
+    enMinutes(second.debut) &lt; enMinutes(premier.fin) + tempsTamponMinutes
+  );
+}</code></pre>
+  <p>La comparaison stricte des deux bornes autorise un écart exactement égal au temps tampon. La fonction est réutilisée dans les incréments suivants.</p>
+  <p class="source"><a href="https://github.com/Iyed-M/calma-workspace/blob/1efbcfc/src/domain/disponibilites.ts#L87-L93">Extrait dans le dépôt</a> · <a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/architecture.md">Contrats d’architecture</a> · <a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/sprints/sprint-1/README.md">Dossier du sprint</a></p>
+  <footer><span>Calma WorkSpace · Rapport Scrum</span><span>13</span></footer>
+</section>
+<section class="page" id="p14">
+  <header>Chapitre 2 · Sprint 1 · 4. Tests</header>
+  <h2>Tests unitaires et acceptation</h2>
+  <p>55 tests Jest et 26 scénarios Playwright ont réussi pour le premier incrément. Les scénarios couvrent les 25 critères des quatre stories et le test de la page d’accueil.</p>
+  <p>Les tests unitaires vérifient notamment le jour de référence à Tunis, l’inclusion du 30ᵉ jour et le choix des heures par pas de 30 minutes. <a href="https://github.com/Iyed-M/calma-workspace/blob/1efbcfc/src/domain/disponibilites.test.ts">Tests de disponibilité</a></p>
+  <table class=compact><thead><tr><th>Story</th><th>Critère validé</th><th>Preuve</th></tr></thead><tbody>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-5">SCRUM-5</a></td><td>AC1 · le formulaire demande les huit champs et les quatre profils</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-5/AC1.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-5">SCRUM-5</a></td><td>AC2 · un champ manquant ou invalide affiche un message sous le champ et ne crée pas le compte</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-5/AC2.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-5">SCRUM-5</a></td><td>AC3 · le mot de passe exige 8 caractères, lettre, chiffre et confirmation identique</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-5/AC3.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-5">SCRUM-5</a></td><td>AC4 · un email déjà utilisé est refusé avec le message attendu</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-5/AC4.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-5">SCRUM-5</a></td><td>AC5 · le mot de passe est stocké haché et jamais en clair</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-5?focusedCommentId=10010">Validation consignée dans Jira</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-5">SCRUM-5</a></td><td>AC6 · après une inscription réussie, le client est connecté et redirigé vers son espace client</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-5/AC6.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-6">SCRUM-6</a></td><td>AC1 · la connexion ouvre l’espace correspondant à chacun des quatre rôles</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-6/AC1.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-6">SCRUM-6</a></td><td>AC2 · les identifiants invalides affichent le même message</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-6/AC2.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-6">SCRUM-6</a></td><td>AC3 · un visiteur sans session est redirigé vers la connexion</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-6/AC3.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-6">SCRUM-6</a></td><td>AC4 · la page et l’API d’un autre rôle renvoient 403</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-6?focusedCommentId=10005">Validation consignée dans Jira</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-6">SCRUM-6</a></td><td>AC5 · la déconnexion met fin à la session</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-6/AC5.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-6">SCRUM-6</a></td><td>AC6 · les comptes du personnel sont initialisés et l’inscription publique est fermée</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-6?focusedCommentId=10005">Validation consignée dans Jira</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-7">SCRUM-7</a></td><td>AC1 · la liste affiche les informations et le statut des salles</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-7/AC1.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-7">SCRUM-7</a></td><td>AC2 · la création conserve plusieurs équipements et refuse un nom déjà pris</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-7/AC2.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-7">SCRUM-7</a></td><td>AC3 · chaque type de salle applique sa limite de capacité</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-7/AC3.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-7">SCRUM-7</a></td><td>AC4 · les modifications de la salle persistent après rechargement</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-7/AC4.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-7">SCRUM-7</a></td><td>AC5 · la recherche client exclut la salle inactive et la retrouve après réactivation</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-7/AC5.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-7">SCRUM-7</a></td><td>AC6 · la désactivation conserve la salle et son identifiant</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-7/AC6.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-7">SCRUM-7</a></td><td>AC7 · seul le gérant accède à la page et aux opérations serveur</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-7/AC7.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-8">SCRUM-8</a></td><td>AC1 · le client recherche avec la date, les deux heures et le nombre de personnes</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-8/AC1.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-8">SCRUM-8</a></td><td>AC2 · seules les salles actives, assez grandes et libres avec le tampon sont retenues</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-8/AC2.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-8">SCRUM-8</a></td><td>AC3 · chaque résultat affiche le nom, le type, la capacité et les équipements</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-8/AC3.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-8">SCRUM-8</a></td><td>AC4 · les dates et les heures invalides donnent des messages explicites</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-8/AC4.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-8">SCRUM-8</a></td><td>AC5 · les heures proposées sont espacées de 30 minutes</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-8/AC5.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-8">SCRUM-8</a></td><td>AC6 · la recherche affiche un message quand aucune salle ne correspond</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-8/AC6.png">Capture</a></td></tr>
+</tbody></table>
+  <p class="source"><a href="https://github.com/Iyed-M/calma-workspace/actions/runs/46518381816">GitHub Actions · main (1efbcfc)</a> · <a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/sprints/sprint-1/README.md">Dossier du sprint</a></p>
+  <footer><span>Calma WorkSpace · Rapport Scrum</span><span>14</span></footer>
+</section>
+<section class="page" id="p15">
+  <header>Chapitre 2 · Sprint 1 · Revue</header>
+  <h2>Revue du sprint et burndown</h2>
+  <p class="intro">16 points terminés sur 16 engagés. Quatre stories ont été validées. Aucune story n’a été refusée ou reportée.</p>
+  <p>Les résultats des 25 critères ont été consignés le 30 novembre. Jira indique une clôture le 1ᵉʳ décembre.</p>
+  <table><thead><tr><th>Story</th><th>Points terminés</th></tr></thead><tbody>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-5">SCRUM-5</a> · En tant que client, je veux créer un compte afin d&#x27;utiliser le centre.</td><td>3</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-6">SCRUM-6</a> · En tant qu&#x27;utilisateur, je veux me connecter afin d&#x27;accéder à mon espace.</td><td>3</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-7">SCRUM-7</a> · En tant que gérant, je veux gérer les salles afin de les proposer aux clients.</td><td>5</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-8">SCRUM-8</a> · En tant que client, je veux voir les salles libres afin de choisir un créneau.</td><td>5</td></tr>
+</tbody></table>
+  <figure class="burndown"><img src="sprints/sprint-1/burndown.png" alt="Burndown Jira du sprint 1"><figcaption>Figure 5 · Burndown Jira du sprint 1</figcaption></figure>
+  <h3>Rétrospective</h3>
+  <p>À la rétrospective du sprint 1, Amine a proposé d’engager davantage de points au sprint suivant. L’engagement est passé de 16 à 20 points, et les 20 points du sprint 2 ont été livrés.</p>
+  <p class="source"><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/sprints/sprint-1/README.md">Dossier du sprint</a></p>
+  <footer><span>Calma WorkSpace · Rapport Scrum</span><span>15</span></footer>
+</section>
+<section class="page" id="p16">
+  <header>Chapitre 3 · Sprint 2 · 1. Analyse</header>
+  <h2>Réservation et profil client</h2>
+  <p class="date">Du 1ᵉʳ au 2 décembre 2026 · Échéance initiale le 8 décembre.</p>
+  <p class="intro">Permettre au client de réserver depuis les disponibilités et de tenir son profil à jour. Faire respecter les contraintes du centre au moment de confirmer.</p>
+  <table><thead><tr><th>Jira</th><th>US</th><th>Story</th><th>Pts</th><th>Responsable</th></tr></thead><tbody>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-9">SCRUM-9</a></td><td>US05</td><td>Réserver une salle</td><td>8</td><td>Iyed</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-10">SCRUM-10</a></td><td>US06</td><td>Bloquer les réservations en double</td><td>5</td><td>Amine</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-22">SCRUM-22</a></td><td>US12</td><td>Respecter la capacité, la durée et le temps tampon</td><td>5</td><td>Amine</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-21">SCRUM-21</a></td><td>US11</td><td>Modifier son profil</td><td>2</td><td>Iyed</td></tr>
+</tbody></table>
+  <p class="total">20 points engagés</p>
+  <h3>Depuis une salle libre jusqu’à la confirmation</h3>
+  <p>Le client choisit une salle, indique la nature de la réservation et vérifie le récapitulatif. La nature détermine le mode individuel ou en groupe et le type de salle admissible.</p>
+  <h3>Une disponibilité qui peut évoluer</h3>
+  <p>Une salle peut devenir indisponible entre la recherche et la confirmation. Le serveur doit contrôler l’état courant, la capacité, la durée et les créneaux confirmés avant d’enregistrer la demande.</p>
+  <p class="source"><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/sprints/sprint-2/README.md">Dossier du sprint</a></p>
+  <footer><span>Calma WorkSpace · Rapport Scrum</span><span>16</span></footer>
+</section>
+<section class="page" id="p17">
+  <header>Chapitre 3 · Sprint 2 · 2. Conception</header>
+  <h2>Cas d’utilisation</h2>
+  <p>Après la recherche, le client ouvre le formulaire de réservation puis confirme depuis le récapitulatif. Le profil reste accessible depuis l’espace client.</p>
+  <figure class="usecase"><img src="uml/sprint-2/cas-utilisation.svg" alt="Cas d’utilisation"><figcaption>Figure 6 · Cas d’utilisation</figcaption></figure>
+  <footer><span>Calma WorkSpace · Rapport Scrum</span><span>17</span></footer>
+</section>
+<section class="page" id="p18">
+  <header>Chapitre 3 · Sprint 2 · 2. Conception</header>
+  <h2>Diagramme de classes</h2>
+  <p>La réservation lie une salle, un créneau et un client. Elle porte la nature, l’effectif et le statut. Les créneaux historiques restent pris en compte dans le calcul de disponibilité.</p>
+  <figure class="classes"><img src="uml/sprint-2/classes.svg" alt="Classes du domaine"><figcaption>Figure 7 · Classes du domaine</figcaption></figure>
+  <footer><span>Calma WorkSpace · Rapport Scrum</span><span>18</span></footer>
+</section>
+<section class="page" id="p19">
+  <header>Chapitre 3 · Sprint 2 · 2. Conception</header>
+  <h2>Diagramme de séquence</h2>
+  <p>Le scénario montre la lecture des créneaux sous verrou, la validation et l’insertion. Une demande concurrente attend la fin de la transaction qui détient le verrou de la salle.</p>
+  <figure class="sequence"><img src="uml/sprint-2/sequence.svg" alt="Confirmation d’une réservation"><figcaption>Figure 8 · Confirmation d’une réservation</figcaption></figure>
+  <footer><span>Calma WorkSpace · Rapport Scrum</span><span>19</span></footer>
+</section>
+<section class="page" id="p20">
+  <header>Chapitre 3 · Sprint 2 · 2. Conception</header>
+  <h2>Maquettes du sprint</h2>
+  <p>Le formulaire reprend la recherche et affiche les données à vérifier avant confirmation. Le refus de conflit rend la cause visible. L’écran du profil affiche l’email en lecture seule.</p>
+  <figure class="mockup"><img src="mockups/sprint-2.png" alt="Écrans de l’incrément 2 avec des données fictives"><figcaption>Figure 9 · Écrans de l’incrément 2 avec des données fictives</figcaption></figure>
+  <footer><span>Calma WorkSpace · Rapport Scrum</span><span>20</span></footer>
+</section>
+<section class="page" id="p21">
+  <header>Chapitre 3 · Sprint 2 · 3. Implémentation</header>
+  <h2>Sprint Backlog</h2>
+  <table class=compact><thead><tr><th>Sous-tâche Jira</th><th>Story</th><th>Responsable</th><th>Est. (h)</th><th>Saisi (h)</th></tr></thead><tbody>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-48">SCRUM-48</a> · Valider la nature, le mode et la compatibilité avec la salle</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-9">SCRUM-9</a></td><td>Iyed</td><td>3</td><td>—</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-49">SCRUM-49</a> · Migrer la table et enregistrer la réservation confirmée côté serveur</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-9">SCRUM-9</a></td><td>Iyed</td><td>4</td><td>—</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-51">SCRUM-51</a> · Relier la recherche au formulaire, au récapitulatif et à la confirmation</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-9">SCRUM-9</a></td><td>Iyed</td><td>5</td><td>—</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-52">SCRUM-52</a> · Automatiser les six critères et vérifier la mise à jour de la disponibilité</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-9">SCRUM-9</a></td><td>Iyed</td><td>3</td><td>—</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-50">SCRUM-50</a> · Tester le chevauchement et le distinguer du temps tampon</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-10">SCRUM-10</a></td><td>Amine</td><td>2</td><td>—</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-53">SCRUM-53</a> · Verrouiller la salle pendant la relecture, la validation et l’insertion</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-10">SCRUM-10</a></td><td>Amine</td><td>4</td><td>—</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-55">SCRUM-55</a> · Afficher le refus et vérifier le contrôle serveur, la concurrence et l’indépendance des salles</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-10">SCRUM-10</a></td><td>Amine</td><td>4</td><td>0,25 </td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-57">SCRUM-57</a> · Tester les limites de capacité, de durée et de temps tampon</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-22">SCRUM-22</a></td><td>Amine</td><td>2</td><td>—</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-59">SCRUM-59</a> · Ajouter les règles pures avec les paramètres du centre et le calcul de disponibilité</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-22">SCRUM-22</a></td><td>Amine</td><td>2</td><td>—</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-60">SCRUM-60</a> · Appliquer les règles côté serveur et afficher les motifs de refus</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-22">SCRUM-22</a></td><td>Amine</td><td>2</td><td>—</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-61">SCRUM-61</a> · Automatiser les six critères, dont un écart exact de 15 minutes</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-22">SCRUM-22</a></td><td>Amine</td><td>3</td><td>0,25 </td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-54">SCRUM-54</a> · Créer l’écran prérempli et enregistrer le profil du client connecté</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-21">SCRUM-21</a></td><td>Iyed</td><td>2</td><td>0,25 </td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-56">SCRUM-56</a> · Réutiliser la validation d’inscription pour les quatre champs modifiables</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-21">SCRUM-21</a></td><td>Iyed</td><td>1</td><td>—</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-58">SCRUM-58</a> · Vérifier l’email en lecture seule, la confirmation et la persistance</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-21">SCRUM-21</a></td><td>Iyed</td><td>1</td><td>—</td></tr>
+</tbody></table>
+  <p>Les 14 sous-tâches totalisent 38 h estimées et 0,75 h journalisée. Jira enregistre séparément 3,25 h sur les stories.</p>
+  <p class="small">Le tiret indique une donnée absente dans Jira. Les heures saisies correspondent aux worklogs.</p>
+  <p class="source"><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/sprints/sprint-2/README.md">Dossier du sprint</a></p>
+  <footer><span>Calma WorkSpace · Rapport Scrum</span><span>21</span></footer>
+</section>
+<section class="page" id="p22">
+  <header>Chapitre 3 · Sprint 2 · 3. Implémentation</header>
+  <h2>Choix techniques et difficultés</h2>
+  <h3>Transaction de confirmation</h3>
+  <p>Avec l’isolation PostgreSQL READ COMMITTED, la lecture des créneaux démarre après l’acquisition du verrou de la salle. Une confirmation concurrente peut ainsi voir le créneau que la première transaction vient de valider.</p>
+  <h3>Contrôles du formulaire et du serveur</h3>
+  <p>Le formulaire et le serveur partagent le schéma Zod. Les règles métier comparent la demande aux données actuelles de la salle et distinguent chevauchement et temps tampon. Le profil réutilise les règles de l’inscription sur ses quatre champs modifiables.</p>
+  <h3>Tester la frontière à 15 minutes</h3>
+  <p>Les heures proposées avancent par pas de 30 minutes. Le test charge des créneaux existants décalés de 15 minutes pour vérifier précisément un écart autorisé de 15 minutes.</p>
+  <h3>Extrait du code</h3>
+  <p class="small"><code>src/lib/reservations.ts</code> · lignes 51 à 73</p>
+  <pre><code>// Le verrou sérialise les confirmations de la même salle.
+const [salleTrouvee] = await tx
+  .select()
+  .from(salle)
+  .where(eq(salle.id, demande.salleId))
+  .for(&quot;update&quot;);
+
+const reservationsConfirmees = salleTrouvee?.active
+  ? await tx
+      .select({
+        date: reservation.date,
+        debut: reservation.debut,
+        fin: reservation.fin,
+      })
+      .from(reservation)
+      .where(
+        and(
+          eq(reservation.salleId, demande.salleId),
+          eq(reservation.date, demande.date),
+          eq(reservation.statut, &quot;confirmee&quot;),
+        ),
+      )
+  : [];</code></pre>
+  <p>Le verrou et la relecture des réservations confirmées se déroulent dans la même transaction que la validation et l’insertion.</p>
+  <p class="source"><a href="https://github.com/Iyed-M/calma-workspace/blob/f4f1a90/src/lib/reservations.ts#L51-L73">Extrait dans le dépôt</a> · <a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/architecture.md">Contrats d’architecture</a> · <a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/sprints/sprint-2/README.md">Dossier du sprint</a></p>
+  <footer><span>Calma WorkSpace · Rapport Scrum</span><span>22</span></footer>
+</section>
+<section class="page" id="p23">
+  <header>Chapitre 3 · Sprint 2 · 4. Tests</header>
+  <h2>Tests unitaires et acceptation</h2>
+  <p>97 tests Jest dans 11 suites et 47 scénarios Playwright ont réussi. Les 21 critères du sprint ont été validés. Playwright vérifie notamment deux confirmations concurrentes et la persistance du profil.</p>
+  <p>Les tests unitaires couvrent notamment les effectifs autorisés selon la nature, le rejet d’un chevauchement et l’acceptation d’un effectif égal à la capacité. <a href="https://github.com/Iyed-M/calma-workspace/blob/f4f1a90/src/domain/reservation.test.ts">Tests de réservation</a></p>
+  <table class=compact><thead><tr><th>Story</th><th>Critère validé</th><th>Preuve</th></tr></thead><tbody>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-9">SCRUM-9</a></td><td>AC1 · Reprise de la recherche et choix de la nature</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/e2e/SCRUM-9.spec.ts#L138">Test</a> · <a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-9/AC1.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-9">SCRUM-9</a></td><td>AC2 · Effectif individuel ou de groupe</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/e2e/SCRUM-9.spec.ts#L166">Test</a> · <a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-9/AC2.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-9">SCRUM-9</a></td><td>AC3 · Compatibilité entre nature et salle</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/e2e/SCRUM-9.spec.ts#L193">Test</a> · <a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-9/AC3.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-9">SCRUM-9</a></td><td>AC4 · Récapitulatif avant confirmation</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/e2e/SCRUM-9.spec.ts#L216">Test</a> · <a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-9/AC4.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-9">SCRUM-9</a></td><td>AC5 · Enregistrement et message de confirmation</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/e2e/SCRUM-9.spec.ts#L236">Test</a> · <a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-9/AC5.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-9">SCRUM-9</a></td><td>AC6 · Créneau réservé retiré des disponibilités</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/e2e/SCRUM-9.spec.ts#L268">Test</a> · <a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-9/AC6.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-10">SCRUM-10</a></td><td>AC1 · Chevauchement partiel refusé dans la même salle.</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/e2e/SCRUM-10.spec.ts#L169">Test</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-10">SCRUM-10</a></td><td>AC2 · Message de conflit affiché et aucune réservation créée.</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/e2e/SCRUM-10.spec.ts#L175">Test</a> · <a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-10/AC2.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-10">SCRUM-10</a></td><td>AC3 · Deux salles différentes acceptent le même créneau.</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/e2e/SCRUM-10.spec.ts#L186">Test</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-10">SCRUM-10</a></td><td>AC4 · Deux confirmations simultanées produisent une seule réservation.</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/e2e/SCRUM-10.spec.ts#L194">Test</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-10">SCRUM-10</a></td><td>AC5 · Un appel direct reçoit le même refus.</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/e2e/SCRUM-10.spec.ts#L213">Test</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-22">SCRUM-22</a></td><td>AC1 · Quatre personnes sont refusées dans une salle de trois places.</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/e2e/SCRUM-22.spec.ts#L131">Test</a> · <a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-22/AC1.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-22">SCRUM-22</a></td><td>AC2 · Durées hors limites bloquées. La capture montre le refus au-delà de 8 h et AC6 vérifie aussi le refus côté serveur sous 30 min.</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/e2e/SCRUM-22.spec.ts#L147">Test</a> · <a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-22/AC2.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-22">SCRUM-22</a></td><td>AC3 · Écart inférieur à 15 min refusé avant et après le créneau.</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/e2e/SCRUM-22.spec.ts#L159">Test</a> · <a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-22/AC3.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-22">SCRUM-22</a></td><td>AC4 · Réservation confirmée avec exactement 15 min d’écart des deux côtés.</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/e2e/SCRUM-22.spec.ts#L178">Test</a> · <a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-22/AC4.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-22">SCRUM-22</a></td><td>AC5 · Messages de durée, capacité et temps tampon vérifiés. La capture montre le temps tampon.</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/e2e/SCRUM-22.spec.ts#L195">Test</a> · <a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-22/AC5.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-22">SCRUM-22</a></td><td>AC6 · Le serveur refuse les violations de capacité, durée et temps tampon.</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/e2e/SCRUM-22.spec.ts#L213">Test</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-21">SCRUM-21</a></td><td>AC1 · Informations du client préremplies.</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/e2e/SCRUM-21.spec.ts#L81">Test</a> · <a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-21/AC1.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-21">SCRUM-21</a></td><td>AC2 · Règles d’inscription partagées. Le test affiche les erreurs du nom et du téléphone, et AC4 vérifie l’enregistrement des quatre champs.</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/e2e/SCRUM-21.spec.ts#L103">Test</a> · <a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-21/AC2.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-21">SCRUM-21</a></td><td>AC3 · Email en lecture seule dans l’interface et inchangé après un appel direct.</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/e2e/SCRUM-21.spec.ts#L129">Test</a> · <a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-21/AC3.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-21">SCRUM-21</a></td><td>AC4 · Confirmation affichée et quatre valeurs persistantes après rechargement.</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/e2e/SCRUM-21.spec.ts#L182">Test</a> · <a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-21/AC4.png">Capture</a></td></tr>
+</tbody></table>
+  <p class="source"><a href="https://github.com/Iyed-M/calma-workspace/actions/runs/46883380429">GitHub Actions · main (f4f1a90)</a> · <a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/sprints/sprint-2/README.md">Dossier du sprint</a></p>
+  <footer><span>Calma WorkSpace · Rapport Scrum</span><span>23</span></footer>
+</section>
+<section class="page" id="p24">
+  <header>Chapitre 3 · Sprint 2 · Revue</header>
+  <h2>Revue du sprint et burndown</h2>
+  <p class="intro">20 points terminés sur 20 engagés. Quatre stories ont été validées. Aucune story n’a été refusée ou reportée.</p>
+  <p>Les résultats des 21 critères ont été consignés les 1ᵉʳ et 2 décembre. L’équipe a confirmé la clôture anticipée.</p>
+  <table><thead><tr><th>Story</th><th>Points terminés</th></tr></thead><tbody>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-9">SCRUM-9</a> · Réserver une salle</td><td>8</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-10">SCRUM-10</a> · Bloquer les réservations en double</td><td>5</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-22">SCRUM-22</a> · Respecter la capacité, la durée et le temps tampon</td><td>5</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-21">SCRUM-21</a> · Modifier son profil</td><td>2</td></tr>
+</tbody></table>
+  <figure class="burndown"><img src="sprints/sprint-2/burndown.png" alt="Burndown Jira du sprint 2"><figcaption>Figure 10 · Burndown Jira du sprint 2</figcaption></figure>
+  <h3>Rétrospective</h3>
+  <p>La rétrospective consignée par Amine ne signale aucun changement pour le sprint suivant.</p>
+  <p class="source"><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/sprints/sprint-2/README.md">Dossier du sprint</a></p>
+  <footer><span>Calma WorkSpace · Rapport Scrum</span><span>24</span></footer>
+</section>
+<section class="page" id="p25">
+  <header>Chapitre 4 · Sprint 3 · 1. Analyse</header>
+  <h2>Tarification, paiement et suivi</h2>
+  <p class="date">Du 2 au 3 décembre 2026 · Échéance initiale le 16 décembre.</p>
+  <p class="intro">Compléter le parcours avec un prix avant confirmation, l’enregistrement d’un paiement, un reçu PDF et le suivi de l’occupation.</p>
+  <table><thead><tr><th>Jira</th><th>US</th><th>Story</th><th>Pts</th><th>Responsable</th></tr></thead><tbody>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-24">SCRUM-24</a></td><td>US14</td><td>Définir les tarifs des salles</td><td>2</td><td>Iyed</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-11">SCRUM-11</a></td><td>US07</td><td>Voir le prix de ma réservation</td><td>3</td><td>Iyed</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-12">SCRUM-12</a></td><td>US08</td><td>Enregistrer un paiement et donner un reçu</td><td>5</td><td>Amine</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-13">SCRUM-13</a></td><td>US09</td><td>Voir le planning du jour</td><td>3</td><td>Amine</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-23">SCRUM-23</a></td><td>US13</td><td>Consulter mes réservations</td><td>2</td><td>Amine</td></tr>
+</tbody></table>
+  <p class="total">15 points engagés</p>
+  <h3>Le prix avant l’engagement</h3>
+  <p>Le gérant définit deux tarifs pour chaque salle. Le récapitulatif indique le montant et le type de tarif. Le prix accepté est conservé sur la réservation. Le client retrouve ses créneaux, leur prix et leur statut dans « Mes réservations ».</p>
+  <h3>Encaisser et suivre la journée</h3>
+  <p>L’agent de paiement cherche la réservation, choisit le mode d’encaissement et obtient un reçu. L’agent de suivi consulte les réservations par salle et par date, ainsi que le taux d’occupation.</p>
+  <p class="source"><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/sprints/sprint-3/README.md">Dossier du sprint</a></p>
+  <footer><span>Calma WorkSpace · Rapport Scrum</span><span>25</span></footer>
+</section>
+<section class="page" id="p26">
+  <header>Chapitre 4 · Sprint 3 · 2. Conception</header>
+  <h2>Cas d’utilisation</h2>
+  <p>Le gérant renseigne les tarifs. Le client vérifie le montant et retrouve ses réservations. Les agents disposent d’écrans dédiés pour le paiement et le planning.</p>
+  <figure class="usecase"><img src="uml/sprint-3/cas-utilisation.svg" alt="Cas d’utilisation"><figcaption>Figure 11 · Cas d’utilisation</figcaption></figure>
+  <footer><span>Calma WorkSpace · Rapport Scrum</span><span>26</span></footer>
+</section>
+<section class="page" id="p27">
+  <header>Chapitre 4 · Sprint 3 · 2. Conception</header>
+  <h2>Diagramme de classes</h2>
+  <p>La salle porte les tarifs. La réservation fixe le montant et le type de tarif à la confirmation. Un paiement unique par réservation conserve le montant et les informations imprimées sur le reçu.</p>
+  <figure class="classes"><img src="uml/sprint-3/classes.svg" alt="Classes du domaine"><figcaption>Figure 12 · Classes du domaine</figcaption></figure>
+  <footer><span>Calma WorkSpace · Rapport Scrum</span><span>27</span></footer>
+</section>
+<section class="page" id="p28">
+  <header>Chapitre 4 · Sprint 3 · 2. Conception</header>
+  <h2>Diagramme de séquence</h2>
+  <p>La transaction d’encaissement verrouille la réservation et vérifie son admissibilité. Elle enregistre le paiement et met à jour le statut avant la consultation du reçu.</p>
+  <figure class="sequence"><img src="uml/sprint-3/sequence.svg" alt="Encaissement et consultation du reçu"><figcaption>Figure 13 · Encaissement et consultation du reçu</figcaption></figure>
+  <footer><span>Calma WorkSpace · Rapport Scrum</span><span>28</span></footer>
+</section>
+<section class="page" id="p29">
+  <header>Chapitre 4 · Sprint 3 · 2. Conception</header>
+  <h2>Maquettes du sprint</h2>
+  <p>Les écrans illustrent la définition des tarifs, le récapitulatif, le suivi des réservations, l’encaissement et le planning. Le reçu peut être imprimé ou téléchargé.</p>
+  <figure class="mockup"><img src="mockups/sprint-3.png" alt="Écrans de l’incrément 3 avec des données fictives"><figcaption>Figure 14 · Écrans de l’incrément 3 avec des données fictives</figcaption></figure>
+  <footer><span>Calma WorkSpace · Rapport Scrum</span><span>29</span></footer>
+</section>
+<section class="page" id="p30">
+  <header>Chapitre 4 · Sprint 3 · 3. Implémentation</header>
+  <h2>Sprint Backlog</h2>
+  <table class=compact><thead><tr><th>Sous-tâche Jira</th><th>Story</th><th>Responsable</th><th>Est. (h)</th><th>Saisi (h)</th></tr></thead><tbody>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-62">SCRUM-62</a> · Ajouter les règles et le schéma Zod de tarification dans src/domain/tarification.ts</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-24">SCRUM-24</a></td><td>Iyed</td><td>1</td><td>— </td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-63">SCRUM-63</a> · Migrer salle (tarif horaire et journalier) et mettre à jour /gestion/salles</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-24">SCRUM-24</a></td><td>Iyed</td><td>2</td><td>— </td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-64">SCRUM-64</a> · Refuser la réservation d&#x27;une salle sans tarif et préserver le prix des réservations existantes</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-24">SCRUM-24</a></td><td>Iyed</td><td>1</td><td>— </td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-65">SCRUM-65</a> · Automatiser les 4 critères d&#x27;acceptation Playwright (US14)</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-24">SCRUM-24</a></td><td>Iyed</td><td>1</td><td>— </td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-66">SCRUM-66</a> · Implémenter et tester calculerPrixReservation dans src/domain/tarification.ts</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-11">SCRUM-11</a></td><td>Iyed</td><td>2</td><td>— </td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-67">SCRUM-67</a> · Migrer reservation pour stocker le prix et le type de tarif à la confirmation</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-11">SCRUM-11</a></td><td>Iyed</td><td>1</td><td>— </td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-68">SCRUM-68</a> · Afficher le prix et le type de tarif dans le récapitulatif de réservation</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-11">SCRUM-11</a></td><td>Iyed</td><td>1</td><td>— </td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-69">SCRUM-69</a> · Automatiser les critères et les exemples chiffrés (1 h 30, 4 h, 7 h) (US07)</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-11">SCRUM-11</a></td><td>Iyed</td><td>2</td><td>— </td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-70">SCRUM-70</a> · Migrer le statut de paiement sur reservation et créer la table paiement</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-12">SCRUM-12</a></td><td>Amine</td><td>2</td><td>— </td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-71">SCRUM-71</a> · Créer les fonctions serveur de recherche et d&#x27;enregistrement de paiement avec numéro de reçu unique</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-12">SCRUM-12</a></td><td>Amine</td><td>3</td><td>— </td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-72">SCRUM-72</a> · Construire /paiements et le reçu imprimable / téléchargeable en PDF</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-12">SCRUM-12</a></td><td>Amine</td><td>3</td><td>— </td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-73">SCRUM-73</a> · Automatiser les 6 critères d&#x27;acceptation Playwright (US08)</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-12">SCRUM-12</a></td><td>Amine</td><td>2</td><td>— </td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-74">SCRUM-74</a> · Créer le calcul pur du taux d&#x27;occupation journalier dans src/domain/planning.ts</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-13">SCRUM-13</a></td><td>Amine</td><td>1</td><td>— </td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-75">SCRUM-75</a> · Créer la fonction serveur chargerPlanningJour(date) regroupée par salle et triée par heure</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-13">SCRUM-13</a></td><td>Amine</td><td>2</td><td>— </td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-76">SCRUM-76</a> · Construire /planning avec sélecteur de date, salles libres et taux d&#x27;occupation</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-13">SCRUM-13</a></td><td>Amine</td><td>2</td><td>— </td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-77">SCRUM-77</a> · Automatiser les 5 critères d&#x27;acceptation Playwright (US09)</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-13">SCRUM-13</a></td><td>Amine</td><td>1</td><td>0,25 </td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-78">SCRUM-78</a> · Créer la fonction serveur chargerMesReservations() (« À venir » et « Passées »)</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-23">SCRUM-23</a></td><td>Amine</td><td>1</td><td>— </td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-79">SCRUM-79</a> · Construire /espace-client/reservations avec prix, statut de paiement et lien reçu</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-23">SCRUM-23</a></td><td>Amine</td><td>2</td><td>— </td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-80">SCRUM-80</a> · Relier l&#x27;espace client vers /espace-client/reservations</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-23">SCRUM-23</a></td><td>Amine</td><td>1</td><td>— </td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-81">SCRUM-81</a> · Automatiser les 3 critères d&#x27;acceptation Playwright (US13)</td><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-23">SCRUM-23</a></td><td>Amine</td><td>1</td><td>0,25 </td></tr>
+</tbody></table>
+  <p>Les 20 sous-tâches totalisent 32 h estimées et 0,5 h journalisée. Jira enregistre séparément 3 h sur les stories.</p>
+  <p class="small">Le tiret indique une donnée absente dans Jira. Les heures saisies correspondent aux worklogs.</p>
+  <p class="source"><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/sprints/sprint-3/README.md">Dossier du sprint</a></p>
+  <footer><span>Calma WorkSpace · Rapport Scrum</span><span>30</span></footer>
+</section>
+<section class="page" id="p31">
+  <header>Chapitre 4 · Sprint 3 · 3. Implémentation</header>
+  <h2>Choix techniques et difficultés</h2>
+  <h3>Prix entier en millimes</h3>
+  <p>Le serveur calcule le minimum entre le prix horaire et le tarif journalier. Si le tarif change après affichage du récapitulatif, il retourne le nouveau prix et attend une nouvelle confirmation.</p>
+  <h3>Paiement et reçu</h3>
+  <p>Une transaction enregistre le paiement et attribue le statut « Payée ». L’unicité de la réservation dans la table des paiements protège contre un double encaissement. Le reçu conserve les données de l’encaissement et son accès est limité au personnel habilité et au client propriétaire.</p>
+  <h3>Migration et données historiques</h3>
+  <p>La migration du type de tarif a été régénérée après réexportation de l’enum PostgreSQL. Les jeux de données Playwright ont reçu des tarifs pour rester réservables. Les anciennes réservations peuvent présenter des champs absents dans l’historique.</p>
+  <h3>Extrait du code</h3>
+  <p class="small"><code>src/domain/tarification.ts</code> · lignes 81 à 98</p>
+  <pre><code>export function calculerDetailPrixReservation({
+  debut,
+  fin,
+  tarifHoraireMillimes,
+  tarifJournalierMillimes,
+}: {
+  debut: string;
+  fin: string;
+  tarifHoraireMillimes: number;
+  tarifJournalierMillimes: number;
+}): DetailPrixReservation {
+  const dureeMinutes = enMinutes(fin) - enMinutes(debut);
+  const prixHoraire = Math.round((dureeMinutes / 60) * tarifHoraireMillimes);
+  if (tarifJournalierMillimes &lt;= prixHoraire) {
+    return { prixMillimes: tarifJournalierMillimes, typeTarif: &quot;journalier&quot; };
+  }
+  return { prixMillimes: prixHoraire, typeTarif: &quot;horaire&quot; };
+}</code></pre>
+  <p>À 5 TND/h et 30 TND/j, 1 h 30 coûte 7,500 TND, 4 h coûtent 20 TND et 7 h coûtent 30 TND. À égalité, le tarif journalier est retenu.</p>
+  <p class="source"><a href="https://github.com/Iyed-M/calma-workspace/blob/2e0afc1/src/domain/tarification.ts#L81-L98">Extrait dans le dépôt</a> · <a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/architecture.md">Contrats d’architecture</a> · <a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/sprints/sprint-3/README.md">Dossier du sprint</a></p>
+  <footer><span>Calma WorkSpace · Rapport Scrum</span><span>31</span></footer>
+</section>
+<section class="page" id="p32">
+  <header>Chapitre 4 · Sprint 3 · 4. Tests</header>
+  <h2>Tests unitaires et acceptation</h2>
+  <p>125 tests Jest dans 15 suites et 71 scénarios Playwright ont réussi sur le dernier incrément. Les résultats des 23 critères sont consignés dans Jira. Les essais Playwright ont utilisé une base PostgreSQL vierge et isolée.</p>
+  <p>Les tests unitaires vérifient notamment le passage au tarif journalier au seuil d’égalité et le taux d’occupation d’une salle libre. <a href="https://github.com/Iyed-M/calma-workspace/blob/2e0afc1/src/domain/tarification.test.ts">Tests du tarif</a> · <a href="https://github.com/Iyed-M/calma-workspace/blob/2e0afc1/src/domain/planning.test.ts">Tests du planning</a></p>
+  <table class=compact><thead><tr><th>Story</th><th>Critère validé</th><th>Preuve</th></tr></thead><tbody>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-24">SCRUM-24</a></td><td>AC1 · Tarifs horaire et journalier strictement positifs en TND</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-24/AC1.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-24">SCRUM-24</a></td><td>AC2 · Tarif journalier inférieur à 8 × le tarif horaire</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-24/AC2.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-24">SCRUM-24</a></td><td>AC3 · Salle sans tarif indisponible à la réservation</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-24/AC3.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-24">SCRUM-24</a></td><td>AC4 · Prix enregistré conservé après un changement de tarif</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-24/AC4.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-11">SCRUM-11</a></td><td>AC1 · Minimum entre prix horaire et journalier par tranches de 30 min</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-11/AC1.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-11">SCRUM-11</a></td><td>AC2 · Prix et type de tarif dans le récapitulatif</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-11/AC2.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-11">SCRUM-11</a></td><td>AC3 · Prix enregistré lors de la validation</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-11/AC3.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-11">SCRUM-11</a></td><td>AC4 · Prix affiché dans « Mes réservations »</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-11/AC4.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-11">SCRUM-11</a></td><td>AC5 · Exemples à 5 TND/h et 30 TND/j pour 1 h 30, 4 h et 7 h</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-11/AC5.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-12">SCRUM-12</a></td><td>AC1 · Recherche par nom de client ou par date</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-12/AC1.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-12">SCRUM-12</a></td><td>AC2 · Espèces ou carte et montant repris de la réservation</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-12/AC2.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-12">SCRUM-12</a></td><td>AC3 · Statut « Payée » après enregistrement</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-12/AC3.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-12">SCRUM-12</a></td><td>AC4 · Numéro unique et contenu complet du reçu</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-12/AC4.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-12">SCRUM-12</a></td><td>AC5 · Impression, téléchargement PDF et accès depuis « Mes réservations »</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-12/AC5.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-12">SCRUM-12</a></td><td>AC6 · Double encaissement refusé</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-12/AC6.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-13">SCRUM-13</a></td><td>AC1 · Réservations confirmées du jour regroupées par salle et triées par heure</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-13/AC1.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-13">SCRUM-13</a></td><td>AC2 · Créneau, client, nature, effectif et statut de paiement</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-13/AC2.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-13">SCRUM-13</a></td><td>AC3 · Choix d’une autre date</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-13/AC3.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-13">SCRUM-13</a></td><td>AC4 · Salles libres signalées sur la journée</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-13/AC4.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-13">SCRUM-13</a></td><td>AC5 · Taux d’occupation quotidien par salle</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-13/AC5.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-23">SCRUM-23</a></td><td>AC1 · Réservations limitées au client connecté</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-23/AC1.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-23">SCRUM-23</a></td><td>AC2 · Groupes « À venir » et « Passées » et tri des prochaines réservations</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-23/AC2.png">Capture</a></td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-23">SCRUM-23</a></td><td>AC3 · Détail de la réservation, prix et statuts</td><td><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/evidence/SCRUM-23/AC3.png">Capture</a></td></tr>
+</tbody></table>
+  <p class="source"><a href="https://github.com/Iyed-M/calma-workspace/actions/runs/47147992892">GitHub Actions · main (2e0afc1)</a> · <a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/sprints/sprint-3/README.md">Dossier du sprint</a></p>
+  <footer><span>Calma WorkSpace · Rapport Scrum</span><span>32</span></footer>
+</section>
+<section class="page" id="p33">
+  <header>Chapitre 4 · Sprint 3 · Revue</header>
+  <h2>Revue du sprint et burndown</h2>
+  <p class="intro">15 points terminés sur 15 engagés. Cinq stories ont été validées. Aucune story n’a été refusée ou reportée.</p>
+  <p>Les résultats des 23 critères ont été consignés les 2 et 3 décembre. Jira indique une clôture le 3 décembre.</p>
+  <table><thead><tr><th>Story</th><th>Points terminés</th></tr></thead><tbody>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-24">SCRUM-24</a> · Définir les tarifs des salles</td><td>2</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-11">SCRUM-11</a> · Voir le prix de ma réservation</td><td>3</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-12">SCRUM-12</a> · Enregistrer un paiement et donner un reçu</td><td>5</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-13">SCRUM-13</a> · Voir le planning du jour</td><td>3</td></tr>
+<tr><td><a href="https://medjmalami.atlassian.net/browse/SCRUM-23">SCRUM-23</a> · Consulter mes réservations</td><td>2</td></tr>
+</tbody></table>
+  <figure class="burndown"><img src="sprints/sprint-3/burndown.png" alt="Burndown Jira du sprint 3"><figcaption>Figure 15 · Burndown Jira du sprint 3</figcaption></figure>
+  <h3>Rétrospective</h3>
+  <p>Amine a proposé de revoir les clôtures anticipées. Iyed a retenu les fonctions pures et le stockage en millimes. Il a proposé de consigner le temps sur les sous-tâches et de vérifier les exports d’enums et les jeux de données dès qu’une nouvelle contrainte est introduite.</p>
+  <p class="source"><a href="https://github.com/Iyed-M/calma-workspace/blob/46971413a0a69ff7a5e5117372a34b70c7b63c32/docs/sprints/sprint-3/README.md">Dossier du sprint</a></p>
+  <footer><span>Calma WorkSpace · Rapport Scrum</span><span>33</span></footer>
+</section>
+</main>
+</body>
+</html>
