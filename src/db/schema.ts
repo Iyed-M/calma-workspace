@@ -12,5 +12,6 @@ export {
 	reservation,
 	statutPaiement,
 	statutReservation,
+	typeTarif,
 } from "./schema-reservations.ts";
 export { equipementSalle, salle, typeSalle } from "./schema-salles.ts";

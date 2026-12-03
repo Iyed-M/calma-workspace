@@ -15,6 +15,7 @@ import {
 	naturesReservation,
 	statutsReservation,
 } from "../domain/reservation.ts";
+import { typesTarif } from "../domain/tarification.ts";
 import { user } from "./schema-auth.ts";
 import { salle } from "./schema-salles.ts";
 
@@ -28,6 +29,7 @@ export const statutReservation = pgEnum(
 );
 
 export const statutPaiement = pgEnum("statut_paiement", statutsPaiement);
+export const typeTarif = pgEnum("type_tarif", typesTarif);
 
 export const reservation = pgTable(
 	"reservation",
@@ -43,6 +45,7 @@ export const reservation = pgTable(
 		nature: natureReservation(),
 		nombrePersonnes: integer("nombre_personnes"),
 		prixMillimes: integer("prix_millimes"),
+		typeTarif: typeTarif("type_tarif"),
 		statut: statutReservation().default("confirmee").notNull(),
 		statutPaiement: statutPaiement("statut_paiement")
 			.default("en_attente")
