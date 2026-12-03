@@ -155,6 +155,4 @@ Les commentaires Jira signés par Iyed les 2 et 3 décembre 2026 documentent les
 | Membre | À garder | À changer | À essayer |
 | :--- | :--- | :--- | :--- |
 | Amine | — | Revoir les clôtures anticipées. Les sprints 1 et 2 ont été clôturés avant la date prévue, et le sprint 3 a atteint son objectif avant son échéance. | Après le sprint 1, augmenter l’engagement du sprint suivant pour mieux utiliser la capacité de l’équipe. L’engagement est passé de 16 points au sprint 1 à 20 au sprint 2. Les 20 points ont été livrés. |
-| Iyed | — | — | — |
-
-Iyed n’a pas fourni de retour pour la rétrospective.
+| Iyed | Séparation du domaine pur (`src/domain/tarification.ts`) et stockage des montants en millimes (`integer`), qui ont facilité les tests unitaires avant l’intégration UI et E2E. | Mettre à jour le statut des sous-tâches Jira (`SCRUM-66` à `SCRUM-69` restées « To Do ») et journaliser les worklogs sur les sous-tâches plutôt que sur les stories. | Vérifier les exports d’enums PostgreSQL dans `src/db/schema.ts` avant `pnpm db:generate`, et adapter dès le départ les fixtures E2E existantes lors de l’ajout d’une nouvelle contrainte métier. |
