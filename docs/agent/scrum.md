@@ -15,11 +15,11 @@ At the start of every skill, resolve the human you work for: `gh api user --jq .
 
 | Sprint | Jira sprint id | Product Owner | Scrum Master |
 | :--- | :--- | :--- | :--- |
-| 1 | 1 | Iyed | jmalmohamedamine1 |
-| 2 | 3 | jmalmohamedamine1 | Iyed |
-| 3 | 4 | Iyed | jmalmohamedamine1 |
+| 1 | 1 | Idriss | Amine and Iyed |
+| 2 | 3 | Idriss | Amine and Iyed |
+| 3 | 4 | Idriss | Amine and Iyed |
 
-Both members are developers in every sprint. The PO runs `accept`; the SM runs `sprint-end`.
+Amine (jmalmohamedamine1) and Iyed are developers in every sprint and share Scrum Master responsibilities. Idriss makes the acceptance decisions. Amine or Iyed runs `sprint-end`.
 
 Suggested split, which `sprint-start` refines (Iyed / teammate, and the seam between them):
 

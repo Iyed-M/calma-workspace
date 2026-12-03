@@ -1,6 +1,6 @@
 # Sprint 1 — Comptes, salles et disponibilités
 
-Sprint démarré le 24 novembre 2026. Échéance initiale le 8 décembre 2026. Iyed est Product Owner et Amine est Scrum Master. Les deux membres ont contribué au développement.
+Sprint démarré le 24 novembre 2026. Échéance initiale le 8 décembre 2026. Idriss est Product Owner. Amine et Iyed assurent le développement et partagent les responsabilités de Scrum Master.
 
 ## 1. Analyse
 
@@ -67,14 +67,14 @@ Iyed a validé les 25 critères le 30 novembre 2026. Les résultats ci-dessous r
 | SCRUM-5 | AC2 | un champ manquant ou invalide affiche un message sous le champ et ne crée pas le compte | Réussi | [Capture](../../evidence/SCRUM-5/AC2.png) |
 | SCRUM-5 | AC3 | le mot de passe exige 8 caractères, lettre, chiffre et confirmation identique | Réussi | [Capture](../../evidence/SCRUM-5/AC3.png) |
 | SCRUM-5 | AC4 | un email déjà utilisé est refusé avec le message attendu | Réussi | [Capture](../../evidence/SCRUM-5/AC4.png) |
-| SCRUM-5 | AC5 | le mot de passe est stocké haché et jamais en clair | Réussi | [Validation PO](https://medjmalami.atlassian.net/browse/SCRUM-5?focusedCommentId=10010) |
+| SCRUM-5 | AC5 | le mot de passe est stocké haché et jamais en clair | Réussi | [Validation consignée dans Jira](https://medjmalami.atlassian.net/browse/SCRUM-5?focusedCommentId=10010) |
 | SCRUM-5 | AC6 | après une inscription réussie, le client est connecté et redirigé vers son espace client | Réussi | [Capture](../../evidence/SCRUM-5/AC6.png) |
 | SCRUM-6 | AC1 | la connexion ouvre l’espace correspondant à chacun des quatre rôles | Réussi | [Capture](../../evidence/SCRUM-6/AC1.png) |
 | SCRUM-6 | AC2 | les identifiants invalides affichent le même message | Réussi | [Capture](../../evidence/SCRUM-6/AC2.png) |
 | SCRUM-6 | AC3 | un visiteur sans session est redirigé vers la connexion | Réussi | [Capture](../../evidence/SCRUM-6/AC3.png) |
-| SCRUM-6 | AC4 | la page et l’API d’un autre rôle renvoient 403 | Réussi | [Validation PO](https://medjmalami.atlassian.net/browse/SCRUM-6?focusedCommentId=10005) |
+| SCRUM-6 | AC4 | la page et l’API d’un autre rôle renvoient 403 | Réussi | [Validation consignée dans Jira](https://medjmalami.atlassian.net/browse/SCRUM-6?focusedCommentId=10005) |
 | SCRUM-6 | AC5 | la déconnexion met fin à la session | Réussi | [Capture](../../evidence/SCRUM-6/AC5.png) |
-| SCRUM-6 | AC6 | les comptes du personnel sont initialisés et l’inscription publique est fermée | Réussi | [Validation PO](https://medjmalami.atlassian.net/browse/SCRUM-6?focusedCommentId=10005) |
+| SCRUM-6 | AC6 | les comptes du personnel sont initialisés et l’inscription publique est fermée | Réussi | [Validation consignée dans Jira](https://medjmalami.atlassian.net/browse/SCRUM-6?focusedCommentId=10005) |
 | SCRUM-7 | AC1 | la liste affiche les informations et le statut des salles | Réussi | [Capture](../../evidence/SCRUM-7/AC1.png) |
 | SCRUM-7 | AC2 | la création conserve plusieurs équipements et refuse un nom déjà pris | Réussi | [Capture](../../evidence/SCRUM-7/AC2.png) |
 | SCRUM-7 | AC3 | chaque type de salle applique sa limite de capacité | Réussi | [Capture](../../evidence/SCRUM-7/AC3.png) |
@@ -92,7 +92,7 @@ Iyed a validé les 25 critères le 30 novembre 2026. Les résultats ci-dessous r
 ## Revue du sprint
 
 - 16 points engagés et 16 points terminés. Vélocité de 16 points.
-- Quatre stories validées par le Product Owner. Aucune story refusée ou reportée.
+- Quatre stories au statut Done, avec les validations consignées dans Jira. Aucune story refusée ou reportée.
 
 ![Burndown du sprint 1 montrant 16 points terminés et 0 point restant](burndown.png)
 

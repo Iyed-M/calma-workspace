@@ -1,6 +1,6 @@
 # Sprint 2 — Réservation et profil client
 
-Du 1er au 8 décembre 2026 · Product Owner : Amine · Scrum Master : Iyed · Développeurs : Amine et Iyed
+Du 1er au 8 décembre 2026 · Product Owner : Idriss · Responsabilités de Scrum Master partagées par Amine et Iyed · Développeurs : Amine et Iyed
 
 Ce fichier correspond au chapitre du rapport consacré à ce sprint. Le détail de chaque story se trouvera dans `SCRUM-<n>.md`, dans ce même dossier.
 
@@ -192,7 +192,7 @@ Lors de la collecte, Jira comptabilisait 0,75 h sur les sous-tâches et 3,25 h s
 
 Sur `main` (`f4f1a90`), `pnpm test --runInBand` a réussi avec 97 tests Jest dans 11 suites. Après migration d’une base PostgreSQL neuve, `pnpm test:e2e` a réussi avec 47 tests Playwright. [CI du même commit](https://github.com/Iyed-M/calma-workspace/actions/runs/46883380429)
 
-Le PO a validé les 21 critères d’acceptation du sprint. Les résultats ci-dessous reprennent les décisions enregistrées dans Jira. [SCRUM-9](https://medjmalami.atlassian.net/browse/SCRUM-9) · [SCRUM-10](https://medjmalami.atlassian.net/browse/SCRUM-10) · [SCRUM-22](https://medjmalami.atlassian.net/browse/SCRUM-22) · [SCRUM-21](https://medjmalami.atlassian.net/browse/SCRUM-21)
+Les résultats des 21 critères d’acceptation du sprint sont consignés dans Jira. [SCRUM-9](https://medjmalami.atlassian.net/browse/SCRUM-9) · [SCRUM-10](https://medjmalami.atlassian.net/browse/SCRUM-10) · [SCRUM-22](https://medjmalami.atlassian.net/browse/SCRUM-22) · [SCRUM-21](https://medjmalami.atlassian.net/browse/SCRUM-21)
 
 | Story | Critère | Résultat | Preuve |
 | :--- | :--- | :--- | :--- |
@@ -220,7 +220,7 @@ Le PO a validé les 21 critères d’acceptation du sprint. Les résultats ci-de
 
 ## Revue du sprint
 
-| Story validée | Points | Date de validation par le PO |
+| Story validée | Points | Date de validation consignée dans Jira |
 | :--- | ---: | :--- |
 | [SCRUM-9](https://medjmalami.atlassian.net/browse/SCRUM-9) · Réserver une salle | 8 | 1ᵉʳ décembre 2026 |
 | [SCRUM-10](https://medjmalami.atlassian.net/browse/SCRUM-10) · Bloquer les réservations en double | 5 | 2 décembre 2026 |
